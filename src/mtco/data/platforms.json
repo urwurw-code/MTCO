@@ -1,0 +1,481 @@
+[
+  {
+    "id": "intel-lga1700-ddr4",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1700 (12–14 поколения), DDR4",
+    "label_en": "Intel LGA1700 (12th–14th Gen), DDR4",
+    "cpu_regex": "12th Gen|13th Gen|14th Gen|i[3579]-1[234]\\d{3}",
+    "chipset_regex": "H610|B660|H670|Z690|B760|H770|Z790",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "LGA1700",
+    "safe_freq": {
+      "DDR4": 3200
+    },
+    "typical_freq": {
+      "DDR4": 3600
+    },
+    "extreme_freq": {
+      "DDR4": 4000
+    },
+    "two_dpc_delta_mts": -267,
+    "gear_threshold_mts": 3600,
+    "gear_low": "Gear 1 (1:1)",
+    "gear_high": "Gear 2 (1:2)",
+    "gear_note_ru": "Ориентир: до DDR4-3600 обычно Gear 1; выше — Gear 2. На 12-м поколении шансы Gear 1 выше 3600 ниже, чем на 13–14-м.",
+    "gear_note_en": "Planning guide: up to DDR4-3600 usually Gear 1, above that Gear 2. 12th Gen samples are less likely to hold Gear 1 above 3600 than 13th–14th Gen.",
+    "notes_ru": "Двухканальный контроллер памяти. Для 4 модулей (2 DIMM/канал) частотный потолок снижается. B- и H-чипсеты могут ограничивать напряжения памяти/SA.",
+    "notes_en": "Dual-channel memory controller. Four modules (2 DIMM/channel) lower the practical ceiling. B/H chipsets may limit memory/SA voltage controls.",
+    "limitations_ru": "Значения — ориентиры для планирования, не гарантия разгона конкретного CPU/платы. Проверяйте режим Gear в BIOS.",
+    "limitations_en": "These are planning envelopes, not a guarantee for a particular CPU/board. Verify the Gear mode in BIOS.",
+    "sources": [
+      "Intel 12th/13th/14th Generation Core datasheets (memory controller/Gear overview)",
+      "Intel 700-series PCH datasheet (chipset family)",
+      "Community overclocking patterns; not a vendor stability guarantee"
+    ]
+  },
+  {
+    "id": "intel-lga1700-ddr5",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1700 (12–14 поколения), DDR5",
+    "label_en": "Intel LGA1700 (12th–14th Gen), DDR5",
+    "cpu_regex": "12th Gen|13th Gen|14th Gen|i[3579]-1[234]\\d{3}",
+    "chipset_regex": "H610|B660|H670|Z690|B760|H770|Z790",
+    "memory_types": [
+      "DDR5"
+    ],
+    "socket": "LGA1700",
+    "safe_freq": {
+      "DDR5": 5600
+    },
+    "typical_freq": {
+      "DDR5": 6400
+    },
+    "extreme_freq": {
+      "DDR5": 7200
+    },
+    "two_dpc_delta_mts": -600,
+    "gear_threshold_mts": 6400,
+    "gear_low": "Gear 2 (1:2)",
+    "gear_high": "Gear 4 (1:4)",
+    "gear_note_ru": "Ориентир: DDR5 до ~6400 обычно Gear 2; выше — Gear 4. Gear 4 на 12-м поколении часто недоступен или нестабилен; приоритет — частота и стабильность.",
+    "gear_note_en": "Planning guide: DDR5 up to ~6400 usually Gear 2, above that Gear 4. Gear 4 on 12th Gen is often unavailable or unstable; frequency and stability come first.",
+    "notes_ru": "Для 2 модулей (1DPC) потолок выше, чем для 4 модулей (2DPC). B760 допускает повышение частоты памяти, но набор напряжений зависит от платы.",
+    "notes_en": "Two modules (1DPC) scale higher than four (2DPC). B760 boards allow memory frequency overclocking, but voltage controls vary by board.",
+    "limitations_ru": "12-е поколение обычно уступает 13–14-му по предельной частоте DDR5. Значения не являются гарантией; проверяйте стабильность.",
+    "limitations_en": "12th Gen generally scales lower on DDR5 than 13th–14th Gen. Values are not guarantees; validate stability.",
+    "sources": [
+      "Intel 12th/13th/14th Generation Core datasheets",
+      "Intel 700-series PCH datasheet",
+      "Community DDR5 overclocking patterns; planning estimate only"
+    ]
+  },
+  {
+    "id": "intel-lga1200-ddr4",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1200 (10–11 поколения), DDR4",
+    "label_en": "Intel LGA1200 (10th–11th Gen), DDR4",
+    "cpu_regex": "10th Gen|11th Gen|i[3579]-1[01]\\d{3}",
+    "chipset_regex": "Z490|B460|H410|H470|Q470|Z590|B560|H510|H570",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "LGA1200",
+    "safe_freq": {
+      "DDR4": 3200
+    },
+    "typical_freq": {
+      "DDR4": 3600
+    },
+    "extreme_freq": {
+      "DDR4": 4000
+    },
+    "two_dpc_delta_mts": -267,
+    "gear_threshold_mts": 3200,
+    "gear_low": "Gear 1 (1:1)",
+    "gear_high": "Gear 2 (1:2)",
+    "gear_note_ru": "Ориентир: 11-е поколение чаще держит Gear 1 до ~3600; 10-е обычно ниже. На B460/H410 множители памяти ограничены чипсетом.",
+    "gear_note_en": "Planning guide: 11th Gen more often holds Gear 1 up to ~3600; 10th Gen is usually lower. B460/H410 chipsets limit memory multipliers.",
+    "notes_ru": "Разные чипсеты имеют разные ограничения разгона памяти; для плат с ограниченным множителем используйте только доступные частоты.",
+    "notes_en": "Chipsets differ in memory-overclocking limits; on locked boards use only available frequency multipliers.",
+    "limitations_ru": "B460/H410 могут не позволять выставить частоту выше JEDEC. Ориентиры не заменяют документацию платы.",
+    "limitations_en": "B460/H410 may not expose frequencies above JEDEC. Treat these envelopes as planning aids only.",
+    "sources": [
+      "Intel 400/500-series chipset documentation",
+      "Community overclocking patterns; planning estimate only"
+    ]
+  },
+  {
+    "id": "intel-lga1151-ddr4",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1151 (6–9 поколения), DDR4",
+    "label_en": "Intel LGA1151 (6th–9th Gen), DDR4",
+    "cpu_regex": "6th Gen|7th Gen|8th Gen|9th Gen|i[3579]-[6789]\\d{3}",
+    "chipset_regex": "Z170|B150|H110|Z270|B250|Z370|B360|H370|Z390|B365",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "LGA1151",
+    "safe_freq": {
+      "DDR4": 2666
+    },
+    "typical_freq": {
+      "DDR4": 3200
+    },
+    "extreme_freq": {
+      "DDR4": 3600
+    },
+    "two_dpc_delta_mts": -267,
+    "notes_ru": "Более старые платформы: потолок зависит от поколения CPU (6–7 поколения — до 2400–2666 JEDEC, 8–9 — 2666).",
+    "notes_en": "Older platforms: ceiling depends on CPU generation (6th–7th: 2133–2400/2666 JEDEC; 8th–9th: 2666).",
+    "limitations_ru": "Нет разделения Gear/1:1 как на новых платформах. Не все ранние платы хорошо масштабируются выше ~3200.",
+    "limitations_en": "No Gear/1:1 split like newer platforms. Early boards do not all scale well past ~3200.",
+    "sources": [
+      "Intel 100/200/300-series chipset documentation",
+      "Community overclocking patterns; planning estimate only"
+    ]
+  },
+  {
+    "id": "amd-am4",
+    "vendor": "AMD",
+    "label_ru": "AMD AM4 (Ryzen 1000–5000), DDR4",
+    "label_en": "AMD AM4 (Ryzen 1000–5000), DDR4",
+    "cpu_regex": "Ryzen(?:\\s+(?:[3579]\\s+)?(?:[1-5]\\d{3}|[1-5]\\d{3}X3D|7\\d{2}0?[A-Z]*))|Athlon",
+    "chipset_regex": "A320|B350|X370|B450|X470|A520|B550|X570",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "AM4",
+    "safe_freq": {
+      "DDR4": 3200
+    },
+    "typical_freq": {
+      "DDR4": 3600
+    },
+    "extreme_freq": {
+      "DDR4": 3800
+    },
+    "two_dpc_delta_mts": -133,
+    "fclk_default_mhz": 1800,
+    "fclk_max_mhz": 1900,
+    "uclk_threshold_mts": 3733,
+    "uclk_sync_mode": "UCLK=MCLK (1:1), FCLK = DCLK",
+    "uclk_async_mode": "UCLK=MCLK (1:1), FCLK ниже DCLK (десинхрон)",
+    "notes_ru": "Для синхронного режима FCLK = MCLK (обычно 1600–1900 МГц). Выше ~3733–3800 МГц контроллер часто приходится десинхронизировать; выигрыш в пропускной способности может быть меньше прироста задержки.",
+    "notes_en": "Synchronous mode uses FCLK = MCLK (commonly 1600–1900 MHz). Above ~3733–3800 the fabric is often desynchronised; bandwidth gains may be offset by latency.",
+    "limitations_ru": "Качество кремния CPU (IMC/FCLK) и топология платы решают больше, чем профиль. Не воспринимайте 3800 МГц как гарантированный результат.",
+    "limitations_en": "CPU sample quality (IMC/FCLK) and board topology matter more than any profile. Do not treat 3800 MT/s as guaranteed.",
+    "sources": [
+      "AMD Ryzen memory-controller / Infinity Fabric public documentation and community tuning practice",
+      "Planning envelope only; no vendor stability guarantee"
+    ]
+  },
+  {
+    "id": "amd-am5",
+    "vendor": "AMD",
+    "label_ru": "AMD AM5 (Ryzen 7000/8000/9000), DDR5",
+    "label_en": "AMD AM5 (Ryzen 7000/8000/9000), DDR5",
+    "cpu_regex": "Ryzen(?:\\s+(?:[3579]\\s+)?(?:7|8|9)\\d{3}(?:X3D|X|G|F)?)|Ryzen\\s+AI",
+    "chipset_regex": "A620|B650|B650E|X670|X670E|B840|B850|X870|X870E",
+    "memory_types": [
+      "DDR5"
+    ],
+    "socket": "AM5",
+    "safe_freq": {
+      "DDR5": 5600
+    },
+    "typical_freq": {
+      "DDR5": 6000
+    },
+    "extreme_freq": {
+      "DDR5": 6400
+    },
+    "two_dpc_delta_mts": -400,
+    "fclk_default_mhz": 2000,
+    "fclk_max_mhz": 2200,
+    "uclk_threshold_mts": 6000,
+    "uclk_sync_mode": "UCLK=MCLK (1:1)",
+    "uclk_async_mode": "UCLK:MCLK = 1:2",
+    "notes_ru": "Ориентир DDR5-6000 с UCLK=MCLK (1:1) и FCLK около 2000 МГц — распространённая «точка баланса». Выше 6000 контроллер обычно переходит на UCLK:MCLK 1:2; FCLK можно поднимать отдельно, проверяя WHEA/стабильность.",
+    "notes_en": "DDR5-6000 with UCLK=MCLK (1:1) and FCLK around 2000 MHz is the common balance point. Above 6000 the controller usually switches to UCLK:MCLK 1:2; FCLK can be tuned separately with WHEA/stability validation.",
+    "limitations_ru": "На 2DPC (4 модуля) типичный потолок ниже, чем на 1DPC. Значения — ориентир, а не гарантия для конкретного CPU/платы.",
+    "limitations_en": "With 2DPC (four modules) the realistic ceiling is lower than with 1DPC. Values are planning estimates, not guarantees for a specific CPU/board.",
+    "sources": [
+      "AMD AM5 platform and Ryzen 7000/9000 public documentation",
+      "Community UCLK/MCLK/FCLK tuning practice; planning estimate only"
+    ]
+  },
+  {
+    "id": "intel-lga1851-ddr5",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1851 (Core Ultra 200S), DDR5",
+    "label_en": "Intel LGA1851 (Core Ultra 200S), DDR5",
+    "cpu_regex": "Core(?:\\(TM\\)|™)?\\s*Ultra\\s+[579]\\s+(?:225|245|265|285)(?:KF|K|F)?\\b|Arrow Lake",
+    "chipset_regex": "Z890|B860|H810|W880|Q870",
+    "memory_types": [
+      "DDR5"
+    ],
+    "socket": "LGA1851",
+    "safe_freq": {
+      "DDR5": 5600
+    },
+    "typical_freq": {
+      "DDR5": 6400
+    },
+    "extreme_freq": {
+      "DDR5": 7200
+    },
+    "two_dpc_delta_mts": -600,
+    "gear_threshold_mts": 6400,
+    "gear_low": "Gear 2 (1:2)",
+    "gear_high": "Gear 4 (1:4)",
+    "gear_note_ru": "Ориентир: DDR5 до ~6400 обычно Gear 2, выше — Gear 4. Доступные режимы и автонастройки зависят от BIOS и типа модулей (UDIMM/CUDIMM).",
+    "gear_note_en": "Planning guide: DDR5 up to ~6400 usually Gear 2, above that Gear 4. Available modes and auto settings depend on the BIOS and module type (UDIMM/CUDIMM).",
+    "notes_ru": "Core Ultra 200S (Arrow Lake-S) использует LGA1851 и DDR5. Высокие JEDEC/OC-частоты требуют подходящих модулей (в т.ч. CUDIMM) и качества конкретного CPU/платы.",
+    "notes_en": "Core Ultra 200S (Arrow Lake-S) uses LGA1851 and DDR5. High JEDEC/OC speeds require suitable modules (including CUDIMM) and a good CPU/board sample.",
+    "limitations_ru": "Ориентиры частот — планировочные, не гарантия. 2DPC (4 модуля) обычно даёт меньший потолок; проверяйте стабильность и фактические Gear-режимы BIOS.",
+    "limitations_en": "Frequency envelopes are planning estimates, not guarantees. 2DPC (four modules) normally lowers the ceiling; validate stability and the BIOS Gear modes.",
+    "sources": [
+      "Intel Core Ultra 200S processor datasheet (LGA1851, DDR5, Gear 2/Gear 4)",
+      "Intel Core Ultra 200S quick reference guide (DDR5 speed points, 1DPC/2DPC)",
+      "JEDEC DDR5 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "intel-lga1150-ddr3",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1150 (4–5 поколения), DDR3",
+    "label_en": "Intel LGA1150 (4th–5th Gen), DDR3",
+    "cpu_regex": "4th Gen|5th Gen|i[357]-4\\d{3}|i[357]-5\\d{3}",
+    "chipset_regex": "Z87|H87|H81|B85|Q87|Q85|Z97|H97",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "LGA1150",
+    "safe_freq": {
+      "DDR3": 1600
+    },
+    "typical_freq": {
+      "DDR3": 1866
+    },
+    "extreme_freq": {
+      "DDR3": 2133
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "Haswell/Broadwell, два канала DDR3. JEDEC-ориентир — DDR3-1600; частоты выше зависят от CPU и платы. На H81/B85/H87 множители памяти могут быть ограничены.",
+    "notes_en": "Haswell/Broadwell with dual-channel DDR3. The JEDEC-oriented anchor is DDR3-1600; higher speeds depend on the CPU and board. H81/B85/H87 may limit memory multipliers.",
+    "limitations_ru": "Здесь нет Gear, как на LGA1700/LGA1851. Реальный потолок сильно зависит от экземпляра IMC и модулей; профиль — ориентир для планирования.",
+    "limitations_en": "There is no Gear mode as on LGA1700/LGA1851. The real ceiling depends heavily on the IMC sample and modules; this is a planning envelope.",
+    "sources": [
+      "Intel 8/9-series chipset documentation (LGA1150, DDR3)",
+      "JEDEC DDR3 speed bins; planning estimate only"
+    ]
+  },
+  {
+    "id": "intel-lga1155-ddr3",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1155 (2–3 поколения), DDR3",
+    "label_en": "Intel LGA1155 (2nd–3rd Gen), DDR3",
+    "cpu_regex": "2nd Gen|3rd Gen|i[3579]-2\\d{3}|i[3579]-3\\d{3}",
+    "chipset_regex": "Z68|P67|H67|H61|B75|Q75|Q77|Z75|Z77",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "LGA1155",
+    "safe_freq": {
+      "DDR3": 1600
+    },
+    "typical_freq": {
+      "DDR3": 1866
+    },
+    "extreme_freq": {
+      "DDR3": 2133
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "Sandy Bridge / Ivy Bridge, два канала DDR3. JEDEC-ориентир — DDR3-1333/1600; на H61 и не-Z чипсетах часто доступны только JEDEC-режимы.",
+    "notes_en": "Sandy Bridge / Ivy Bridge with dual-channel DDR3. The JEDEC-oriented anchor is DDR3-1333/1600; H61 and non-Z chipsets often expose only JEDEC modes.",
+    "limitations_ru": "2–3 поколения Core; потолок зависит от CPU, чипсета и BIOS. Профиль не гарантирует DDR3-2133 на каждом образце.",
+    "limitations_en": "2nd–3rd Gen Core; the ceiling depends on CPU, chipset and BIOS. The profile does not guarantee DDR3-2133 on every sample.",
+    "sources": [
+      "Intel 6/7-series chipset documentation (LGA1155, DDR3)",
+      "JEDEC DDR3 speed bins; planning estimate only"
+    ]
+  },
+  {
+    "id": "intel-lga1156-ddr3",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1156 (1 поколение), DDR3",
+    "label_en": "Intel LGA1156 (1st Gen), DDR3",
+    "cpu_regex": "1st Gen|i[357]-[5-9]\\d{2}(?!\\d)",
+    "chipset_regex": "H55|H57|Q57|P55",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "LGA1156",
+    "safe_freq": {
+      "DDR3": 1333
+    },
+    "typical_freq": {
+      "DDR3": 1600
+    },
+    "extreme_freq": {
+      "DDR3": 1866
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "Clarkdale/Lynnfield, два канала DDR3. Официальный JEDEC-ориентир — DDR3-1333; частота выше зависит от платы и качества IMC.",
+    "notes_en": "Clarkdale/Lynnfield with dual-channel DDR3. The JEDEC anchor is DDR3-1333; higher speeds depend on the board and IMC sample.",
+    "limitations_ru": "Старая платформа: распознавание CPU/чипсета может быть неполным, а доступные множители определяются BIOS. Используйте профиль как ориентир.",
+    "limitations_en": "Older platform: CPU/chipset detection may be incomplete and available multipliers are BIOS-dependent. Treat the profile as a planning aid.",
+    "sources": [
+      "Intel 5-series chipset documentation (LGA1156, DDR3)",
+      "JEDEC DDR3 speed bins; planning estimate only"
+    ]
+  },
+  {
+    "id": "amd-am3plus-ddr3",
+    "vendor": "AMD",
+    "label_ru": "AMD AM3+ (FX / Phenom II), DDR3",
+    "label_en": "AMD AM3+ (FX / Phenom II), DDR3",
+    "cpu_regex": "FX-\\d{4}|Phenom|Athlon II|Sempron",
+    "chipset_regex": "760G|870|880G|890GX|890FX|970|990X|990FX",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "AM3+",
+    "safe_freq": {
+      "DDR3": 1600
+    },
+    "typical_freq": {
+      "DDR3": 1866
+    },
+    "extreme_freq": {
+      "DDR3": 2133
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "Два канала DDR3. На AM3+ частота памяти связана с частотой CPU-NB/HT; ориентир 1600–2133 МГц, но многое зависит от платы и BIOS.",
+    "notes_en": "Dual-channel DDR3. On AM3+ memory speed interacts with CPU-NB/HT frequency; 1600–2133 MT/s is a planning range and depends on the board and BIOS.",
+    "limitations_ru": "FCLK/UCLK-модель AM5 здесь неприменима; не используйте её для AM3+. Профиль не гарантирует высокие частоты на FX-6300 и аналогичных CPU.",
+    "limitations_en": "The AM5 FCLK/UCLK model does not apply to AM3+; do not use it here. The profile does not guarantee high speeds on FX-6300-class CPUs.",
+    "sources": [
+      "AMD AM3+ platform and 900-series chipset documentation",
+      "JEDEC DDR3 speed bins; planning estimate only"
+    ]
+  },
+  {
+    "id": "amd-fm2plus-ddr3",
+    "vendor": "AMD",
+    "label_ru": "AMD FM2+ (APU / Athlon X4), DDR3",
+    "label_en": "AMD FM2+ (APU / Athlon X4), DDR3",
+    "cpu_regex": "A(?:4|6|8|10|12)-\\d{4}|Athlon(?:\\s+(?:II\\s+)?X[24])|Sempron",
+    "chipset_regex": "A55|A58|A68H|A75|A78|A85X|A88X",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "FM2+",
+    "safe_freq": {
+      "DDR3": 1600
+    },
+    "typical_freq": {
+      "DDR3": 1866
+    },
+    "extreme_freq": {
+      "DDR3": 2133
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "APU Kaveri/Godavari и Athlon X4, два канала DDR3. JEDEC-ориентир 1600–1866; на младших чипсетах часто доступны только JEDEC-режимы.",
+    "notes_en": "Kaveri/Godavari APUs and Athlon X4 with dual-channel DDR3. The JEDEC-oriented anchor is 1600–1866; lower-tier chipsets often expose only JEDEC modes.",
+    "limitations_ru": "У ряда APU/плат частота памяти ограничена BIOS и самим APU; профиль не является гарантией DDR3-2133.",
+    "limitations_en": "On several APUs/boards the memory speed is limited by the BIOS and the APU itself; the profile is not a DDR3-2133 guarantee.",
+    "sources": [
+      "AMD FM2+ platform and A-series chipset documentation",
+      "JEDEC DDR3 speed bins; planning estimate only"
+    ]
+  },
+  {
+    "id": "generic-ddr3",
+    "vendor": "Generic",
+    "label_ru": "Универсальный профиль DDR3",
+    "label_en": "Generic DDR3 fallback",
+    "cpu_regex": "",
+    "chipset_regex": "",
+    "memory_types": [
+      "DDR3"
+    ],
+    "safe_freq": {
+      "DDR3": 1600
+    },
+    "typical_freq": {
+      "DDR3": 1866
+    },
+    "extreme_freq": {
+      "DDR3": 2133
+    },
+    "notes_ru": "DDR3 поддерживается только для базовой идентификации и JEDEC-ориентированного расчёта. Список таймингов сокращён до применимых к DDR3.",
+    "notes_en": "DDR3 is supported for identification and JEDEC-oriented estimation only. The timing list is reduced to DDR3-applicable parameters.",
+    "limitations_ru": "Для DDR3 не выводятся DDR4/DDR5-специфичные параметры (tRFCsb, tCCD_L, раздельные tRRD_S/L и т. п.).",
+    "limitations_en": "DDR4/DDR5-specific parameters (tRFCsb, tCCD_L, split tRRD_S/L, etc.) are hidden for DDR3.",
+    "sources": [
+      "JEDEC DDR3 SPD/device standards; planning estimate only"
+    ],
+    "is_generic": true
+  },
+  {
+    "id": "generic-ddr4",
+    "vendor": "Generic",
+    "label_ru": "Универсальный профиль DDR4",
+    "label_en": "Generic DDR4 fallback",
+    "cpu_regex": "",
+    "chipset_regex": "",
+    "memory_types": [
+      "DDR4"
+    ],
+    "safe_freq": {
+      "DDR4": 2666
+    },
+    "typical_freq": {
+      "DDR4": 3200
+    },
+    "extreme_freq": {
+      "DDR4": 3600
+    },
+    "two_dpc_delta_mts": -266,
+    "notes_ru": "Платформа не распознана: используются консервативные JEDEC-ориентированные ориентиры. Режим Gear/IMC и пределы платы не учтены.",
+    "notes_en": "Platform not recognised: conservative JEDEC-oriented envelopes are used. Gear/IMC details and board limits are not modelled.",
+    "limitations_ru": "Не используйте агрессивные варианты без точной идентификации CPU, платы и чипов памяти.",
+    "limitations_en": "Do not use aggressive variants without accurately identifying the CPU, board and memory ICs.",
+    "sources": [
+      "JEDEC DDR4 planning baseline"
+    ],
+    "is_generic": true
+  },
+  {
+    "id": "generic-ddr5",
+    "vendor": "Generic",
+    "label_ru": "Универсальный профиль DDR5",
+    "label_en": "Generic DDR5 fallback",
+    "cpu_regex": "",
+    "chipset_regex": "",
+    "memory_types": [
+      "DDR5"
+    ],
+    "safe_freq": {
+      "DDR5": 4800
+    },
+    "typical_freq": {
+      "DDR5": 5600
+    },
+    "extreme_freq": {
+      "DDR5": 6000
+    },
+    "two_dpc_delta_mts": -400,
+    "notes_ru": "Платформа не распознана: используются консервативные JEDEC-ориентированные ориентиры DDR5.",
+    "notes_en": "Platform not recognised: conservative JEDEC-oriented DDR5 envelopes are used.",
+    "limitations_ru": "UCLK/MCLK/FCLK, Gear и пределы BIOS не учтены. Агрессивные варианты требуют ручной проверки.",
+    "limitations_en": "UCLK/MCLK/FCLK, Gear and BIOS limits are not modelled. Aggressive variants require manual validation.",
+    "sources": [
+      "JEDEC DDR5 planning baseline"
+    ],
+    "is_generic": true
+  }
+]

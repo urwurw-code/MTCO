@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "asrock-b760m-pg-riptide",
+    "vendor": "ASRock",
+    "model": "B760M PG Riptide",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата ориентирована на DDR5; точные пределы частоты зависят от версии BIOS и установленного CPU.",
+    "notes_en": "DDR5 board; actual frequency limits depend on the BIOS version and installed CPU.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки ASRock.",
+    "sources": [
+      "ASRock B760M PG Riptide product page/specifications (retrieved 2026-12-29)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-b650e-e-gaming-wifi",
+    "vendor": "ASUS",
+    "model": "ROG STRIX B650E-E GAMING WIFI",
+    "chipset": "AMD B650E",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "AM5-плата с DDR5; для 2DPC обычно требуется более низкая частота, чем для 1DPC.",
+    "notes_en": "AM5 DDR5 board; 2DPC usually requires a lower frequency than 1DPC.",
+    "bios_notes": "Функции EXPO зависят от версии AGESA/BIOS.",
+    "sources": [
+      "ASUS ROG STRIX B650E-E GAMING WIFI specifications (retrieved 2026-12-29)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b550-tomahawk",
+    "vendor": "MSI",
+    "model": "MAG B550 TOMAHAWK",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "AM4-плата с DDR4; FCLK и качество контроллера памяти зависят от CPU.",
+    "notes_en": "AM4 DDR4 board; FCLK and memory-controller headroom depend on the CPU.",
+    "bios_notes": "Проверяйте поддержку профилей памяти в описании BIOS.",
+    "sources": [
+      "MSI MAG B550 TOMAHAWK specifications (retrieved 2026-12-29)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-z790-plus-d4",
+    "vendor": "ASUS",
+    "model": "TUF GAMING Z790-PLUS D4",
+    "chipset": "Intel Z790",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "LGA1700-плата с DDR4; Gear 1/2 определяется CPU и BIOS.",
+    "notes_en": "LGA1700 DDR4 board; Gear 1/2 depends on the CPU and BIOS.",
+    "bios_notes": "BIOS может по-разному выставлять Gear для 12-го и 13–14-го поколений.",
+    "sources": [
+      "ASUS TUF GAMING Z790-PLUS D4 specifications (retrieved 2026-12-29)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b650m-ds3h",
+    "vendor": "Gigabyte",
+    "model": "B650M DS3H",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "AM5-плата с DDR5 и 4 слотами; 2 модуля предпочтительнее для высоких частот.",
+    "notes_en": "AM5 DDR5 board with four slots; two modules are preferable for high frequencies.",
+    "bios_notes": "Доступные множители и EXPO зависят от версии BIOS.",
+    "sources": [
+      "Gigabyte B650M DS3H specifications (retrieved 2026-12-29)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-z890-a-gaming-wifi",
+    "vendor": "ASUS",
+    "model": "ROG STRIX Z890-A GAMING WIFI",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-z890-plus-wifi",
+    "vendor": "ASUS",
+    "model": "TUF GAMING Z890-PLUS WIFI",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-z890-p-wifi",
+    "vendor": "ASUS",
+    "model": "PRIME Z890-P WIFI",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/all-series/prime-z890-p-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mpg-z890-edge-ti-wifi",
+    "vendor": "MSI",
+    "model": "MPG Z890 EDGE TI WIFI",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MPG-Z890-EDGE-TI-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-z890-tomahawk-wifi",
+    "vendor": "MSI",
+    "model": "MAG Z890 TOMAHAWK WIFI",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-pro-z890-a-wifi",
+    "vendor": "MSI",
+    "model": "PRO Z890-A WIFI",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/PRO-Z890-A-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-z890-aorus-elite-wifi7",
+    "vendor": "Gigabyte",
+    "model": "Z890 AORUS ELITE WIFI7",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-z890-eagle-wifi7",
+    "vendor": "Gigabyte",
+    "model": "Z890 EAGLE WIFI7",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b860-aorus-elite-wifi7-ice",
+    "vendor": "Gigabyte",
+    "model": "B860 AORUS ELITE WIFI7 ICE",
+    "chipset": "Intel B860",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel B860 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel B860 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B860-AORUS-ELITE-WIFI7-ICE/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-z890-taichi",
+    "vendor": "ASRock",
+    "model": "Z890 Taichi",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/Z890%20Taichi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-z890-steel-legend-wifi",
+    "vendor": "ASRock",
+    "model": "Z890 Steel Legend WiFi",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/Z890%20Steel%20Legend%20WiFi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-z890-pro-a",
+    "vendor": "ASRock",
+    "model": "Z890 Pro-A",
+    "chipset": "Intel Z890",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel Z890 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel Z890 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/Z890%20Pro-A/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b860-steel-legend-wifi",
+    "vendor": "ASRock",
+    "model": "B860 Steel Legend WiFi",
+    "chipset": "Intel B860",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1851-ddr5",
+    "notes_ru": "Плата LGA1851 на чипсете Intel B860 с 4 слотами DDR5; рассчитана на процессоры Intel Core Ultra (Series 2) и память DDR5.",
+    "notes_en": "LGA1851 board with the Intel B860 chipset and 4 DDR5 slots; designed for Intel Core Ultra (Series 2) processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/B860%20Steel%20Legend%20WiFi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-z790-a-gaming-wifi-ii",
+    "vendor": "ASUS",
+    "model": "ROG STRIX Z790-A GAMING WIFI II",
+    "chipset": "Intel Z790",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel Z790 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel Z790 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-b760-plus-wifi",
+    "vendor": "ASUS",
+    "model": "TUF GAMING B760-PLUS WIFI",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-proart-z790-creator-wifi",
+    "vendor": "ASUS",
+    "model": "ProArt Z790-CREATOR WIFI",
+    "chipset": "Intel Z790",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel Z790 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel Z790 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/proart/proart-z790-creator-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mpg-z790-carbon-wifi",
+    "vendor": "MSI",
+    "model": "MPG Z790 CARBON WIFI",
+    "chipset": "Intel Z790",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel Z790 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel Z790 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MPG-Z790-CARBON-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b760-tomahawk-wifi",
+    "vendor": "MSI",
+    "model": "MAG B760 TOMAHAWK WIFI",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-pro-b760m-a-wifi",
+    "vendor": "MSI",
+    "model": "PRO B760M-A WIFI",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/PRO-B760M-A-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-z790-aorus-elite-ax",
+    "vendor": "Gigabyte",
+    "model": "Z790 AORUS ELITE AX",
+    "chipset": "Intel Z790",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel Z790 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel Z790 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/Z790-AORUS-ELITE-AX-rev-1x/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b760m-aorus-elite-ax",
+    "vendor": "Gigabyte",
+    "model": "B760M AORUS ELITE AX",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B760M-AORUS-ELITE-AX-rev-12-13/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b760-gaming-x-ax",
+    "vendor": "Gigabyte",
+    "model": "B760 GAMING X AX",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-z790-steel-legend-wifi",
+    "vendor": "ASRock",
+    "model": "Z790 Steel Legend WiFi",
+    "chipset": "Intel Z790",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel Z790 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel Z790 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/Z790%20Steel%20Legend%20WiFi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b760m-steel-legend-wifi",
+    "vendor": "ASRock",
+    "model": "B760M Steel Legend WiFi",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr5",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR5; поддерживает процессоры Intel Core 12–14-го поколений и память DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR5 slots; supports 12th–14th Gen Intel Core processors and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/B760M%20Steel%20Legend%20WiFi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-b760m-a-d4",
+    "vendor": "ASUS",
+    "model": "PRIME B760M-A D4",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-d4/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-b760-plus-wifi-d4",
+    "vendor": "ASUS",
+    "model": "TUF GAMING B760-PLUS WIFI D4",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi-d4/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-h610m-k-d4",
+    "vendor": "ASUS",
+    "model": "PRIME H610M-K D4",
+    "chipset": "Intel H610",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR4, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel H610 с 2 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel H610 chipset and 2 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-k-d4/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b760-tomahawk-wifi-ddr4",
+    "vendor": "MSI",
+    "model": "MAG B760 TOMAHAWK WIFI DDR4",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI-DDR4/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-pro-z690-a-ddr4",
+    "vendor": "MSI",
+    "model": "PRO Z690-A DDR4",
+    "chipset": "Intel Z690",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel Z690 с 4 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel Z690 chipset and 4 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/PRO-Z690-A-DDR4/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b760m-ds3h-ddr4",
+    "vendor": "Gigabyte",
+    "model": "B760M DS3H DDR4",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-h610m-h-ddr4",
+    "vendor": "Gigabyte",
+    "model": "H610M H DDR4",
+    "chipset": "Intel H610",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR4, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel H610 с 2 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel H610 chipset and 2 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-12/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b760m-pro-rs-d4",
+    "vendor": "ASRock",
+    "model": "B760M Pro RS/D4",
+    "chipset": "Intel B760",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1700-ddr4",
+    "notes_ru": "Плата LGA1700 на чипсете Intel B760 с 4 слотами DDR4; работает с памятью DDR4 и несовместима с модулями DDR5.",
+    "notes_en": "LGA1700 board with the Intel B760 chipset and 4 DDR4 slots; uses DDR4 memory and is not compatible with DDR5 modules.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/B760M%20Pro%20RSD4/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-z590-e-gaming-wifi",
+    "vendor": "ASUS",
+    "model": "ROG STRIX Z590-E GAMING WIFI",
+    "chipset": "Intel Z590",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel Z590 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel Z590 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-strix/rog-strix-z590-e-gaming-wifi-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-b560-plus-wifi",
+    "vendor": "ASUS",
+    "model": "TUF GAMING B560-PLUS WIFI",
+    "chipset": "Intel B560",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel B560 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel B560 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b560-plus-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-b560m-a",
+    "vendor": "ASUS",
+    "model": "PRIME B560M-A",
+    "chipset": "Intel B560",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel B560 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel B560 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-b560m-a/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-z590-tomahawk-wifi",
+    "vendor": "MSI",
+    "model": "MAG Z590 TOMAHAWK WIFI",
+    "chipset": "Intel Z590",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel Z590 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel Z590 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-Z590-TOMAHAWK-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b560m-mortar-wifi",
+    "vendor": "MSI",
+    "model": "MAG B560M MORTAR WIFI",
+    "chipset": "Intel B560",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel B560 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel B560 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-B560M-MORTAR-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-b560m-pro-vdh-wifi",
+    "vendor": "MSI",
+    "model": "B560M PRO-VDH WIFI",
+    "chipset": "Intel B560",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel B560 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel B560 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/B560M-PRO-VDH-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-h510m-a-pro",
+    "vendor": "MSI",
+    "model": "H510M-A PRO",
+    "chipset": "Intel H510",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR4, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel H510 с 2 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel H510 chipset and 2 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/H510M-A-PRO/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-z590-aorus-elite-ax",
+    "vendor": "Gigabyte",
+    "model": "Z590 AORUS ELITE AX",
+    "chipset": "Intel Z590",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel Z590 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel Z590 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/Z590-AORUS-ELITE-AX-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b560m-ds3h",
+    "vendor": "Gigabyte",
+    "model": "B560M DS3H",
+    "chipset": "Intel B560",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel B560 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel B560 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B560M-DS3H-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-z590-steel-legend-wifi-6e",
+    "vendor": "ASRock",
+    "model": "Z590 Steel Legend WiFi 6E",
+    "chipset": "Intel Z590",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel Z590 с 4 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel Z590 chipset and 4 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/Z590%20Steel%20Legend%20WiFi%206E/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-h510m-hvs-r20",
+    "vendor": "ASRock",
+    "model": "H510M-HVS R2.0",
+    "chipset": "Intel H510",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR4, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "intel-lga1200-ddr4",
+    "notes_ru": "Плата LGA1200 на чипсете Intel H510 с 2 слотами DDR4; поддерживает процессоры Intel Core 10–11-го поколений и память DDR4.",
+    "notes_en": "LGA1200 board with the Intel H510 chipset and 2 DDR4 slots; supports 10th–11th Gen Intel Core processors and DDR4 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/H510M-HVS%20R2.0/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-z390-e-gaming",
+    "vendor": "ASUS",
+    "model": "ROG STRIX Z390-E GAMING",
+    "chipset": "Intel Z390",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel Z390 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel Z390 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-strix/rog-strix-z390-e-gaming-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-b365m-a",
+    "vendor": "ASUS",
+    "model": "PRIME B365M-A",
+    "chipset": "Intel B365",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel B365 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel B365 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-b365m-a/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-z270-a",
+    "vendor": "ASUS",
+    "model": "PRIME Z270-A",
+    "chipset": "Intel Z270",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel Z270 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel Z270 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-z270-a/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mpg-z390-gaming-pro-carbon-ac",
+    "vendor": "MSI",
+    "model": "MPG Z390 GAMING PRO CARBON AC",
+    "chipset": "Intel Z390",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel Z390 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel Z390 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MPG-Z390-GAMING-PRO-CARBON-AC/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-b360m-mortar",
+    "vendor": "MSI",
+    "model": "B360M MORTAR",
+    "chipset": "Intel B360",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel B360 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel B360 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/B360M-MORTAR/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-z270-a-pro",
+    "vendor": "MSI",
+    "model": "Z270-A PRO",
+    "chipset": "Intel Z270",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel Z270 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel Z270 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/Z270-A-PRO/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-z390-aorus-elite",
+    "vendor": "Gigabyte",
+    "model": "Z390 AORUS ELITE",
+    "chipset": "Intel Z390",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel Z390 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel Z390 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/Z390-AORUS-ELITE-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b360m-ds3h",
+    "vendor": "Gigabyte",
+    "model": "B360M DS3H",
+    "chipset": "Intel B360",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel B360 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel B360 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B360M-DS3H-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b365m-phantom-gaming-4",
+    "vendor": "ASRock",
+    "model": "B365M Phantom Gaming 4",
+    "chipset": "Intel B365",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1151-ddr4",
+    "notes_ru": "Плата LGA1151 на чипсете Intel B365 с 4 слотами DDR4; поддерживает процессоры Intel Core 6–9-го поколений в зависимости от чипсета и версии BIOS.",
+    "notes_en": "LGA1151 board with the Intel B365 chipset and 4 DDR4 slots; supports 6th–9th Gen Intel Core processors depending on the chipset and BIOS version.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/B365M%20Phantom%20Gaming%204/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-z97-a",
+    "vendor": "ASUS",
+    "model": "Z97-A",
+    "chipset": "Intel Z97",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR3, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1150-ddr3",
+    "notes_ru": "Плата LGA1150 на чипсете Intel Z97 с 4 слотами DDR3; поддерживает процессоры Intel Core 4-го поколения (Haswell) и память DDR3/DDR3L.",
+    "notes_en": "LGA1150 board with the Intel Z97 chipset and 4 DDR3 slots; supports 4th Gen Intel Core (Haswell) processors and DDR3/DDR3L memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/others/z97a/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-z97-gaming-5",
+    "vendor": "MSI",
+    "model": "Z97 GAMING 5",
+    "chipset": "Intel Z97",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR3, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1150-ddr3",
+    "notes_ru": "Плата LGA1150 на чипсете Intel Z97 с 4 слотами DDR3; поддерживает процессоры Intel Core 4-го поколения (Haswell) и память DDR3/DDR3L.",
+    "notes_en": "LGA1150 board with the Intel Z97 chipset and 4 DDR3 slots; supports 4th Gen Intel Core (Haswell) processors and DDR3/DDR3L memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/Z97-GAMING-5/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-z77-pro4",
+    "vendor": "ASRock",
+    "model": "Z77 Pro4",
+    "chipset": "Intel Z77",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR3, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "intel-lga1155-ddr3",
+    "notes_ru": "Плата LGA1155 на чипсете Intel Z77 с 4 слотами DDR3; поддерживает процессоры Intel Core 2–3-го поколений и память DDR3.",
+    "notes_en": "LGA1155 board with the Intel Z77 chipset and 4 DDR3 slots; supports 2nd–3rd Gen Intel Core processors and DDR3 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/Z77%20Pro4/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-b650-plus-wifi",
+    "vendor": "ASUS",
+    "model": "TUF GAMING B650-PLUS WIFI",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-b650-a-gaming-wifi",
+    "vendor": "ASUS",
+    "model": "ROG STRIX B650-A GAMING WIFI",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-proart-x670e-creator-wifi",
+    "vendor": "ASUS",
+    "model": "ProArt X670E-CREATOR WIFI",
+    "chipset": "AMD X670E",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD X670E с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD X670E chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/proart/proart-x670e-creator-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-prime-a620m-k",
+    "vendor": "ASUS",
+    "model": "PRIME A620M-K",
+    "chipset": "AMD A620",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR5, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD A620 с 2 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD A620 chipset and 2 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-k/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b650-tomahawk-wifi",
+    "vendor": "MSI",
+    "model": "MAG B650 TOMAHAWK WIFI",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b650m-mortar-wifi",
+    "vendor": "MSI",
+    "model": "MAG B650M MORTAR WIFI",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-B650M-MORTAR-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-x870-tomahawk-wifi",
+    "vendor": "MSI",
+    "model": "MAG X870 TOMAHAWK WIFI",
+    "chipset": "AMD X870",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD X870 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD X870 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b650-aorus-elite-ax",
+    "vendor": "Gigabyte",
+    "model": "B650 AORUS ELITE AX",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-12/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b650m-aorus-elite-ax",
+    "vendor": "Gigabyte",
+    "model": "B650M AORUS ELITE AX",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B650M-AORUS-ELITE-AX-rev-12/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-x870-aorus-elite-wifi7",
+    "vendor": "Gigabyte",
+    "model": "X870 AORUS ELITE WIFI7",
+    "chipset": "AMD X870",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD X870 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD X870 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-12/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-a620m-h",
+    "vendor": "Gigabyte",
+    "model": "A620M H",
+    "chipset": "AMD A620",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR5, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD A620 с 2 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD A620 chipset and 2 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/A620M-H-rev-21/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b650-steel-legend-wifi",
+    "vendor": "ASRock",
+    "model": "B650 Steel Legend WiFi",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/B650%20Steel%20Legend%20WiFi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b650m-pro-rs",
+    "vendor": "ASRock",
+    "model": "B650M Pro RS",
+    "chipset": "AMD B650",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD B650 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD B650 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/B650M%20Pro%20RS/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-x870-steel-legend-wifi",
+    "vendor": "ASRock",
+    "model": "X870 Steel Legend WiFi",
+    "chipset": "AMD X870",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR5, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am5",
+    "notes_ru": "Плата AM5 на чипсете AMD X870 с 4 слотами DDR5; поддерживает процессоры AMD Ryzen для AM5 и память DDR5.",
+    "notes_en": "AM5 board with the AMD X870 chipset and 4 DDR5 slots; supports AMD Ryzen processors for AM5 and DDR5 memory.",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-strix-b550-f-gaming-wifi",
+    "vendor": "ASUS",
+    "model": "ROG STRIX B550-F GAMING (WI-FI)",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B550 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B550 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-wi-fi-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-tuf-gaming-b550-plus",
+    "vendor": "ASUS",
+    "model": "TUF GAMING B550-PLUS",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B550 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B550 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/all-series/tuf-gaming-b550-plus/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-mag-b550m-mortar-wifi",
+    "vendor": "MSI",
+    "model": "MAG B550M MORTAR WIFI",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B550 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B550 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MAG-B550M-MORTAR-WIFI/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-b450-tomahawk-max-ii",
+    "vendor": "MSI",
+    "model": "B450 TOMAHAWK MAX II",
+    "chipset": "AMD B450",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B450 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B450 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/B450-TOMAHAWK-MAX-II/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-a520m-a-pro",
+    "vendor": "MSI",
+    "model": "A520M-A PRO",
+    "chipset": "AMD A520",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR4, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD A520 с 2 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD A520 chipset and 2 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.msi.com/Motherboard/A520M-A-PRO/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b550-aorus-elite-ax",
+    "vendor": "Gigabyte",
+    "model": "B550 AORUS ELITE AX",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B550 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B550 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B550-AORUS-ELITE-AX-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-b550m-ds3h",
+    "vendor": "Gigabyte",
+    "model": "B550M DS3H",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B550 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B550 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/B550M-DS3H-rev-10-11-12-13/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b550-steel-legend",
+    "vendor": "ASRock",
+    "model": "B550 Steel Legend",
+    "chipset": "AMD B550",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B550 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B550 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/B550%20Steel%20Legend/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-b450m-steel-legend",
+    "vendor": "ASRock",
+    "model": "B450M Steel Legend",
+    "chipset": "AMD B450",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": 4,
+    "topology": "4 слота DDR4, 2 DIMM на канал; 2 модуля = 1DPC, 4 модуля = 2DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD B450 с 4 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD B450 chipset and 4 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/B450M%20Steel%20Legend/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-a520m-hvs",
+    "vendor": "ASRock",
+    "model": "A520M-HVS",
+    "chipset": "AMD A520",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 2,
+    "ranks_per_channel_max": 2,
+    "topology": "2 слота DDR4, 1 DIMM на канал; 2 модуля = 1DPC",
+    "platform_profile": "amd-am4",
+    "notes_ru": "Плата AM4 на чипсете AMD A520 с 2 слотами DDR4; поддерживает процессоры AMD Ryzen для AM4 (набор поддерживаемых поколений зависит от чипсета и BIOS).",
+    "notes_en": "AM4 board with the AMD A520 chipset and 2 DDR4 slots; supports AMD Ryzen processors for AM4 (supported generations depend on the chipset and BIOS).",
+    "bios_notes": "Проверяйте актуальную версию BIOS на странице поддержки производителя.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/A520M-HVS/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  }
+]

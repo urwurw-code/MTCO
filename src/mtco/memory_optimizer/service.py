@@ -82,7 +82,9 @@ class MemoryOptimizer:
             platform = generic_profile(mtype.value)
         if platform is None:  # pragma: no cover
             raise ValueError("Не найден профиль платформы")
-        p_safe, p_typ, p_ext = platform.frequency_limits(mtype.value, int(request.dimm_count))
+        p_safe, p_typ, p_ext = platform.frequency_limits(
+            mtype.value, int(request.dimm_count), self.engine._effective_channels(request, platform),
+        )
         # A known IC can impose a lower envelope than the platform.  Generic
         # fallback uses platform envelopes but caps performance/extreme at the
         # user's target unless allow_exceed_target is explicitly requested.

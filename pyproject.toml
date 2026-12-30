@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mtco"
-version = "0.2.0"
+version = "0.3.0"
 description = "Memory Timing Calculator & Optimizer for DDR3/DDR4/DDR5 on Windows"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,6 +14,7 @@ dependencies = [
     "PySide6-Essentials>=6.7,<7",
     "psutil>=5.9",
     "reportlab>=4.0",
+    "xlsxwriter>=3.1",
 ]
 
 [project.optional-dependencies]

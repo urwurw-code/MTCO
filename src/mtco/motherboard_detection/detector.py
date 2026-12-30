@@ -14,6 +14,13 @@ log = get_logger(__name__)
 
 _CHIPSET_RE = re.compile(r"\b([XZBHQA])(\d{3})(E)?\b", re.I)
 
+# Two-digit Intel X-series and AMD workstation chipset names are common in
+# retail model strings; inferring them is still low-confidence metadata.
+_HEDT_CHIPSETS = {
+    "X58": "Intel", "X79": "Intel", "X99": "Intel", "X299": "Intel",
+    "X399": "AMD", "TRX40": "AMD", "WRX80": "AMD", "TRX50": "AMD", "WRX90": "AMD",
+}
+
 
 def _intel_or_amd(vendor: str, chipset: str) -> str:
     letter, number = chipset[0].upper(), chipset[1:4]
@@ -35,6 +42,10 @@ def infer_chipset(model: str, cpu_vendor: str = "") -> tuple[str, str]:
     Returns ``(chipset, source)``.  A model name is weak evidence: OEM boards
     often omit the chipset, and some model names include other numbers.
     """
+    upper = (model or "").upper()
+    for chipset, vendor in _HEDT_CHIPSETS.items():
+        if re.search(rf"(?<![A-Z0-9]){re.escape(chipset)}(?![A-Z0-9])", upper):
+            return f"{vendor} {chipset}", "Inferred from board model"
     match = _CHIPSET_RE.search(model or "")
     if not match:
         # Common ASRock/Gigabyte suffixes such as "B760M" still match the regex.

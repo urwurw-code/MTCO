@@ -150,7 +150,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         context = AppContext.create()
         setup_logging(context.paths.logs)
         log.info("Starting %s %s (Python %s)", APP_NAME, __version__, sys.version.split()[0])
-        apply_theme(app, context.settings.theme())
+        apply_theme(
+            app, context.settings.theme(),
+            contrast=str(context.settings.get("contrast", "normal") or "normal"),
+            font_scale=int(context.settings.get("font_scale", 100) or 100),
+        )
         window = MainWindow(context)
         window.setWindowIcon(make_icon())
         window.show()

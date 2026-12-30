@@ -79,7 +79,7 @@ class BasePage(QWidget):
         self.info(self.t("PDF сохранён", "PDF saved"), self.t("Файл отчёта:\n", "Report file:\n") + str(saved))
         return str(saved)
 
-    def preview_report_print(self, data: Any) -> None:
+    def preview_report_print(self, data: Any, mode: str = "full") -> None:
         """Show a print preview for a ReportData object and let the user print it."""
         from PySide6.QtGui import QPageSize
         from PySide6.QtPrintSupport import QPrinter, QPrintPreviewDialog
@@ -87,7 +87,7 @@ class BasePage(QWidget):
         from mtco.gui.reporting import make_print_document
 
         try:
-            document = make_print_document(data, self)
+            document = make_print_document(data, self, mode=mode)
             printer = QPrinter(QPrinter.PrinterMode.HighResolution)
             printer.setDocName(data.title or "MTCO report")
             printer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))

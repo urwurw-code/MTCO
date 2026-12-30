@@ -8,7 +8,9 @@ from typing import Any
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
+    QDialog,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -30,8 +32,11 @@ from mtco.gui.pages.base import BasePage
 from mtco.gui.state import AppState
 from mtco.gui.widgets import Banner, fill_table, make_table
 from mtco.gui.workers import TaskRunner
+from mtco.guides import build_bios_guide_html
 from mtco.report_generator import ReportData, export_report
+from mtco.report_generator.excel import export_xlsx
 from mtco.timing_engine.definitions import GROUP_ORDER, TIMING_BY_KEY
+from mtco.verification import compare_plan_to_live
 
 
 class ProfilesPage(BasePage):
@@ -44,7 +49,10 @@ class ProfilesPage(BasePage):
     def __init__(self, state: AppState, runner: TaskRunner, parent: QWidget | None = None) -> None:
         super().__init__(state, runner, parent)
         self._records = []
-        top = QHBoxLayout()
+        self._all_records = []
+        self.verify_result = None
+        self._verify_record_id = ""
+        first_row = QHBoxLayout()
         self.import_btn = QPushButton(self.t("Импорт JSON…", "Import JSON…"))
         self.import_btn.clicked.connect(self._import)
         self.export_selected_btn = QPushButton(self.t("Экспорт выбранных JSON…", "Export selected JSON…"))
@@ -53,19 +61,61 @@ class ProfilesPage(BasePage):
         self.export_all_btn.clicked.connect(self._export_all)
         self.csv_btn = QPushButton(self.t("Экспорт CSV…", "Export CSV…"))
         self.csv_btn.clicked.connect(self._export_csv)
+        self.delete_btn = QPushButton(self.t("Удалить", "Delete"))
+        self.delete_btn.setProperty("variant", "danger")
+        self.delete_btn.clicked.connect(self._delete)
+        for button in (self.import_btn, self.export_selected_btn, self.export_all_btn, self.csv_btn, self.delete_btn):
+            first_row.addWidget(button)
+        first_row.addStretch(1)
+        self.root.addLayout(first_row)
+
+        second_row = QHBoxLayout()
         self.report_html_btn = QPushButton(self.t("Отчёт HTML…", "Report HTML…"))
         self.report_html_btn.clicked.connect(lambda: self._export_report("html"))
         self.report_pdf_btn = QPushButton(self.t("Отчёт PDF…", "Report PDF…"))
         self.report_pdf_btn.clicked.connect(lambda: self._export_report("pdf"))
+        self.xlsx_btn = QPushButton(self.t("Отчёт XLSX…", "Report XLSX…"))
+        self.xlsx_btn.clicked.connect(lambda: self._export_report("xlsx"))
         self.report_print_btn = QPushButton(self.t("Печать…", "Print…"))
         self.report_print_btn.clicked.connect(self._print_report)
-        self.delete_btn = QPushButton(self.t("Удалить", "Delete"))
-        self.delete_btn.setProperty("variant", "danger")
-        self.delete_btn.clicked.connect(self._delete)
-        for button in (self.import_btn, self.export_selected_btn, self.export_all_btn, self.csv_btn, self.report_html_btn, self.report_pdf_btn, self.report_print_btn, self.delete_btn):
-            top.addWidget(button)
-        top.addStretch(1)
-        self.root.addLayout(top)
+        self.bios_guide_btn = QPushButton(self.t("Инструкция BIOS…", "BIOS guide…"))
+        self.bios_guide_btn.clicked.connect(self._bios_guide_dialog)
+        self.verify_btn = QPushButton(self.t("Сверить с Live", "Compare with Live"))
+        self.verify_btn.clicked.connect(self._verify_plan)
+        second_row.addWidget(QLabel(self.t("Вариант отчёта:", "Report variant:")))
+        self.report_mode_combo = QComboBox()
+        self.report_mode_combo.addItem(self.t("Полный — все тайминги и SPD", "Full — every timing and SPD"), "full")
+        self.report_mode_combo.addItem(self.t("Краткий — первичные и ключевые", "Compact — primary and key timings"), "compact")
+        self.report_mode_combo.setToolTip(self.t(
+            "Влияет на HTML, PDF и печать. XLSX всегда содержит полные листы Summary/Profiles/Timings/SPD/Notes.",
+            "Applies to HTML, PDF and printing. XLSX always contains all sheets Summary/Profiles/Timings/SPD/Notes.",
+        ))
+        saved_mode = str(self.ctx.settings.get("profiles_report_mode", "full") or "full")
+        mode_index = self.report_mode_combo.findData(saved_mode)
+        if mode_index >= 0:
+            self.report_mode_combo.setCurrentIndex(mode_index)
+        self.report_mode_combo.currentIndexChanged.connect(self._report_mode_changed)
+        second_row.addWidget(self.report_mode_combo)
+        for button in (self.report_html_btn, self.report_pdf_btn, self.xlsx_btn, self.report_print_btn,
+                       self.bios_guide_btn, self.verify_btn):
+            second_row.addWidget(button)
+        second_row.addStretch(1)
+        self.root.addLayout(second_row)
+
+        filters = QHBoxLayout()
+        self.search_edit = QLineEdit(str(self.ctx.settings.get("profiles_search", "") or ""))
+        self.search_edit.setPlaceholderText(self.t(
+            "Поиск по имени, тегам, IC, платформе, источнику…",
+            "Search by name, tags, IC, platform, source…",
+        ))
+        self.search_edit.textChanged.connect(self._filters_changed)
+        self.favorites_only = QCheckBox(self.t("Только избранные", "Favorites only"))
+        self.favorites_only.setChecked(bool(self.ctx.settings.get("profiles_favorites_only", False)))
+        self.favorites_only.toggled.connect(self._filters_changed)
+        filters.addWidget(QLabel(self.t("Фильтр:", "Filter:")))
+        filters.addWidget(self.search_edit, 1)
+        filters.addWidget(self.favorites_only)
+        self.root.addLayout(filters)
         self.banner = Banner(self.t(
             "Профиль — это рекомендация/расчёт. MTCO не записывает BIOS и не применяет настройки автоматически. Статус «Пройден» означает лишь зафиксированное свидетельство теста, а не гарантию стабильности.",
             "A profile is a recommendation/estimate. MTCO does not write BIOS or apply settings automatically. “Passed” only reflects recorded test evidence, not a stability guarantee.",
@@ -76,7 +126,7 @@ class ProfilesPage(BasePage):
         left_layout = QVBoxLayout(left)
         left_layout.setContentsMargins(0, 0, 0, 0)
         self.table = make_table(
-            [self.t("Название", "Name"), self.t("Вариант", "Variant"), self.t("Тип", "Type"), self.t("MT/s", "MT/s"),
+            [self.t("★", "★"), self.t("Название", "Name"), self.t("Вариант", "Variant"), self.t("Тип", "Type"), self.t("MT/s", "MT/s"),
              self.t("Риск", "Risk"), self.t("Статус", "Status"), self.t("Обновлён", "Updated"), self.t("Источник", "Source")],
             min_height=360,
         )
@@ -99,6 +149,30 @@ class ProfilesPage(BasePage):
         self.compare_table = make_table([self.t("Параметр", "Parameter"), self.t("A", "A"), self.t("B", "B"), self.t("Совпадает", "Same")], min_height=260)
         compare_layout.addWidget(self.compare_table, 1)
         right.addTab(self.compare_view, self.t("Сравнение", "Compare"))
+        self.verify_view = QWidget()
+        verify_layout = QVBoxLayout(self.verify_view)
+        verify_layout.setContentsMargins(10, 10, 10, 10)
+        self.verify_hint = QLabel(self.t(
+            "Выберите сохранённый профиль и нажмите «Сверить с Live» после перезагрузки. "
+            "Сверка сопоставляет план с текущими live-таймингами; SMBIOS и недоступные поля помечаются как «недоступно».",
+            "Select a saved profile and click “Compare with Live” after reboot. The comparison checks the plan against current live timings; SMBIOS and unavailable fields are marked unavailable.",
+        ))
+        self.verify_hint.setObjectName("Small")
+        self.verify_hint.setWordWrap(True)
+        verify_layout.addWidget(self.verify_hint)
+        self.verify_summary = QLabel("")
+        self.verify_summary.setWordWrap(True)
+        verify_layout.addWidget(self.verify_summary)
+        self.verify_table = make_table([
+            self.t("Параметр", "Parameter"), self.t("План", "Plan"), self.t("Факт (Live)", "Actual (Live)"),
+            self.t("Статус", "Status"), self.t("Примечание", "Note"),
+        ], min_height=260)
+        verify_layout.addWidget(self.verify_table, 1)
+        self.verify_notes = QLabel("")
+        self.verify_notes.setObjectName("Small")
+        self.verify_notes.setWordWrap(True)
+        verify_layout.addWidget(self.verify_notes)
+        right.addTab(self.verify_view, self.t("Сверка с Live", "Live check"))
         self.history_table = make_table([self.t("Время", "Time"), self.t("Действие", "Action"), self.t("Детали", "Details")], min_height=260)
         right.addTab(self.history_table, self.t("История", "History"))
         meta_page = QWidget()
@@ -109,11 +183,13 @@ class ProfilesPage(BasePage):
             self.status_combo.addItem(status_label(status.value, self.language), status.value)
         self.tags_edit = QLineEdit()
         self.notes_edit = QPlainTextEdit()
+        self.favorite_check = QCheckBox(self.t("Избранный профиль", "Favorite profile"))
         self.save_meta_btn = QPushButton(self.t("Сохранить метаданные", "Save metadata"))
         self.save_meta_btn.setProperty("variant", "primary")
         self.save_meta_btn.clicked.connect(self._save_meta)
         meta_layout.addRow(self.t("Название", "Name"), self.name_edit)
         meta_layout.addRow(self.t("Статус", "Status"), self.status_combo)
+        meta_layout.addRow("", self.favorite_check)
         meta_layout.addRow(self.t("Теги (через запятую)", "Tags (comma-separated)"), self.tags_edit)
         meta_layout.addRow(self.t("Заметки", "Notes"), self.notes_edit)
         meta_layout.addRow("", self.save_meta_btn)
@@ -130,12 +206,27 @@ class ProfilesPage(BasePage):
 
     def refresh(self) -> None:
         selected_ids = [r.id for r in self._selected_records()]
-        self._records = self.ctx.profiles.list()
+        self._all_records = self.ctx.profiles.list()
+        query = self.search_edit.text().strip().lower()
+        only_favorites = self.favorites_only.isChecked()
+        self._records = []
+        for record in self._all_records:
+            plan = record.plan or {}
+            if only_favorites and not record.is_favorite:
+                continue
+            haystack = " ".join([
+                record.name, " ".join(record.tags), record.source, record.notes,
+                str(plan.get("tier", "")), str(plan.get("memory_type", "")),
+                str(plan.get("ic_label", "")), str(plan.get("platform_label", "")),
+            ]).lower()
+            if query and query not in haystack:
+                continue
+            self._records.append(record)
         rows = []
         for record in self._records:
             plan = record.plan or {}
             rows.append((
-                record.name, plan.get("tier", "—"), plan.get("memory_type", "—"), plan.get("frequency_mts", "—"),
+                "★" if record.is_favorite else "", record.name, plan.get("tier", "—"), plan.get("memory_type", "—"), plan.get("frequency_mts", "—"),
                 risk_label(str(plan.get("risk", "")), self.language), status_label(record.status, self.language),
                 (record.updated_at or "").replace("T", " ")[:16], record.source,
             ))
@@ -147,16 +238,31 @@ class ProfilesPage(BasePage):
                 self.table.selectRow(row)
         self.table.blockSignals(False)
         if not self._records:
-            self.plan_view.setHtml("<p>" + html.escape(self.t("Профилей пока нет. Сохраните вариант в Timing Calculator или Memory Optimizer.", "No profiles yet. Save a variant in Timing Calculator or Memory Optimizer.")) + "</p>")
+            if self._all_records:
+                message = self.t("Нет профилей, соответствующих фильтру. Измените поиск или снимите «Только избранные».", "No profiles match the filter. Change the search or turn off “Favorites only”.")
+            else:
+                message = self.t("Профилей пока нет. Сохраните вариант в Timing Calculator или Memory Optimizer.", "No profiles yet. Save a variant in Timing Calculator or Memory Optimizer.")
+            self.plan_view.setHtml("<p>" + html.escape(message) + "</p>")
             self.compare_table.setRowCount(0)
             self.history_table.setRowCount(0)
+            self._clear_verification()
         else:
             if self.table.currentRow() < 0:
                 self.table.selectRow(0)
             self._selection_changed()
         has = bool(self._records)
-        for button in (self.export_selected_btn, self.export_all_btn, self.csv_btn, self.report_html_btn, self.report_pdf_btn, self.report_print_btn, self.delete_btn):
+        for button in (self.export_selected_btn, self.export_all_btn, self.csv_btn, self.report_html_btn,
+                       self.report_pdf_btn, self.xlsx_btn, self.report_print_btn, self.delete_btn,
+                       self.bios_guide_btn, self.verify_btn):
             button.setEnabled(has)
+
+    def _filters_changed(self) -> None:
+        self.ctx.settings.set("profiles_search", self.search_edit.text())
+        self.ctx.settings.set("profiles_favorites_only", bool(self.favorites_only.isChecked()))
+        self.refresh()
+
+    def _report_mode_changed(self) -> None:
+        self.ctx.settings.set("profiles_report_mode", str(self.report_mode_combo.currentData() or "full"))
 
     def _selected_records(self):
         rows = sorted({index.row() for index in self.table.selectionModel().selectedRows()}) if self.table.selectionModel() else []
@@ -182,6 +288,9 @@ class ProfilesPage(BasePage):
             self.status_combo.setCurrentIndex(idx)
         self.tags_edit.setText(", ".join(record.tags))
         self.notes_edit.setPlainText(record.notes)
+        self.favorite_check.setChecked(bool(record.is_favorite))
+        if self._verify_record_id and self._verify_record_id != record.id:
+            self._clear_verification()
         selected = self._selected_records()
         if len(selected) >= 2:
             left, right = selected[0], selected[1]
@@ -317,6 +426,17 @@ class ProfilesPage(BasePage):
             self.t("Отчёт включает выбранные профили. Расчётные значения не являются результатами тестов.", "The report includes the selected profiles. Calculated values are not test results."),
             self.t("SPD и Live-данные включены в том виде, в каком они были получены в текущей сессии.", "SPD and Live data are included as captured in the current session."),
         ]
+        if len(records) > 1:
+            try:
+                diff_rows = self.ctx.profiles.compare(records[0], records[1])
+                changed = [str(row.get("parameter")) for row in diff_rows if not row.get("same")]
+                if changed:
+                    notes.append(self.t(
+                        f"Сравнительный отчёт: «{records[0].name}» и «{records[1].name}» различаются по полям — " + ", ".join(changed[:12]) + ".",
+                        f"Comparison: “{records[0].name}” and “{records[1].name}” differ in — " + ", ".join(changed[:12]) + ".",
+                    ))
+            except Exception:
+                pass
         return ReportData(
             language=self.language, title=self.t("Отчёт Memory Timing Calculator & Optimizer", "Memory Timing Calculator & Optimizer report"),
             hardware=hardware, live=live, spd=spd, plans=plans, baseline=baseline, extra_notes=notes,
@@ -327,13 +447,19 @@ class ProfilesPage(BasePage):
         if not records:
             self.info(self.t("Нет профиля", "No profile"), self.t("Выберите профиль, для которого нужен отчёт.", "Select a profile to report on."))
             return
-        ext = "html" if kind == "html" else "pdf"
-        path = self.get_save_path(self.t("Сохранить отчёт", "Save report"), f"mtco_report.{ext}", "HTML (*.html)" if kind == "html" else "PDF (*.pdf)")
+        ext = kind if kind in {"html", "pdf", "xlsx"} else "pdf"
+        file_filter = {
+            "html": "HTML (*.html)", "pdf": "PDF (*.pdf)", "xlsx": "Excel (*.xlsx)",
+        }[ext]
+        path = self.get_save_path(self.t("Сохранить отчёт", "Save report"), f"mtco_report.{ext}", file_filter)
         if not path:
             return
+        if not path.lower().endswith("." + ext):
+            path += "." + ext
         data = self._build_report_data(records)
+        mode = str(self.report_mode_combo.currentData() or "full")
         try:
-            result_path = export_report(data, path)
+            result_path = export_xlsx(data, path) if ext == "xlsx" else export_report(data, path, mode=mode)
         except Exception as exc:
             self.show_error(self.t("Ошибка формирования отчёта", "Report error"), str(exc))
             return
@@ -344,7 +470,171 @@ class ProfilesPage(BasePage):
         if not records:
             self.info(self.t("Нет профиля", "No profile"), self.t("Выберите профиль, для которого нужен отчёт.", "Select a profile to report on."))
             return
-        self.preview_report_print(self._build_report_data(records))
+        self.preview_report_print(
+            self._build_report_data(records),
+            mode=str(self.report_mode_combo.currentData() or "full"),
+        )
+
+    # ------------------------------------------------------- Live verification
+    def _clear_verification(self) -> None:
+        self.verify_result = None
+        self._verify_record_id = ""
+        self.verify_summary.setText("")
+        self.verify_table.setRowCount(0)
+        self.verify_notes.setText("")
+
+    def _verify_plan(self) -> None:
+        record = self._current_record()
+        if record is None:
+            self.info(self.t("Нет профиля", "No profile"), self.t("Выберите профиль для сверки.", "Select a profile to check."))
+            return
+        try:
+            result = compare_plan_to_live(
+                record.plan, self.state.live, hardware=self.state.hardware, language=self.language,
+            )
+        except Exception as exc:
+            self.show_error(self.t("Ошибка сверки", "Verification error"), str(exc))
+            return
+        self.verify_result = result
+        self._verify_record_id = record.id
+        labels = {
+            "match": self.t("Совпадает", "Match"),
+            "mismatch": self.t("Расхождение", "Mismatch"),
+            "unavailable": self.t("Недоступно", "Unavailable"),
+            "not_supported": self.t("Не поддерживается", "Not supported"),
+        }
+        rows = []
+        for row in result.rows:
+            label = row.label_en if self.language == "en" else row.label_ru
+            note = row.note_en if self.language == "en" else row.note_ru
+            rows.append((label, fmt(row.planned), fmt(row.actual), labels.get(row.status, row.status), note))
+        fill_table(
+            self.verify_table, rows,
+            empty_text=self.t("Нет полей для сверки в этом профиле.", "No fields to compare in this profile."),
+        )
+        self.verify_summary.setText(result.summary(self.language))
+        notes = result.notes_en if self.language == "en" else result.notes_ru
+        adapter = ""
+        if self.state.live is not None:
+            adapter = f"{self.state.live.adapter} · {self.state.live.adapter_source}"
+        self.verify_notes.setText(
+            (self.t("Live-источник: ", "Live source: ") + adapter + "\n" if adapter else "")
+            + "\n".join("• " + note for note in notes)
+        )
+
+    # ---------------------------------------------------------- BIOS guide
+    def build_bios_guide_html(self, record=None) -> str:
+        record = record or self._current_record()
+        if record is None:
+            return ""
+        hardware = self.state.hardware.to_dict() if self.state.hardware is not None else None
+        return build_bios_guide_html(
+            record, hardware=hardware, live=self.state.live, language=self.language,
+        )
+
+    @staticmethod
+    def _bios_guide_document(html_text: str, parent=None):
+        from PySide6.QtGui import QFont, QTextDocument
+
+        document = QTextDocument(parent)
+        document.setDocumentMargin(12)
+        font = QFont("Segoe UI")
+        font.setPointSize(9)
+        document.setDefaultFont(font)
+        document.setHtml(html_text)
+        return document
+
+    def export_bios_guide_file(self, record, path: str | Path, kind: str = "html") -> Path:
+        """Write the BIOS guide as HTML or PDF without opening a dialog."""
+        destination = Path(path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        html_text = self.build_bios_guide_html(record)
+        if not html_text:
+            raise ValueError("No profile selected for the BIOS guide")
+        if kind == "html":
+            destination.write_text(html_text, encoding="utf-8")
+            return destination
+        if kind != "pdf":
+            raise ValueError(f"Unsupported BIOS guide format: {kind}")
+        from PySide6.QtGui import QPageSize
+        from PySide6.QtPrintSupport import QPrinter
+
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
+        printer.setOutputFileName(str(destination))
+        printer.setDocName("MTCO BIOS guide")
+        printer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
+        document = self._bios_guide_document(html_text)
+        document.print_(printer)
+        document.deleteLater()
+        return destination
+
+    def _bios_guide_dialog(self) -> None:
+        record = self._current_record()
+        if record is None:
+            self.info(self.t("Нет профиля", "No profile"), self.t("Выберите профиль для инструкции BIOS.", "Select a profile for the BIOS guide."))
+            return
+        try:
+            html_text = self.build_bios_guide_html(record)
+        except Exception as exc:
+            self.show_error(self.t("Ошибка инструкции", "Guide error"), str(exc))
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.t("Инструкция по вводу настроек в BIOS", "BIOS setup guide"))
+        dialog.resize(980, 780)
+        layout = QVBoxLayout(dialog)
+        browser = QTextBrowser()
+        browser.setOpenExternalLinks(False)
+        browser.setHtml(html_text)
+        layout.addWidget(browser, 1)
+        buttons = QHBoxLayout()
+        save_html = QPushButton(self.t("Сохранить HTML…", "Save HTML…"))
+        save_pdf = QPushButton(self.t("Сохранить PDF…", "Save PDF…"))
+        print_btn = QPushButton(self.t("Печать…", "Print…"))
+        close_btn = QPushButton(self.t("Закрыть", "Close"))
+
+        def save(kind: str) -> None:
+            ext = "html" if kind == "html" else "pdf"
+            path = self.get_save_path(
+                self.t("Сохранить инструкцию BIOS", "Save BIOS guide"),
+                f"mtco_bios_guide.{ext}",
+                "HTML (*.html)" if ext == "html" else "PDF (*.pdf)",
+            )
+            if not path:
+                return
+            if not path.lower().endswith("." + ext):
+                path += "." + ext
+            try:
+                saved = self.export_bios_guide_file(record, path, ext)
+            except Exception as exc:
+                self.show_error(self.t("Ошибка сохранения", "Save error"), str(exc))
+                return
+            self.info(self.t("Инструкция сохранена", "Guide saved"), self.t("Файл:\n", "File:\n") + str(saved))
+
+        def print_guide() -> None:
+            from PySide6.QtGui import QPageSize
+            from PySide6.QtPrintSupport import QPrinter, QPrintPreviewDialog
+
+            printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+            printer.setDocName("MTCO BIOS guide")
+            printer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
+            preview = QPrintPreviewDialog(printer, dialog)
+            preview.setWindowTitle(self.t("Предпросмотр печати", "Print preview"))
+            document = self._bios_guide_document(html_text, dialog)
+            preview.paintRequested.connect(document.print_)
+            preview.exec()
+            document.deleteLater()
+
+        save_html.clicked.connect(lambda: save("html"))
+        save_pdf.clicked.connect(lambda: save("pdf"))
+        print_btn.clicked.connect(print_guide)
+        close_btn.clicked.connect(dialog.accept)
+        for button in (save_html, save_pdf, print_btn):
+            buttons.addWidget(button)
+        buttons.addStretch(1)
+        buttons.addWidget(close_btn)
+        layout.addLayout(buttons)
+        dialog.exec()
 
     def _delete(self) -> None:
         selected = self._selected_records()
@@ -366,7 +656,11 @@ class ProfilesPage(BasePage):
             return
         tags = [tag.strip() for tag in self.tags_edit.text().split(",") if tag.strip()]
         try:
-            self.ctx.profiles.update_meta(record.id, name=name, notes=self.notes_edit.toPlainText(), tags=tags, status=str(self.status_combo.currentData()))
+            self.ctx.profiles.update_meta(
+                record.id, name=name, notes=self.notes_edit.toPlainText(), tags=tags,
+                status=str(self.status_combo.currentData()),
+                is_favorite=bool(self.favorite_check.isChecked()),
+            )
         except Exception as exc:
             self.show_error(self.t("Ошибка сохранения", "Save error"), str(exc))
             return

@@ -76,7 +76,11 @@ class ProfileService:
         self.repo.save(record)
         return record
 
-    def update_meta(self, profile_id: str, *, name: str | None = None, notes: str | None = None, tags: list[str] | None = None, status: str | None = None) -> ProfileRecord:
+    def update_meta(
+        self, profile_id: str, *, name: str | None = None, notes: str | None = None,
+        tags: list[str] | None = None, status: str | None = None,
+        is_favorite: bool | None = None,
+    ) -> ProfileRecord:
         record = self.repo.get(profile_id)
         if record is None:
             raise ProfileError("Профиль не найден.")
@@ -90,6 +94,8 @@ class ProfileService:
             record.tags = list(tags)
         if status is not None:
             record.status = status
+        if is_favorite is not None:
+            record.is_favorite = bool(is_favorite)
         record = self.repo.save(record, "edited", "Изменены метаданные профиля.")
         return record
 
@@ -123,6 +129,7 @@ class ProfileService:
                 "plan": copy.deepcopy(record.plan),
                 "hardware": copy.deepcopy(record.hardware),
                 "tags": list(record.tags),
+                "is_favorite": bool(record.is_favorite),
             },
         }
 

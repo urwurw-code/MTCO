@@ -78,11 +78,11 @@ def test_hardware_detector_from_captured_cim_shape(app_context):
 def test_hardware_detector_unknown_board_and_manual_snapshot(app_context):
     ctx = app_context
     raw = {key: (value[:] if isinstance(value, list) else value) for key, value in RAW_WMI.items()}
-    raw["baseboard"] = [{"Manufacturer": "UnknownVendor", "Product": "Mystery X99 Board", "Version": "", "SerialNumber": ""}]
+    raw["baseboard"] = [{"Manufacturer": "UnknownVendor", "Product": "Mystery Board", "Version": "", "SerialNumber": ""}]
     raw["bios"] = [{"SMBIOSBIOSVersion": "1.0", "Version": "x", "ReleaseDate": "/Date(1782422400000)/"}]
     service = HardwareDetectionService(ctx.board_db)
     snap = service._build_snapshot(raw, REGISTRY)
-    assert snap.motherboard.chipset == ""  # X99 is not in the supported desktop pattern set
+    assert snap.motherboard.chipset == ""
     assert snap.motherboard.chipset_confidence == "unknown"
     assert any("Чипсет не определён" in w for w in snap.warnings)
     assert snap.platform_profile_id == "intel-lga1700-ddr5"

@@ -37,7 +37,7 @@ class JsonCollectionRepository:
     """JSON payload collection for user DRAM ICs and user motherboards."""
 
     def __init__(self, db: Any, table: str) -> None:
-        if table not in {"user_dram_ics", "user_motherboards"}:
+        if table not in {"user_dram_ics", "user_motherboards", "user_memory_kits", "user_qvl"}:
             raise ValueError("Unsupported collection table")
         self._db = db
         self._table = table
@@ -109,6 +109,7 @@ class ProfileRepository:
             plan=safe_json(row["plan_json"], {}),
             hardware=safe_json(row["hardware_json"], {}),
             tags=safe_json(row["tags_json"], []),
+            is_favorite=bool(row["is_favorite"]) if "is_favorite" in row.keys() else False,
         )
 
     def save(self, record: ProfileRecord, history_action: str = "", history_details: str = "") -> ProfileRecord:
@@ -122,19 +123,20 @@ class ProfileRepository:
             self._db.conn.execute(
                 """
                 INSERT INTO profiles(id, name, created_at, updated_at, status, source, notes,
-                                     plan_json, hardware_json, tags_json)
-                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                     plan_json, hardware_json, tags_json, is_favorite)
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
                     name = excluded.name, updated_at = excluded.updated_at,
                     status = excluded.status, source = excluded.source, notes = excluded.notes,
                     plan_json = excluded.plan_json, hardware_json = excluded.hardware_json,
-                    tags_json = excluded.tags_json
+                    tags_json = excluded.tags_json, is_favorite = excluded.is_favorite
                 """,
                 (
                     record.id, record.name, record.created_at, record.updated_at, record.status,
                     record.source, record.notes, json.dumps(record.plan, ensure_ascii=False),
                     json.dumps(record.hardware, ensure_ascii=False),
                     json.dumps(record.tags, ensure_ascii=False),
+                    1 if record.is_favorite else 0,
                 ),
             )
             if history_action:

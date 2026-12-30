@@ -1,0 +1,949 @@
+[
+  {
+    "id": "gskill-f5-6000j3038f16gx2-tz5nr",
+    "vendor": "G.Skill",
+    "family": "Trident Z5 Neo RGB",
+    "part_number": "F5-6000J3038F16GX2-TZ5NR",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 38,
+      "tRP": 38,
+      "tRAS": 96
+    },
+    "voltage_v": 1.35,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. Официальная страница заявляет Intel XMP 3.0 и AMD EXPO; в profile указан EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. The official page lists Intel XMP 3.0 and AMD EXPO; profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "gskill-f5-7200j3445g16gx2-tz5rk",
+    "vendor": "G.Skill",
+    "family": "Trident Z5 RGB",
+    "part_number": "F5-7200J3445G16GX2-TZ5RK",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 7200,
+    "timings": {
+      "tCL": 34,
+      "tRCD": 45,
+      "tRP": 45,
+      "tRAS": 115
+    },
+    "voltage_v": 1.4,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.gskill.com/specification/165/374/1665644656/F5-7200J3445G16GX2-TZ5RK-Specification",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "gskill-f5-6000j3238g32gx2-tz5nr",
+    "vendor": "G.Skill",
+    "family": "Trident Z5 Neo RGB",
+    "part_number": "F5-6000J3238G32GX2-TZ5NR",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 32,
+      "tRCD": 38,
+      "tRP": 38,
+      "tRAS": 96
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.gskill.com/tw/specification/203/391/1665020956/F5-6000J3238G32GX2-TZ5NR-Specification",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. Официальная страница заявляет Intel XMP 3.0 и AMD EXPO; в profile указан EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. The official page lists Intel XMP 3.0 and AMD EXPO; profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "gskill-f4-3600c18d-16gvk",
+    "vendor": "G.Skill",
+    "family": "Ripjaws V",
+    "part_number": "F4-3600C18D-16GVK",
+    "memory_type": "DDR4",
+    "kit_capacity_gb": 16,
+    "module_capacity_gb": 8,
+    "module_count": 2,
+    "rated_mts": 3600,
+    "timings": {
+      "tCL": 18,
+      "tRCD": 22,
+      "tRP": 22,
+      "tRAS": 42
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 2.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "",
+    "ic_family": "",
+    "ic_confidence": "unknown",
+    "sources": [
+      "https://www.gskill.com/specification/165/184/1562832515/F4-3600C18D-16GVK-Specification",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-f-gaming-wi-fi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-z590-e-gaming-wifi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B550-F GAMING (WI-FI), ROG STRIX Z590-E GAMING WIFI. Профили в QVL: XMP. В QVL разных плат указаны разные производители IC (SK Hynix / Samsung); поэтому ic_vendor и ic_family оставлены пустыми, ic_confidence = unknown.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B550-F GAMING (WI-FI), ROG STRIX Z590-E GAMING WIFI. QVL profiles: XMP. Different ASUS QVL boards report different chip vendors (SK Hynix / Samsung); ic_vendor and ic_family are therefore blank and ic_confidence = unknown."
+  },
+  {
+    "id": "gskill-f4-3200c16d-32gtzn",
+    "vendor": "G.Skill",
+    "family": "Trident Z Neo",
+    "part_number": "F4-3200C16D-32GTZN",
+    "memory_type": "DDR4",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 3200,
+    "timings": {
+      "tCL": 16,
+      "tRCD": 18,
+      "tRP": 18,
+      "tRAS": 38
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 2.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "Samsung",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.gskill.com/specification/165/326/1562838932/F4-3200C16D-32GTZN-Specification",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-f-gaming-wi-fi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B550-F GAMING (WI-FI). Профили в QVL: XMP. Производитель IC по QVL: Samsung; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B550-F GAMING (WI-FI). QVL profiles: XMP. Chip vendor per QVL: Samsung; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "corsair-cmk32gx5m2b6000z30",
+    "vendor": "Corsair",
+    "family": "Vengeance",
+    "part_number": "CMK32GX5M2B6000Z30",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 36,
+      "tRP": 36,
+      "tRAS": 76
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.corsair.com/us/en/p/memory/cmk32gx5m2b6000z30/vengeance-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-expo-memory-black-cmk32gx5m2b6000z30",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. Официальная страница заявляет AMD EXPO и Intel XMP; в profile указан EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. The official page lists AMD EXPO and Intel XMP; profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "corsair-cmt32gx5m2x6000c30",
+    "vendor": "Corsair",
+    "family": "Dominator Platinum RGB",
+    "part_number": "CMT32GX5M2X6000C30",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 36,
+      "tRP": 36,
+      "tRAS": 76
+    },
+    "voltage_v": 1.4,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.corsair.com/us/en/p/memory/cmt32gx5m2x6000c30/dominator-platinum-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl30-memory-kit-black-cmt32gx5m2x6000c30",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II. Профили в QVL: XMP. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II. QVL profiles: XMP. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "corsair-cmp64gx5m2b6000z30",
+    "vendor": "Corsair",
+    "family": "Dominator Titanium RGB",
+    "part_number": "CMP64GX5M2B6000Z30",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 36,
+      "tRP": 36,
+      "tRAS": 76
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.corsair.com/us/en/p/memory/cmp64gx5m2b6000z30/dominator-titanium-rgb-64gb-2x32gb-ddr5-dram-6000mt-s-cl30-amd-expo-intel-xmp-memory-kit-grey-cmp64gx5m2b6000z30",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: EXPO / XMP/EXPO. Официальная страница заявляет AMD EXPO и Intel XMP; в profile указан EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX Z890-A GAMING WIFI. QVL profiles: EXPO / XMP/EXPO. The official page lists AMD EXPO and Intel XMP; profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "corsair-cmd16gx4m2b3600c18",
+    "vendor": "Corsair",
+    "family": "Dominator Platinum",
+    "part_number": "CMD16GX4M2B3600C18",
+    "memory_type": "DDR4",
+    "kit_capacity_gb": 16,
+    "module_capacity_gb": 8,
+    "module_count": 2,
+    "rated_mts": 3600,
+    "timings": {
+      "tCL": 18,
+      "tRCD": 19,
+      "tRP": 19,
+      "tRAS": 39
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 2.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "Samsung",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.corsair.com/us/en/p/memory/cmd16gx4m2b3600c18/dominator-platinum-16gb-2-x-8gb-ddr4-dram-3600mhz-c18-memory-kit-cmd16gx4m2b3600c18",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-f-gaming-wi-fi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B550-F GAMING (WI-FI). Профили в QVL: XMP. Производитель IC по QVL: Samsung; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B550-F GAMING (WI-FI). QVL profiles: XMP. Chip vendor per QVL: Samsung; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "kingston-kf560c30bbek2-32",
+    "vendor": "Kingston",
+    "family": "FURY Beast",
+    "part_number": "KF560C30BBEK2-32",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 36,
+      "tRP": 36,
+      "tRAS": 80
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "A-die (16 Gb)",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF560C30BBEK2-32",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI. Профили в QVL: XMP/EXPO. Kingston заявляет XMP 3.0 и AMD EXPO; в profile указан EXPO, ASUS QVL относит кит к XMP/EXPO. Производитель IC по QVL: Hynix A-die; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI. QVL profiles: XMP/EXPO. Kingston lists XMP 3.0 and AMD EXPO; profile is set to EXPO and ASUS QVL classifies it as XMP/EXPO. Chip vendor per QVL: Hynix A-die; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "kingston-kf556c40bbk2-64",
+    "vendor": "Kingston",
+    "family": "FURY Beast",
+    "part_number": "KF556C40BBK2-64",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 5600,
+    "timings": {
+      "tCL": 40,
+      "tRCD": 40,
+      "tRP": 40,
+      "tRAS": 80
+    },
+    "voltage_v": 1.25,
+    "profile": "XMP 3.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF556C40BBK2-64",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP. В QVL разных плат указаны разные производители IC (Hynix-M die / SK Hynix); поэтому ic_vendor и ic_family оставлены пустыми, ic_confidence = unknown.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP. Different ASUS QVL boards report different chip vendors (Hynix-M die / SK Hynix); ic_vendor and ic_family are therefore blank and ic_confidence = unknown."
+  },
+  {
+    "id": "kingston-kf432c16bb1k2-32",
+    "vendor": "Kingston",
+    "family": "FURY Beast DDR4",
+    "part_number": "KF432C16BB1K2/32",
+    "memory_type": "DDR4",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 3200,
+    "timings": {
+      "tCL": 16,
+      "tRCD": 18,
+      "tRP": 18
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 2.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "",
+    "ic_family": "",
+    "ic_confidence": "unknown",
+    "sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF432C16BB1K2%2F32"
+    ],
+    "notes_ru": "В просмотренных ASUS QVL не найден; ранг 2 (2Rx8) и тайминги 16-18-18 / 1,35 В взяты со страницы Kingston. IC не подтверждён, поэтому ic_vendor/ic_family пустые.",
+    "notes_en": "Not present in the inspected ASUS QVL; rank 2 (2Rx8) and timings 16-18-18 / 1.35 V come from Kingston's page. IC is unconfirmed, so ic_vendor/ic_family are blank."
+  },
+  {
+    "id": "kingston-kf432c16bbk2-64",
+    "vendor": "Kingston",
+    "family": "FURY Beast DDR4",
+    "part_number": "KF432C16BBK2/64",
+    "memory_type": "DDR4",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 3200,
+    "timings": {
+      "tCL": 16,
+      "tRCD": 20,
+      "tRP": 20
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 2.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "",
+    "ic_family": "",
+    "ic_confidence": "unknown",
+    "sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF432C16BBK2%2F64"
+    ],
+    "notes_ru": "В просмотренных ASUS QVL не найден; ранг 2 (2Rx8) и тайминги 16-20-20 / 1,35 В взяты со страницы Kingston. IC не подтверждён, поэтому ic_vendor/ic_family пустые.",
+    "notes_en": "Not present in the inspected ASUS QVL; rank 2 (2Rx8) and timings 16-20-20 / 1.35 V come from Kingston's page. IC is unconfirmed, so ic_vendor/ic_family are blank."
+  },
+  {
+    "id": "crucial-ct2k16g56c46u5",
+    "vendor": "Crucial",
+    "family": "Crucial DDR5",
+    "part_number": "CT2K16G56C46U5",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 5600,
+    "timings": {
+      "tCL": 46,
+      "tRCD": 45,
+      "tRP": 45
+    },
+    "voltage_v": 1.1,
+    "profile": "JEDEC",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "",
+    "ic_family": "",
+    "ic_confidence": "unknown",
+    "sources": [
+      "https://www.crucial.com/memory/ddr5/ct2k16g56c46u5"
+    ],
+    "notes_ru": "В просмотренных ASUS QVL не найден; JEDEC 46-45-45 / 1,10 В и одноранговая организация 1Rx8 взяты со страницы Crucial. IC не подтверждён, поэтому ic_vendor/ic_family пустые.",
+    "notes_en": "Not present in the inspected ASUS QVL; JEDEC 46-45-45 / 1.10 V and single-rank 1Rx8 organisation come from Crucial's page. IC is unconfirmed, so ic_vendor/ic_family are blank."
+  },
+  {
+    "id": "crucial-cp2k24g56c46u5",
+    "vendor": "Crucial",
+    "family": "Crucial Pro",
+    "part_number": "CP2K24G56C46U5",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 48,
+    "module_capacity_gb": 24,
+    "module_count": 2,
+    "rated_mts": 5600,
+    "timings": {
+      "tCL": 46,
+      "tRCD": 45,
+      "tRP": 45,
+      "tRAS": 90
+    },
+    "voltage_v": 1.1,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "Micron",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.crucial.com/memory/ddr5/cp2k24g56c46u5",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. Официально есть профиль JEDEC по умолчанию и XMP/EXPO; в profile указан XMP 3.0, ASUS QVL относит кит к XMP/EXPO. Производитель IC по QVL: Micron/Spectek; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. Officially provides a default JEDEC profile and XMP/EXPO; profile is set to XMP 3.0 and ASUS QVL classifies it as XMP/EXPO. Chip vendor per QVL: Micron/Spectek; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "crucial-cp2k32g56c46u5",
+    "vendor": "Crucial",
+    "family": "Crucial Pro",
+    "part_number": "CP2K32G56C46U5",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 5600,
+    "timings": {
+      "tCL": 46,
+      "tRCD": 45,
+      "tRP": 45,
+      "tRAS": 90
+    },
+    "voltage_v": 1.1,
+    "profile": "XMP 3.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "Micron",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.crucial.com/memory/ddr5/cp2k32g56c46u5",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. Официально есть профиль JEDEC по умолчанию и XMP/EXPO; в profile указан XMP 3.0, ASUS QVL относит кит к XMP/EXPO. Производитель IC по QVL: Micron/Spectek; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. Officially provides a default JEDEC profile and XMP/EXPO; profile is set to XMP 3.0 and ASUS QVL classifies it as XMP/EXPO. Chip vendor per QVL: Micron/Spectek; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "patriot-pvvr532g620c40k",
+    "vendor": "Patriot",
+    "family": "Viper Venom RGB",
+    "part_number": "PVVR532G620C40K",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6200,
+    "timings": {
+      "tCL": 40,
+      "tRCD": 40,
+      "tRP": 40,
+      "tRAS": 76
+    },
+    "voltage_v": 1.35,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.patriotmemory.com/products/viper-venom-ddr5-performance-ram",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP / XMP/EXPO. Официальная страница заявляет XMP 3.0 и EXPO; в profile указан EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP / XMP/EXPO. The official page lists XMP 3.0 and EXPO; profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "patriot-pver532g66c34kt",
+    "vendor": "Patriot",
+    "family": "Viper Elite 5 RGB TUF Gaming Alliance",
+    "part_number": "PVER532G66C34KT",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6600,
+    "timings": {
+      "tCL": 34,
+      "tRCD": 40,
+      "tRP": 40,
+      "tRAS": 84
+    },
+    "voltage_v": 1.4,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.patriotmemory.com/en/products/tuf-gaming-elite5-ddr5-performance-ram",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP. Patriot заявляет XMP 3.0 и AMD EXPO; в проверенных ASUS QVL указан XMP, поэтому profile = XMP 3.0. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP. Patriot lists XMP 3.0 and AMD EXPO; the inspected ASUS QVL entries list XMP, so profile = XMP 3.0. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "patriot-pvs432g320c6k",
+    "vendor": "Patriot",
+    "family": "Viper Steel",
+    "part_number": "PVS432G320C6K",
+    "memory_type": "DDR4",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 3200,
+    "timings": {
+      "tCL": 16,
+      "tRCD": 18,
+      "tRP": 18,
+      "tRAS": 36
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 2.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://viper.patriotmemory.com/products/viper-steel-ddr4-performance-memory-ram-viper-gaming-by-patriot-memory",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-f-gaming-wi-fi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B550-F GAMING (WI-FI). Профили в QVL: XMP. Производитель IC по QVL: Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B550-F GAMING (WI-FI). QVL profiles: XMP. Chip vendor per QVL: Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "teamgroup-ff3d532g6000hc30dc01",
+    "vendor": "TeamGroup",
+    "family": "T-Force Delta RGB",
+    "part_number": "FF3D532G6000HC30DC01",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 36,
+      "tRP": 36,
+      "tRAS": 76
+    },
+    "voltage_v": 1.35,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.teamgroupinc.com/en/product-detail/memory/desktop/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC30DC01/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. TEAMGROUP заявляет XMP 3.0 и EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. TEAMGROUP lists XMP 3.0 and EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "teamgroup-ctced548g6400hc32adc01",
+    "vendor": "TeamGroup",
+    "family": "T-Create Expert",
+    "part_number": "CTCED548G6400HC32ADC01",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 48,
+    "module_capacity_gb": 24,
+    "module_count": 2,
+    "rated_mts": 6400,
+    "timings": {
+      "tCL": 32,
+      "tRCD": 39,
+      "tRP": 39,
+      "tRAS": 84
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.teamgroupinc.com/en/product-detail/memory/desktop/expert-u-dimm-ddr5-black/expert-u-dimm-ddr5-black-CTCED548G6400HC32ADC01/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP. В QVL разных плат указаны разные производители IC (Hynix M-Die / SK Hynix); поэтому ic_vendor и ic_family оставлены пустыми, ic_confidence = unknown.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP. Different ASUS QVL boards report different chip vendors (Hynix M-Die / SK Hynix); ic_vendor and ic_family are therefore blank and ic_confidence = unknown."
+  },
+  {
+    "id": "teamgroup-ctced564g6400hc34bdc01",
+    "vendor": "TeamGroup",
+    "family": "T-Create Expert",
+    "part_number": "CTCED564G6400HC34BDC01",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 6400,
+    "timings": {
+      "tCL": 34,
+      "tRCD": 44,
+      "tRP": 44,
+      "tRAS": 84
+    },
+    "voltage_v": 1.35,
+    "profile": "XMP 3.0",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.teamgroupinc.com/en/product-detail/memory/desktop/expert-u-dimm-ddr5-black/expert-u-dimm-ddr5-black-CTCED564G6400HC34BDC01/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. Официально заявлены XMP 3.0 и EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран XMP 3.0. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. XMP 3.0 and EXPO are listed officially; ASUS QVL lists XMP/EXPO and profile is set to XMP 3.0. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "adata-ax5u6000c3016g-dclarwh",
+    "vendor": "ADATA",
+    "family": "XPG Lancer RGB",
+    "part_number": "AX5U6000C3016G-DCLARWH",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 40,
+      "tRP": 40,
+      "tRAS": 76
+    },
+    "voltage_v": 1.35,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.xpg.com/us/xpg/dram-modules-lancer-rgb-ddr5",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI. Профили в QVL: XMP/EXPO. XPG заявляет Intel XMP 3.0 и AMD EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI. QVL profiles: XMP/EXPO. XPG lists Intel XMP 3.0 and AMD EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "adata-ax5u6800c3424g-dclarwh",
+    "vendor": "ADATA",
+    "family": "XPG Lancer RGB",
+    "part_number": "AX5U6800C3424G-DCLARWH",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 48,
+    "module_capacity_gb": 24,
+    "module_count": 2,
+    "rated_mts": 6800,
+    "timings": {
+      "tCL": 34,
+      "tRCD": 45,
+      "tRP": 45,
+      "tRAS": 108
+    },
+    "voltage_v": 1.4,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.xpg.com/us/xpg/dram-modules-lancer-rgb-ddr5",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "adata-ax5u6000c3032g-dclarwh",
+    "vendor": "ADATA",
+    "family": "XPG Lancer RGB",
+    "part_number": "AX5U6000C3032G-DCLARWH",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 40,
+      "tRP": 40,
+      "tRAS": 76
+    },
+    "voltage_v": 1.35,
+    "profile": "EXPO",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.xpg.com/us/xpg/dram-modules-lancer-rgb-ddr5",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/helpdesk_qvl_memory/",
+      "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI. Профили в QVL: XMP/EXPO. XPG заявляет Intel XMP 3.0 и AMD EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: Hynix A; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX B650-A GAMING WIFI, ROG STRIX B650E-E GAMING WIFI. QVL profiles: XMP/EXPO. XPG lists Intel XMP 3.0 and AMD EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: Hynix A; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "klevv-kd5agua80-62b320p",
+    "vendor": "KLEVV",
+    "family": "CRAS V RGB ROG CERTIFIED",
+    "part_number": "KD5AGUA80-62B320P",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6200,
+    "timings": {
+      "tCL": 32,
+      "tRCD": 38,
+      "tRP": 38,
+      "tRAS": 78
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.klevv.com/ken/products_details/memory/Klevv_CrasVRGB_ROG.php",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. KLEVV заявляет Intel XMP 3.0 и AMD EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. KLEVV lists Intel XMP 3.0 and AMD EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "klevv-kd5agua80-72b340p",
+    "vendor": "KLEVV",
+    "family": "CRAS V RGB ROG CERTIFIED",
+    "part_number": "KD5AGUA80-72B340P",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 7200,
+    "timings": {
+      "tCL": 34,
+      "tRCD": 44,
+      "tRP": 44,
+      "tRAS": 84
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.klevv.com/ken/products_details/memory/Klevv_CrasVRGB_ROG.php",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP / XMP/EXPO. KLEVV заявляет Intel XMP 3.0 и AMD EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP / XMP/EXPO. KLEVV lists Intel XMP 3.0 and AMD EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "klevv-kd5kgud80-80d380g",
+    "vendor": "KLEVV",
+    "family": "CRAS V RGB",
+    "part_number": "KD5KGUD80-80D380G",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 48,
+    "module_capacity_gb": 24,
+    "module_count": 2,
+    "rated_mts": 8000,
+    "timings": {
+      "tCL": 38,
+      "tRCD": 48,
+      "tRP": 48,
+      "tRAS": 128
+    },
+    "voltage_v": 1.45,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://www.klevv.com/ken/products_details/memory/Klevv_CrasVRGB.php",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. KLEVV заявляет Intel XMP 3.0 и AMD EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. KLEVV lists Intel XMP 3.0 and AMD EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "lexar-ld5bu016g-r6000gdla",
+    "vendor": "Lexar",
+    "family": "ARES RGB",
+    "part_number": "LD5BU016G-R6000GDLA",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6000,
+    "timings": {
+      "tCL": 30,
+      "tRCD": 36,
+      "tRP": 36,
+      "tRAS": 68
+    },
+    "voltage_v": 1.35,
+    "profile": "EXPO",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://americas.lexar.com/product/lexar-ares-rgb-ddr5-desktop-memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. Lexar заявляет XMP 3.0 и EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. Lexar lists XMP 3.0 and EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "lexar-ld5u16g64c32lg-rgd",
+    "vendor": "Lexar",
+    "family": "ARES RGB 2nd Gen",
+    "part_number": "LD5U16G64C32LG-RGD",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 32,
+    "module_capacity_gb": 16,
+    "module_count": 2,
+    "rated_mts": 6400,
+    "timings": {
+      "tCL": 32,
+      "tRCD": 38,
+      "tRP": 38,
+      "tRAS": 76
+    },
+    "voltage_v": 1.4,
+    "profile": "XMP 3.0",
+    "rank_per_module": 1,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://americas.lexar.com/product/lexar-ares-rgb-2nd-gen-ddr5-desktop-memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-ii/helpdesk_qvl_memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP. Официальная страница серии заявляет XMP 3.0 и EXPO; ASUS QVL для этого номера указывает XMP, в profile выбран XMP 3.0. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z790-A GAMING WIFI II, ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP. The official series page lists XMP 3.0 and EXPO; ASUS QVL for this part lists XMP, so profile is XMP 3.0. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  },
+  {
+    "id": "lexar-ld5u32g64c32br-rgd",
+    "vendor": "Lexar",
+    "family": "ARES RGB 2nd Gen",
+    "part_number": "LD5U32G64C32BR-RGD",
+    "memory_type": "DDR5",
+    "kit_capacity_gb": 64,
+    "module_capacity_gb": 32,
+    "module_count": 2,
+    "rated_mts": 6400,
+    "timings": {
+      "tCL": 32,
+      "tRCD": 39,
+      "tRP": 39,
+      "tRAS": 89
+    },
+    "voltage_v": 1.4,
+    "profile": "EXPO",
+    "rank_per_module": 2,
+    "ecc": false,
+    "ic_vendor": "SK Hynix",
+    "ic_family": "",
+    "ic_confidence": "medium",
+    "sources": [
+      "https://americas.lexar.com/product/lexar-ares-rgb-2nd-gen-ddr5-desktop-memory/",
+      "https://rog.asus.com/tw/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/helpdesk_qvl_memory/"
+    ],
+    "notes_ru": "Подтверждён в ASUS QVL для плат: ROG STRIX Z890-A GAMING WIFI. Профили в QVL: XMP/EXPO. Lexar заявляет XMP 3.0 и EXPO; ASUS QVL указывает XMP/EXPO, в profile выбран EXPO. Производитель IC по QVL: SK Hynix; ic_confidence = medium. Семейство/ревизия IC подтверждены не для всех экземпляров.",
+    "notes_en": "Confirmed in ASUS QVL for: ROG STRIX Z890-A GAMING WIFI. QVL profiles: XMP/EXPO. Lexar lists XMP 3.0 and EXPO; ASUS QVL lists XMP/EXPO and profile is set to EXPO. Chip vendor per QVL: SK Hynix; ic_confidence = medium. The IC family/revision is not confirmed for every sample."
+  }
+]

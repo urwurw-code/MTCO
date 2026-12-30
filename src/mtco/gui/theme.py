@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from string import Template
 from typing import Any
 
@@ -28,6 +29,28 @@ LIGHT: dict[str, str] = {
     "button_bg": "#ffffff", "warn_bg": "#fff7ed", "warn_border": "#fdba74", "warn_text": "#7c2d12",
     "risk_low": "#047857", "risk_medium": "#b45309", "risk_high": "#c2410c", "risk_critical": "#b91c1c",
     "badge_bg": "#eef2f7", "badge_fg": "#334155", "shadow": "#64748b",
+}
+
+_HIGH_CONTRAST_DARK = {
+    "bg": "#000000", "sidebar": "#000000", "card": "#090d12", "input": "#000000",
+    "row_alt": "#111821", "border": "#8a9bb0", "text": "#ffffff", "muted": "#d8e2ee",
+    "accent": "#ffd60a", "accent_hover": "#ffe45c", "accent_fg": "#000000",
+    "ok": "#6dff9b", "warn": "#ffd60a", "bad": "#ff8080", "info": "#8ed6ff",
+    "selection": "#35435a", "hover": "#1b2635", "table_header": "#17202c",
+    "button_bg": "#111821", "warn_bg": "#2b2300", "warn_border": "#ffd60a", "warn_text": "#fff7c2",
+    "risk_low": "#6dff9b", "risk_medium": "#ffd60a", "risk_high": "#ffae57", "risk_critical": "#ff8080",
+    "badge_bg": "#111821", "badge_fg": "#ffffff", "shadow": "#000000",
+}
+
+_HIGH_CONTRAST_LIGHT = {
+    "bg": "#ffffff", "sidebar": "#ffffff", "card": "#ffffff", "input": "#ffffff",
+    "row_alt": "#f4f6f8", "border": "#1f2937", "text": "#000000", "muted": "#1f2937",
+    "accent": "#0033cc", "accent_hover": "#002299", "accent_fg": "#ffffff",
+    "ok": "#005a2b", "warn": "#7a3b00", "bad": "#a40000", "info": "#0033cc",
+    "selection": "#b3ceff", "hover": "#dbe8ff", "table_header": "#e5e7eb",
+    "button_bg": "#ffffff", "warn_bg": "#fff1cc", "warn_border": "#7a3b00", "warn_text": "#3d1f00",
+    "risk_low": "#005a2b", "risk_medium": "#7a3b00", "risk_high": "#9a2f00", "risk_critical": "#a40000",
+    "badge_bg": "#f4f6f8", "badge_fg": "#000000", "shadow": "#000000",
 }
 
 _TEMPLATE = Template("""
@@ -102,12 +125,23 @@ QDialog { background: $bg; }
 """)
 
 
-def tokens(theme: str = "dark") -> dict[str, str]:
-    return LIGHT if str(theme).lower() == "light" else DARK
+def tokens(theme: str = "dark", contrast: str = "normal") -> dict[str, str]:
+    high = str(contrast).lower() in {"high", "hc", "contrast"}
+    if str(theme).lower() == "light":
+        return dict(_HIGH_CONTRAST_LIGHT if high else LIGHT)
+    return dict(_HIGH_CONTRAST_DARK if high else DARK)
 
 
-def stylesheet(theme: str = "dark") -> str:
-    return _TEMPLATE.substitute(tokens(theme))
+def stylesheet(theme: str = "dark", contrast: str = "normal", font_scale: int = 100) -> str:
+    text = _TEMPLATE.substitute(tokens(theme, contrast))
+    scale = max(0.75, min(1.75, float(font_scale or 100) / 100.0))
+    if abs(scale - 1.0) > 1e-6:
+        text = re.sub(
+            r"font-size:\s*(\d+(?:\.\d+)?)pt",
+            lambda match: f"font-size: {float(match.group(1)) * scale:.2f}pt",
+            text,
+        )
+    return text
 
 
 def risk_color(risk: str, theme: str = "dark") -> str:
@@ -117,8 +151,8 @@ def risk_color(risk: str, theme: str = "dark") -> str:
     }.get(str(risk).lower(), t["muted"])
 
 
-def apply_theme(app: QApplication, theme: str = "dark") -> None:
-    t = tokens(theme)
+def apply_theme(app: QApplication, theme: str = "dark", *, contrast: str = "normal", font_scale: int = 100) -> None:
+    t = tokens(theme, contrast)
     app.setStyle("Fusion")
     palette = QPalette()
     palette.setColor(QPalette.ColorRole.Window, QColor(t["bg"]))
@@ -133,4 +167,4 @@ def apply_theme(app: QApplication, theme: str = "dark") -> None:
     palette.setColor(QPalette.ColorRole.ToolTipBase, QColor(t["card"]))
     palette.setColor(QPalette.ColorRole.ToolTipText, QColor(t["text"]))
     app.setPalette(palette)
-    app.setStyleSheet(stylesheet(theme))
+    app.setStyleSheet(stylesheet(theme, contrast, font_scale))

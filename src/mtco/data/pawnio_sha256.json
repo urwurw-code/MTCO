@@ -1,0 +1,11 @@
+{
+  "release": "0.2.12",
+  "modules": {
+    "AMDFamily17.bin": "dae74615761b78bdf064dfb3e136252ddcc6fc727d88f14738d0e5800d427a91",
+    "IntelMCHBAR.bin": "3f82b832d99b4aac37d2a20fdb7c9baa2a3bc0488612c9019c9484eb0e8a6eae",
+    "IntelMSR.bin": "30a5a302283de1e080dfee99e686eca91d7e53e911095cb91a320fb961f1ce12",
+    "SmbusI801.bin": "a0f7d066e7efda28c0e754c1f52dbd8dc280d388ba8575b514a80cb67490530c",
+    "SmbusNCT6793.bin": "db068c6a87c0066ebfb7f691d88422fee8af350898e7a7f0db100fd6632bab17",
+    "SmbusPIIX4.bin": "91f9b4b1c39e3d399ce48477a89d8f6bd3e58a2241064a4daec3a1513dff56e5"
+  }
+}

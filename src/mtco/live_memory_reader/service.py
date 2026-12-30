@@ -9,7 +9,7 @@ from mtco.core.logging_config import get_logger
 from mtco.core.models import HardwareSnapshot, LiveMemorySnapshot, MemoryType
 from mtco.core.settings import SettingsService
 from mtco.drivers.pawnio import driver_status, find_pawnio_dll, find_pawnio_module, is_admin
-from mtco.live_memory_reader.amd import AmdUmcAdapter
+from mtco.live_memory_reader.amd import AmdUmcAdapter, amd_gate
 from mtco.live_memory_reader.generic import SmbiosMemoryAdapter
 from mtco.live_memory_reader.intel import SUPPORTED_INTEL_MODELS, IntelMchbarAdapter
 
@@ -32,12 +32,34 @@ class LiveMemoryReaderService:
             and hardware.cpu.model in SUPPORTED_INTEL_MODELS
         )
         info["intel_mchbar_adapter"] = intel_available
-        info["amd_umc_adapter"] = False
+        amd_enabled = bool(self.settings.get("amd_live_experimental", False)) if self.settings else False
+        amd_module = bool(info["modules"].get("AMDFamily17.bin"))
+        amd_available = bool(
+            amd_enabled and info["dll_found"] and info["admin"] and amd_module
+            and hardware is not None and hardware.cpu.vendor == "AMD"
+            and amd_gate(hardware) is None
+        )
+        info["amd_umc_adapter"] = amd_available
+        info["amd_live_experimental"] = amd_enabled
         if hardware is not None and hardware.cpu.vendor == "AMD":
-            info["hint"] = (
-                "AMD: автоматическое чтение текущих таймингов в этой сборке не реализовано. "
-                "Доступны SPD, частота из SMBIOS, калькулятор/оптимизатор и FCLK/UCLK-рекомендации."
-            )
+            reason = amd_gate(hardware)
+            if not amd_enabled:
+                info["hint"] = (
+                    "AMD UMC (экспериментально, не проверено) выключен. Доступны SPD, частота из SMBIOS, "
+                    "калькулятор/оптимизатор и рекомендации FCLK/UCLK. Включить чтение можно в Настройках."
+                )
+            elif reason:
+                info["hint"] = f"AMD UMC включён, но чтение отклонено: {reason}. Показаны только данные SMBIOS."
+            elif not (info["dll_found"] and info["admin"] and amd_module):
+                info["hint"] = (
+                    "AMD UMC включён, но нужны PawnIO, права администратора и модуль AMDFamily17.bin. "
+                    "Показаны только данные SMBIOS."
+                )
+            else:
+                info["hint"] = (
+                    "AMD UMC: экспериментальное чтение через PawnIO AMDFamily17 включено. Значения не проверены "
+                    "на реальном AM4/AM5, достоверность низкая; перед вводом в BIOS сверьте с эталоном."
+                )
         elif hardware is not None and hardware.cpu.vendor == "Intel" and hardware.cpu.model not in SUPPORTED_INTEL_MODELS:
             info["hint"] = (
                 "Intel MCHBAR адаптер поддерживает 12–14 поколения; для этого CPU доступна только частота из SMBIOS."
@@ -60,7 +82,19 @@ class LiveMemoryReaderService:
                 )
                 return fallback
         elif hardware.cpu.vendor == "AMD":
-            adapter = AmdUmcAdapter()
+            if not (bool(self.settings.get("amd_live_experimental", False)) if self.settings else False):
+                fallback.notes.append(
+                    "AMD UMC: экспериментальное чтение выключено (Настройки → AMD UMC). "
+                    "Показаны только сведения SMBIOS/SPD."
+                )
+                return fallback
+            reason = amd_gate(hardware)
+            if reason:
+                fallback.notes.append(f"AMD UMC недоступен: {reason}. Показаны только сведения SMBIOS/SPD.")
+                return fallback
+            adapter = AmdUmcAdapter(
+                dll_path=self._dll, modules_dir=self._modules, enabled=True,
+            )
         else:
             fallback.notes.append("Производитель CPU не распознан как Intel/AMD; аппаратный адаптер не выбран.")
             return fallback

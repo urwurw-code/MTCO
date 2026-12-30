@@ -1,0 +1,978 @@
+[
+  {
+    "id": "intel-core-i5-12400f",
+    "vendor": "Intel",
+    "name": "Intel Core i5-12400F",
+    "match_regex": "(?i)\\bi5-12400F\\b",
+    "family": "Alder Lake",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 4800
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2022,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-4800.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-4800.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i5-12600k",
+    "vendor": "Intel",
+    "name": "Intel Core i5-12600K",
+    "match_regex": "(?i)\\bi5-12600K(?:F)?\\b",
+    "family": "Alder Lake",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 4800
+    },
+    "cores": 10,
+    "threads": 16,
+    "release_year": 2021,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-4800.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-4800.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/134589/intel-core-i512600k-processor-20m-cache-up-to-4-90-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i7-12700k",
+    "vendor": "Intel",
+    "name": "Intel Core i7-12700K",
+    "match_regex": "(?i)\\bi7-12700K(?:F)?\\b",
+    "family": "Alder Lake",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 4800
+    },
+    "cores": 12,
+    "threads": 20,
+    "release_year": 2021,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-4800.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-4800.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/134594/intel-core-i712700k-processor-25m-cache-up-to-5-00-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i5-13400f",
+    "vendor": "Intel",
+    "name": "Intel Core i5-13400F",
+    "match_regex": "(?i)\\bi5-13400F\\b",
+    "family": "Raptor Lake",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 4800
+    },
+    "cores": 10,
+    "threads": 16,
+    "release_year": 2023,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-4800.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-4800.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i7-13700k",
+    "vendor": "Intel",
+    "name": "Intel Core i7-13700K",
+    "match_regex": "(?i)\\bi7-13700K(?:F)?\\b",
+    "family": "Raptor Lake",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 5600
+    },
+    "cores": 16,
+    "threads": 24,
+    "release_year": 2022,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-5600.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-5600.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/230500/intel-core-i713700k-processor-30m-cache-up-to-5-40-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i9-13900k",
+    "vendor": "Intel",
+    "name": "Intel Core i9-13900K",
+    "match_regex": "(?i)\\bi9-13900K(?:F)?\\b",
+    "family": "Raptor Lake",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 5600
+    },
+    "cores": 24,
+    "threads": 32,
+    "release_year": 2022,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-5600.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-5600.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i7-14700k",
+    "vendor": "Intel",
+    "name": "Intel Core i7-14700K",
+    "match_regex": "(?i)\\bi7-14700K(?:F)?\\b",
+    "family": "Raptor Lake Refresh",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 5600
+    },
+    "cores": 20,
+    "threads": 28,
+    "release_year": 2023,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-5600.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-5600.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i9-14900k",
+    "vendor": "Intel",
+    "name": "Intel Core i9-14900K",
+    "match_regex": "(?i)\\bi9-14900K(?:F)?\\b",
+    "family": "Raptor Lake Refresh",
+    "platform": "LGA1700",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200,
+      "DDR5": 5600
+    },
+    "cores": 24,
+    "threads": 32,
+    "release_year": 2023,
+    "notes_ru": "LGA1700; два канала памяти. Тип памяти (DDR4 или DDR5) определяется материнской платой; официальные пределы контроллера — DDR4-3200 / DDR5-5600.",
+    "notes_en": "LGA1700; dual-channel memory. The motherboard determines whether DDR4 or DDR5 is used; official controller limits are DDR4-3200 / DDR5-5600.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-ultra-5-225f",
+    "vendor": "Intel",
+    "name": "Intel Core Ultra 5 225F",
+    "match_regex": "(?i)\\bUltra 5 225F\\b",
+    "family": "Arrow Lake",
+    "platform": "LGA1851",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 6400
+    },
+    "cores": 10,
+    "threads": 10,
+    "release_year": 2025,
+    "notes_ru": "LGA1851; только DDR5, два канала, официально до DDR5-6400. Hyper-Threading отсутствует: число потоков равно числу ядер.",
+    "notes_en": "LGA1851; DDR5 only, dual-channel, officially up to DDR5-6400. Hyper-Threading is absent, so the thread count equals the core count.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-ultra-5-245k",
+    "vendor": "Intel",
+    "name": "Intel Core Ultra 5 245K",
+    "match_regex": "(?i)\\bUltra 5 245K(?:F)?\\b",
+    "family": "Arrow Lake",
+    "platform": "LGA1851",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 6400
+    },
+    "cores": 14,
+    "threads": 14,
+    "release_year": 2024,
+    "notes_ru": "LGA1851; только DDR5, два канала, официально до DDR5-6400. Hyper-Threading отсутствует: число потоков равно числу ядер.",
+    "notes_en": "LGA1851; DDR5 only, dual-channel, officially up to DDR5-6400. Hyper-Threading is absent, so the thread count equals the core count.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-ultra-5-245kf",
+    "vendor": "Intel",
+    "name": "Intel Core Ultra 5 245KF",
+    "match_regex": "(?i)\\bUltra 5 245KF\\b",
+    "family": "Arrow Lake",
+    "platform": "LGA1851",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 6400
+    },
+    "cores": 14,
+    "threads": 14,
+    "release_year": 2024,
+    "notes_ru": "LGA1851; только DDR5, два канала, официально до DDR5-6400. Hyper-Threading отсутствует: число потоков равно числу ядер.",
+    "notes_en": "LGA1851; DDR5 only, dual-channel, officially up to DDR5-6400. Hyper-Threading is absent, so the thread count equals the core count.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-ultra-7-265k",
+    "vendor": "Intel",
+    "name": "Intel Core Ultra 7 265K",
+    "match_regex": "(?i)\\bUltra 7 265K(?:F)?\\b",
+    "family": "Arrow Lake",
+    "platform": "LGA1851",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 6400
+    },
+    "cores": 20,
+    "threads": 20,
+    "release_year": 2024,
+    "notes_ru": "LGA1851; только DDR5, два канала, официально до DDR5-6400. Hyper-Threading отсутствует: число потоков равно числу ядер.",
+    "notes_en": "LGA1851; DDR5 only, dual-channel, officially up to DDR5-6400. Hyper-Threading is absent, so the thread count equals the core count.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-ultra-9-285k",
+    "vendor": "Intel",
+    "name": "Intel Core Ultra 9 285K",
+    "match_regex": "(?i)\\bUltra 9 285K(?:F)?\\b",
+    "family": "Arrow Lake",
+    "platform": "LGA1851",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 6400
+    },
+    "cores": 24,
+    "threads": 24,
+    "release_year": 2024,
+    "notes_ru": "LGA1851; только DDR5, два канала, официально до DDR5-6400. Hyper-Threading отсутствует: число потоков равно числу ядер.",
+    "notes_en": "LGA1851; DDR5 only, dual-channel, officially up to DDR5-6400. Hyper-Threading is absent, so the thread count equals the core count.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i5-10400f",
+    "vendor": "Intel",
+    "name": "Intel Core i5-10400F",
+    "match_regex": "(?i)\\bi5-10400F\\b",
+    "family": "Comet Lake",
+    "platform": "LGA1200",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 2666
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2020,
+    "notes_ru": "LGA1200; только DDR4, два канала, официально до DDR4-2666. Более высокая частота — разгон, зависящий от чипсета и BIOS.",
+    "notes_en": "LGA1200; DDR4 only, dual-channel, officially up to DDR4-2666. Higher clocks are overclocking and depend on the chipset and BIOS.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/199278/intel-core-i510400f-processor-12m-cache-up-to-4-30-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i7-10700k",
+    "vendor": "Intel",
+    "name": "Intel Core i7-10700K",
+    "match_regex": "(?i)\\bi7-10700K(?:F)?\\b",
+    "family": "Comet Lake",
+    "platform": "LGA1200",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 2933
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2020,
+    "notes_ru": "LGA1200; только DDR4, два канала, официально до DDR4-2933. Более высокая частота — разгон, зависящий от чипсета и BIOS.",
+    "notes_en": "LGA1200; DDR4 only, dual-channel, officially up to DDR4-2933. Higher clocks are overclocking and depend on the chipset and BIOS.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/199335/intel-core-i710700k-processor-16m-cache-up-to-5-10-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i5-11400f",
+    "vendor": "Intel",
+    "name": "Intel Core i5-11400F",
+    "match_regex": "(?i)\\bi5-11400F\\b",
+    "family": "Rocket Lake",
+    "platform": "LGA1200",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2021,
+    "notes_ru": "LGA1200; только DDR4, два канала, официально до DDR4-3200. Более высокая частота — разгон, зависящий от чипсета и BIOS.",
+    "notes_en": "LGA1200; DDR4 only, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the chipset and BIOS.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/212271/intel-core-i511400f-processor-12m-cache-up-to-4-40-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i9-11900k",
+    "vendor": "Intel",
+    "name": "Intel Core i9-11900K",
+    "match_regex": "(?i)\\bi9-11900K(?:F)?\\b",
+    "family": "Rocket Lake",
+    "platform": "LGA1200",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2021,
+    "notes_ru": "LGA1200; только DDR4, два канала, официально до DDR4-3200. Более высокая частота — разгон, зависящий от чипсета и BIOS.",
+    "notes_en": "LGA1200; DDR4 only, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the chipset and BIOS.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/212325/intel-core-i911900k-processor-16m-cache-up-to-5-30-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i7-5930k",
+    "vendor": "Intel",
+    "name": "Intel Core i7-5930K",
+    "match_regex": "(?i)\\bi7-5930K(?:F)?\\b",
+    "family": "Haswell-E",
+    "platform": "LGA2011-3",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 2133
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2014,
+    "notes_ru": "LGA2011-3 (X99); DDR4, 4 канала, официально до DDR4-2133.",
+    "notes_en": "LGA2011-3 (X99); DDR4, four channels, officially up to DDR4-2133.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/82931/intel-core-i75930k-processor-15m-cache-up-to-3-70-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i7-6950x",
+    "vendor": "Intel",
+    "name": "Intel Core i7-6950X",
+    "match_regex": "(?i)\\bi7-6950X\\b",
+    "family": "Broadwell-E",
+    "platform": "LGA2011-3",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 2400
+    },
+    "cores": 10,
+    "threads": 20,
+    "release_year": 2016,
+    "notes_ru": "LGA2011-3 (X99); DDR4, 4 канала, официально до DDR4-2400.",
+    "notes_en": "LGA2011-3 (X99); DDR4, four channels, officially up to DDR4-2400.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/94456/intel-core-i76950x-processor-extreme-edition-25m-cache-up-to-3-50-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i9-7980xe",
+    "vendor": "Intel",
+    "name": "Intel Core i9-7980XE",
+    "match_regex": "(?i)\\bi9-7980XE\\b",
+    "family": "Skylake-X",
+    "platform": "LGA2066",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 2666
+    },
+    "cores": 18,
+    "threads": 36,
+    "release_year": 2017,
+    "notes_ru": "LGA2066 (X299); DDR4, 4 канала, официально до DDR4-2666.",
+    "notes_en": "LGA2066 (X299); DDR4, four channels, officially up to DDR4-2666.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/126699/intel-core-i97980xe-extreme-edition-processor-24-75m-cache-up-to-4-20-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "intel-core-i9-10980xe",
+    "vendor": "Intel",
+    "name": "Intel Core i9-10980XE",
+    "match_regex": "(?i)\\bi9-10980XE\\b",
+    "family": "Cascade Lake-X",
+    "platform": "LGA2066",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 2933
+    },
+    "cores": 18,
+    "threads": 36,
+    "release_year": 2019,
+    "notes_ru": "LGA2066 (X299); DDR4, 4 канала, официально до DDR4-2933.",
+    "notes_en": "LGA2066 (X299); DDR4, four channels, officially up to DDR4-2933.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/198017/intel-core-i910980xe-extreme-edition-processor-24-75m-cache-3-00-ghz/specifications.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-5-3600",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 5 3600",
+    "match_regex": "(?i)\\bRyzen 5 3600\\b",
+    "family": "Zen 2",
+    "platform": "AM4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2019,
+    "notes_ru": "AM4; DDR4, два канала, официально до DDR4-3200. Частота выше — разгон, зависящий от платы и BIOS.",
+    "notes_en": "AM4; DDR4, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the board and BIOS.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-7-3700x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 7 3700X",
+    "match_regex": "(?i)\\bRyzen 7 3700X\\b",
+    "family": "Zen 2",
+    "platform": "AM4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2019,
+    "notes_ru": "AM4; DDR4, два канала, официально до DDR4-3200. Частота выше — разгон, зависящий от платы и BIOS.",
+    "notes_en": "AM4; DDR4, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the board and BIOS.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3700x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-5-5600",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 5 5600",
+    "match_regex": "(?i)\\bRyzen 5 5600\\b",
+    "family": "Zen 3",
+    "platform": "AM4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2022,
+    "notes_ru": "AM4; DDR4, два канала, официально до DDR4-3200. Частота выше — разгон, зависящий от платы и BIOS.",
+    "notes_en": "AM4; DDR4, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the board and BIOS.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-7-5800x3d",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 7 5800X3D",
+    "match_regex": "(?i)\\bRyzen 7 5800X3D\\b",
+    "family": "Zen 3",
+    "platform": "AM4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2022,
+    "notes_ru": "AM4; DDR4, два канала, официально до DDR4-3200. Частота выше — разгон, зависящий от платы и BIOS.",
+    "notes_en": "AM4; DDR4, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the board and BIOS.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-7-5700x3d",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 7 5700X3D",
+    "match_regex": "(?i)\\bRyzen 7 5700X3D\\b",
+    "family": "Zen 3",
+    "platform": "AM4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2024,
+    "notes_ru": "AM4; DDR4, два канала, официально до DDR4-3200. Частота выше — разгон, зависящий от платы и BIOS.",
+    "notes_en": "AM4; DDR4, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the board and BIOS.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-9-5950x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 9 5950X",
+    "match_regex": "(?i)\\bRyzen 9 5950X\\b",
+    "family": "Zen 3",
+    "platform": "AM4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 16,
+    "threads": 32,
+    "release_year": 2020,
+    "notes_ru": "AM4; DDR4, два канала, официально до DDR4-3200. Частота выше — разгон, зависящий от платы и BIOS.",
+    "notes_en": "AM4; DDR4, dual-channel, officially up to DDR4-3200. Higher clocks are overclocking and depend on the board and BIOS.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5950x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-5-7500f",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 5 7500F",
+    "match_regex": "(?i)\\bRyzen 5 7500F\\b",
+    "family": "Zen 4",
+    "platform": "AM5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 5200
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2023,
+    "notes_ru": "AM5; только DDR5, два канала, официально до DDR5-5200. Частота выше (EXPO) — разгон.",
+    "notes_en": "AM5; DDR5 only, dual-channel, officially up to DDR5-5200. Higher clocks (EXPO) are overclocking.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500f.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-7-7800x3d",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 7 7800X3D",
+    "match_regex": "(?i)\\bRyzen 7 7800X3D\\b",
+    "family": "Zen 4",
+    "platform": "AM5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 5200
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2023,
+    "notes_ru": "AM5; только DDR5, два канала, официально до DDR5-5200. Частота выше (EXPO) — разгон.",
+    "notes_en": "AM5; DDR5 only, dual-channel, officially up to DDR5-5200. Higher clocks (EXPO) are overclocking.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-9-7950x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 9 7950X",
+    "match_regex": "(?i)\\bRyzen 9 7950X\\b",
+    "family": "Zen 4",
+    "platform": "AM5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 5200
+    },
+    "cores": 16,
+    "threads": 32,
+    "release_year": 2022,
+    "notes_ru": "AM5; только DDR5, два канала, официально до DDR5-5200. Частота выше (EXPO) — разгон.",
+    "notes_en": "AM5; DDR5 only, dual-channel, officially up to DDR5-5200. Higher clocks (EXPO) are overclocking.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-5-9600x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 5 9600X",
+    "match_regex": "(?i)\\bRyzen 5 9600X\\b",
+    "family": "Zen 5",
+    "platform": "AM5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 5600
+    },
+    "cores": 6,
+    "threads": 12,
+    "release_year": 2024,
+    "notes_ru": "AM5; только DDR5, два канала, официально до DDR5-5600. Частота выше (EXPO) — разгон.",
+    "notes_en": "AM5; DDR5 only, dual-channel, officially up to DDR5-5600. Higher clocks (EXPO) are overclocking.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-7-9800x3d",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 7 9800X3D",
+    "match_regex": "(?i)\\bRyzen 7 9800X3D\\b",
+    "family": "Zen 5",
+    "platform": "AM5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 5600
+    },
+    "cores": 8,
+    "threads": 16,
+    "release_year": 2024,
+    "notes_ru": "AM5; только DDR5, два канала, официально до DDR5-5600. Частота выше (EXPO) — разгон.",
+    "notes_en": "AM5; DDR5 only, dual-channel, officially up to DDR5-5600. Higher clocks (EXPO) are overclocking.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-9-9950x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen 9 9950X",
+    "match_regex": "(?i)\\bRyzen 9 9950X\\b",
+    "family": "Zen 5",
+    "platform": "AM5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 2,
+    "max_memory_mts": {
+      "DDR5": 5600
+    },
+    "cores": 16,
+    "threads": 32,
+    "release_year": 2024,
+    "notes_ru": "AM5; только DDR5, два канала, официально до DDR5-5600. Частота выше (EXPO) — разгон.",
+    "notes_en": "AM5; DDR5 only, dual-channel, officially up to DDR5-5600. Higher clocks (EXPO) are overclocking.",
+    "sources": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-1950x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper 1950X",
+    "match_regex": "(?i)\\bThreadripper 1950X\\b",
+    "family": "Threadripper 1000 (Zen)",
+    "platform": "TR4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 2667
+    },
+    "cores": 16,
+    "threads": 32,
+    "release_year": 2017,
+    "notes_ru": "TR4 (X399); DDR4, 4 канала, официально до DDR4-2667.",
+    "notes_en": "TR4 (X399); DDR4, four channels, officially up to DDR4-2667.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper/ryzen-threadripper-1000-series/amd-ryzen-threadripper-1950x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-2950x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper 2950X",
+    "match_regex": "(?i)\\bThreadripper 2950X\\b",
+    "family": "Threadripper 2000 (Zen+)",
+    "platform": "TR4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 2933
+    },
+    "cores": 16,
+    "threads": 32,
+    "release_year": 2018,
+    "notes_ru": "TR4 (X399); DDR4, 4 канала, официально до DDR4-2933.",
+    "notes_en": "TR4 (X399); DDR4, four channels, officially up to DDR4-2933.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper/ryzen-threadripper-2000-series/amd-ryzen-threadripper-2950x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-3960x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper 3960X",
+    "match_regex": "(?i)\\bThreadripper 3960X\\b",
+    "family": "Threadripper 3000 (Zen 2)",
+    "platform": "sTRX4",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 24,
+    "threads": 48,
+    "release_year": 2019,
+    "notes_ru": "sTRX4 (TRX40); DDR4, 4 канала, официально до DDR4-3200.",
+    "notes_en": "sTRX4 (TRX40); DDR4, four channels, officially up to DDR4-3200.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper/ryzen-threadripper-3000-series/amd-ryzen-threadripper-3960x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-pro-3995wx",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper PRO 3995WX",
+    "match_regex": "(?i)\\bThreadripper PRO 3995WX\\b",
+    "family": "Threadripper PRO 3000WX (Zen 2)",
+    "platform": "sWRX8",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 8,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 64,
+    "threads": 128,
+    "release_year": 2020,
+    "notes_ru": "sWRX8 (WRX80); DDR4, 8 каналов, официально до DDR4-3200; RDIMM/LRDIMM.",
+    "notes_en": "sWRX8 (WRX80); DDR4, eight channels, officially up to DDR4-3200; RDIMM/LRDIMM.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper-pro/ryzen-threadripper-pro-3000wx-series/amd-ryzen-threadripper-pro-3995wx.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-pro-5995wx",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper PRO 5995WX",
+    "match_regex": "(?i)\\bThreadripper PRO 5995WX\\b",
+    "family": "Threadripper PRO 5000WX (Zen 3)",
+    "platform": "sWRX8",
+    "memory_types": [
+      "DDR4"
+    ],
+    "memory_channels": 8,
+    "max_memory_mts": {
+      "DDR4": 3200
+    },
+    "cores": 64,
+    "threads": 128,
+    "release_year": 2022,
+    "notes_ru": "sWRX8 (WRX80); DDR4, 8 каналов, официально до DDR4-3200; RDIMM/LRDIMM.",
+    "notes_en": "sWRX8 (WRX80); DDR4, eight channels, officially up to DDR4-3200; RDIMM/LRDIMM.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper-pro/ryzen-threadripper-pro-5000wx-series/amd-ryzen-threadripper-pro-5995wx.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-7980x",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper 7980X",
+    "match_regex": "(?i)\\bThreadripper 7980X\\b",
+    "family": "Threadripper 7000 (Zen 4)",
+    "platform": "sTR5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 4,
+    "max_memory_mts": {
+      "DDR5": 5200
+    },
+    "cores": 64,
+    "threads": 128,
+    "release_year": 2023,
+    "notes_ru": "sTR5 (TRX50); DDR5, 4 канала, официально до DDR5-5200; RDIMM.",
+    "notes_en": "sTR5 (TRX50); DDR5, four channels, officially up to DDR5-5200; RDIMM.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper/ryzen-threadripper-7000-series/amd-ryzen-threadripper-7980x.html"
+    ],
+    "data_confidence": "medium"
+  },
+  {
+    "id": "amd-ryzen-threadripper-pro-7995wx",
+    "vendor": "AMD",
+    "name": "AMD Ryzen Threadripper PRO 7995WX",
+    "match_regex": "(?i)\\bThreadripper PRO 7995WX\\b",
+    "family": "Threadripper PRO 7000WX (Zen 4)",
+    "platform": "sTR5",
+    "memory_types": [
+      "DDR5"
+    ],
+    "memory_channels": 8,
+    "max_memory_mts": {
+      "DDR5": 5200
+    },
+    "cores": 96,
+    "threads": 192,
+    "release_year": 2023,
+    "notes_ru": "sTR5 (WRX90); DDR5, 8 каналов, официально до DDR5-5200; RDIMM.",
+    "notes_en": "sTR5 (WRX90); DDR5, eight channels, officially up to DDR5-5200; RDIMM.",
+    "sources": [
+      "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-threadripper-pro/amd-ryzen-threadripper-pro-7000-wx-series/amd-ryzen-threadripper-pro-7995wx.html"
+    ],
+    "data_confidence": "medium"
+  }
+]

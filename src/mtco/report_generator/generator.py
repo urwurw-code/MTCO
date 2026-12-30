@@ -77,6 +77,7 @@ _TEXT = {
         "baseline": "Исходный референс",
         "no_data": "Данные не переданы",
         "safety": "Безопасность и ограничения",
+        "compact_note": "Краткий отчёт: первичные тайминги и ключевые параметры. Полная таблица таймингов доступна в режиме «Полный».",
     },
     "en": {
         "report_title": "Memory Timing Calculator & Optimizer report",
@@ -113,6 +114,7 @@ _TEXT = {
         "baseline": "Baseline reference",
         "no_data": "No data supplied",
         "safety": "Safety and limitations",
+        "compact_note": "Compact report: primary timings and key parameters only. Use the Full mode for every timing.",
     },
 }
 
@@ -353,11 +355,35 @@ def _spd_html(spd: list[dict[str, Any]], t: dict[str, str]) -> str:
     return f"<h2>{_h(t['spd'])}</h2>" + "".join(blocks)
 
 
-def _plans_html(plans: list[dict[str, Any]], t: dict[str, str]) -> str:
+def _plans_html(plans: list[dict[str, Any]], t: dict[str, str], compact: bool = False, language: str = "ru") -> str:
     if not plans:
         return ""
     blocks: list[str] = []
     for plan in plans:
+        if compact:
+            timings = plan.get("timings") or {}
+            rows = []
+            for key in ("tCL", "tRCD", "tRP", "tRAS", "CommandRate", "tRFC", "tREFI", "tWR"):
+                if key in timings:
+                    spec = TIMING_BY_KEY.get(key)
+                    label = (spec.label_en if str(language).lower().startswith("en") else spec.label_ru) if spec else key
+                    rows.append(f"<tr><td>{_h(label)}</td><td>{_h(timings[key])}</td></tr>")
+            voltages = ", ".join(f"{k}={v}" for k, v in (plan.get("voltages") or {}).items())
+            risk = f"{_fmt(plan.get('risk'))} ({_fmt(plan.get('risk_score'))})"
+            blocks.append(
+                f"<section class='plan'><h3>{_h(plan.get('name') or plan.get('tier'))}</h3>"
+                f"<p><b>{_h(t['frequency'])}:</b> {_h(plan.get('frequency_mts'))} MT/s; "
+                f"<b>{_h(t['cas_latency'])}:</b> {_h(plan.get('cas_latency_ns'))} ns; "
+                f"<b>{_h(t['bandwidth'])}:</b> {_h(plan.get('bandwidth_gbs'))} GB/s; "
+                f"<b>{_h(t['risk'])}:</b> {_h(risk)}</p>"
+                + f"<p><b>{_h(t['platform'])}:</b> {_h(plan.get('platform_label'))}; <b>{_h(t['ic'])}:</b> {_h(plan.get('ic_label'))}; "
+                + f"<b>{_h(t['gear'])}:</b> {_h(plan.get('gear') or t['none'])}</p>"
+                + f"<p><b>{_h(t['voltages'])}:</b> {_h(voltages or t['none'])}</p>"
+                + f"<p><b>{_h(t['stability'])}:</b> {_h(plan.get('stability_advice') or t['stability_required'])}</p>"
+                + f"<table class='timings'><thead><tr><th>{_h(t['parameters'])}</th><th>{_h(t['value'])}</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
+                + "</section>"
+            )
+            continue
         timing_rows = "".join(
             f"<tr><td>{_h(k)}</td><td>{_h(v)}</td></tr>"
             for group, entries in _grouped_timings(plan)
@@ -416,8 +442,9 @@ def _report_css() -> str:
     """
 
 
-def build_report_html(data: ReportData) -> str:
+def build_report_html(data: ReportData, mode: str = "full") -> str:
     t = _text(data.language)
+    compact = str(mode or "full").lower() in {"compact", "short", "brief"}
     title = data.title or t["report_title"]
     sections = [
         f"<h1>{_h(title)}</h1>",
@@ -433,7 +460,7 @@ def build_report_html(data: ReportData) -> str:
         sections.append(f"<h2>{_h(t['hardware'])}</h2><p>{_h(t['no_data'])}</p>")
     if data.live:
         sections.append(_live_html(data.live, t))
-    if data.spd:
+    if data.spd and not compact:
         sections.append(_spd_html(data.spd, t))
     if data.baseline:
         base = data.baseline
@@ -442,8 +469,10 @@ def build_report_html(data: ReportData) -> str:
             f"tCL={_h((base.get('timings') or {}).get('tCL'))}, risk={_h(base.get('risk'))}. "
             "Это референс для сравнения, а не измеренный текущий профиль.</p>"
         )
+    if compact:
+        sections.append(f"<div class='small'>{_h(t['compact_note'])}</div>")
     if data.plans:
-        sections.append(_plans_html(data.plans, t))
+        sections.append(_plans_html(data.plans, t, compact=compact, language=data.language))
     if data.extra_notes:
         sections.append(f"<h2>{_h(t['notes'])}</h2><div class='notes'><ul>" + "".join(f"<li>{_h(n)}</li>" for n in data.extra_notes) + "</ul></div>")
     sections.append(
@@ -462,10 +491,10 @@ def build_report_html(data: ReportData) -> str:
     )
 
 
-def write_html(data: ReportData, destination: str | Path) -> Path:
+def write_html(data: ReportData, destination: str | Path, mode: str = "full") -> Path:
     path = Path(destination)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(build_report_html(data), encoding="utf-8")
+    path.write_text(build_report_html(data, mode=mode), encoding="utf-8")
     return path
 
 
@@ -501,7 +530,7 @@ def _register_pdf_font() -> tuple[str, str]:
     raise MtcoError("Для PDF с кириллицей нужен Unicode TTF-шрифт (Arial/Segoe UI/DejaVu Sans), но он не найден.")
 
 
-def export_pdf(data: ReportData, destination: str | Path) -> Path:
+def export_pdf(data: ReportData, destination: str | Path, mode: str = "full") -> Path:
     """Render a text-focused PDF report using ReportLab and a Unicode font."""
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
@@ -523,6 +552,7 @@ def export_pdf(data: ReportData, destination: str | Path) -> Path:
     h2 = ParagraphStyle("MtcoH2", parent=styles["Heading2"], fontName=bold, fontSize=12, leading=15, spaceBefore=10, spaceAfter=4, textColor=colors.HexColor("#0f172a"))
     title = data.title or _text(data.language)["report_title"]
     t = _text(data.language)
+    compact = str(mode or "full").lower() in {"compact", "short", "brief"}
     story: list[Any] = [
         Paragraph(_h(title), h1),
         Paragraph(_h(f"{t['generated']}: {data.generated_at} · {t['version']}: {__version__}"), small),
@@ -610,7 +640,7 @@ def export_pdf(data: ReportData, destination: str | Path) -> Path:
             story.append(Paragraph("• " + esc(note), small))
 
     # SPD
-    if data.spd:
+    if data.spd and not compact:
         story.append(Paragraph(_h(t["spd"]), h2))
         for module in data.spd:
             label = f"{_fmt(module.get('module_manufacturer'))} {_fmt(module.get('part_number'))} ({_fmt(module.get('memory_type'))}, {_fmt(module.get('capacity_gb'))} ГБ)".strip()
@@ -673,6 +703,10 @@ def export_pdf(data: ReportData, destination: str | Path) -> Path:
             ), small))
             story.append(Paragraph(esc(f"{t['stability']}: {_fmt(plan.get('stability_advice'))}"), small))
             by_group = _grouped_timings(plan)
+            if compact:
+                keep = {"tCL", "tRCD", "tRP", "tRAS", "CommandRate", "tRFC", "tREFI", "tWR"}
+                by_group = [(group, [(k, v) for k, v in entries if k in keep]) for group, entries in by_group]
+                by_group = [(group, entries) for group, entries in by_group if entries]
             # Compact multi-column pair table: parameter, value, parameter, value.
             flat = [(k, v) for _group, entries in by_group for k, v in entries]
             rows = [["Параметр", "Значение", "Параметр", "Значение"]]
@@ -718,11 +752,11 @@ def export_pdf(data: ReportData, destination: str | Path) -> Path:
     return path
 
 
-def export_report(data: ReportData, destination: str | Path) -> Path:
+def export_report(data: ReportData, destination: str | Path, mode: str = "full") -> Path:
     path = Path(destination)
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        return export_pdf(data, path)
+        return export_pdf(data, path, mode=mode)
     if suffix in {".html", ".htm"}:
-        return write_html(data, path)
+        return write_html(data, path, mode=mode)
     raise MtcoError("Поддерживаются форматы отчёта .html и .pdf.")

@@ -17,6 +17,18 @@ class SpdReadError(MtcoError):
     """SPD could not be read or validated."""
 
 
+class SpdReadErrorWithData(SpdReadError):
+    """SPD bytes were read, but validation/decoding failed.
+
+    The raw bytes are preserved so the user can archive a dump even when the
+    decoder or CRC check rejects it.
+    """
+
+    def __init__(self, message: str, raw: bytes = b"") -> None:
+        super().__init__(message)
+        self.raw = bytes(raw)
+
+
 class SpdDecodeError(MtcoError):
     """An SPD dump is malformed or unsupported."""
 
@@ -31,3 +43,11 @@ class ProfileError(MtcoError):
 
 class DataDirectoryError(MtcoError):
     """No writable location for the application's data could be found."""
+
+
+class BackupError(MtcoError):
+    """A database backup could not be created or validated."""
+
+
+class RestoreError(MtcoError):
+    """A pending database restore could not be validated or applied."""

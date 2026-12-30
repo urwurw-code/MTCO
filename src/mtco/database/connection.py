@@ -11,7 +11,7 @@ from mtco.core.logging_config import get_logger
 
 log = get_logger(__name__)
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -34,6 +34,18 @@ CREATE TABLE IF NOT EXISTS user_motherboards (
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS user_memory_kits (
+    id TEXT PRIMARY KEY,
+    payload TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS user_qvl (
+    id TEXT PRIMARY KEY,
+    payload TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS profiles (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -44,7 +56,8 @@ CREATE TABLE IF NOT EXISTS profiles (
     notes TEXT NOT NULL DEFAULT '',
     plan_json TEXT NOT NULL,
     hardware_json TEXT NOT NULL DEFAULT '{}',
-    tags_json TEXT NOT NULL DEFAULT '[]'
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    is_favorite INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS profile_history (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -86,8 +99,11 @@ class Database:
     def initialize(self) -> None:
         with self.conn:
             self.conn.executescript(SCHEMA)
+            columns = {row[1] for row in self.conn.execute("PRAGMA table_info(profiles)").fetchall()}
+            if "is_favorite" not in columns:
+                self.conn.execute("ALTER TABLE profiles ADD COLUMN is_favorite INTEGER NOT NULL DEFAULT 0")
             self.conn.execute(
-                "INSERT OR IGNORE INTO schema_meta(key, value) VALUES('schema_version', ?)",
+                "INSERT OR REPLACE INTO schema_meta(key, value) VALUES('schema_version', ?)",
                 (str(SCHEMA_VERSION),),
             )
 

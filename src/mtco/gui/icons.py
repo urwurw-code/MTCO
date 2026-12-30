@@ -67,6 +67,13 @@ def nav_icon(index: int, color: str) -> QIcon:
         painter.drawLine(20, 19, 24, 13)
         painter.drawLine(24, 13, 36, 13)
         painter.drawLine(36, 13, 40, 19)
+    elif index == 9:  # catalog: stacked cards/list
+        painter.drawRoundedRect(QRectF(11, 8, 26, 9), 2, 2)
+        painter.drawRoundedRect(QRectF(11, 20, 26, 9), 2, 2)
+        painter.drawRoundedRect(QRectF(11, 32, 26, 9), 2, 2)
+        painter.drawLine(17, 12.5, 31, 12.5)
+        painter.drawLine(17, 24.5, 31, 24.5)
+        painter.drawLine(17, 36.5, 31, 36.5)
     else:  # settings: gear
         painter.drawEllipse(QRectF(15, 15, 18, 18))
         painter.drawEllipse(QRectF(21, 21, 6, 6))

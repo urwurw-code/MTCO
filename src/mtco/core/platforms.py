@@ -31,6 +31,7 @@ class PlatformProfile:
     chipset_regex: str
     memory_types: tuple[str, ...]
     socket: str = ""
+    channels: int = 2
     safe_freq: dict[str, int] = field(default_factory=dict)
     typical_freq: dict[str, int] = field(default_factory=dict)
     extreme_freq: dict[str, int] = field(default_factory=dict)
@@ -52,13 +53,14 @@ class PlatformProfile:
     sources: tuple[str, ...] = ()
     is_generic: bool = False
 
-    def frequency_limits(self, memory_type: str, dimm_count: int) -> tuple[int, int, int]:
+    def frequency_limits(self, memory_type: str, dimm_count: int, channels: int | None = None) -> tuple[int, int, int]:
         """Return planning (safe, typical, extreme) frequency ceilings."""
         mtype = MemoryType.parse(memory_type).value
         safe = int(self.safe_freq.get(mtype, 0))
         typical = int(self.typical_freq.get(mtype, safe))
         extreme = int(self.extreme_freq.get(mtype, typical))
-        if dimm_count > 2 and self.two_dpc_delta_mts:
+        slots_per_channel = max(1, int(channels or self.channels or 2))
+        if dimm_count > slots_per_channel and self.two_dpc_delta_mts:
             safe = max(1600, safe + self.two_dpc_delta_mts)
             typical = max(1600, typical + self.two_dpc_delta_mts)
             extreme = max(1600, extreme + self.two_dpc_delta_mts)
@@ -77,6 +79,7 @@ class PlatformProfile:
             "label_en": self.label_en,
             "socket": self.socket,
             "memory_types": list(self.memory_types),
+            "channels": int(self.channels or 2),
             "safe_freq": dict(self.safe_freq),
             "typical_freq": dict(self.typical_freq),
             "extreme_freq": dict(self.extreme_freq),
@@ -106,6 +109,7 @@ def load_platforms() -> tuple[PlatformProfile, ...]:
                 chipset_regex=str(item.get("chipset_regex", "")),
                 memory_types=tuple(item.get("memory_types", [])),
                 socket=str(item.get("socket", "")),
+                channels=int(item.get("channels") or 2),
                 safe_freq={str(k): int(v) for k, v in item.get("safe_freq", {}).items()},
                 typical_freq={str(k): int(v) for k, v in item.get("typical_freq", {}).items()},
                 extreme_freq={str(k): int(v) for k, v in item.get("extreme_freq", {}).items()},

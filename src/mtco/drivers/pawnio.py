@@ -9,6 +9,8 @@ never exposes an arbitrary port-I/O or MSR-write method.
 from __future__ import annotations
 
 import ctypes
+import hashlib
+import json
 import os
 import sys
 from contextlib import contextmanager
@@ -23,6 +25,7 @@ from mtco.core.logging_config import get_logger
 log = get_logger(__name__)
 
 SMBUS_MUTEX_NAME = r"Global\Access_SMBUS.HTP.Method"
+PCI_MUTEX_NAME = r"Global\Access_PCI"
 
 
 def is_admin() -> bool:
@@ -98,6 +101,25 @@ def find_pawnio_module(filename: str, settings_dir: str = "") -> Path | None:
         if candidate.is_file():
             return candidate
     return None
+
+
+def module_hash_allowlist() -> dict[str, str]:
+    """SHA-256 allowlist shipped with MTCO for the known read-only modules."""
+    path = package_data_dir() / "pawnio_sha256.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        modules = data.get("modules") if isinstance(data, dict) else None
+        return {str(name): str(digest).lower() for name, digest in (modules or {}).items()}
+    except (OSError, ValueError, TypeError) as exc:
+        log.warning("PawnIO module hash allowlist unavailable: %s", exc)
+        return {}
+
+
+def verify_module_file(path: Path, filename: str = "") -> tuple[bool, str]:
+    """Return (trusted, actual_sha256) for a module file."""
+    actual = hashlib.sha256(path.read_bytes()).hexdigest().lower()
+    expected = module_hash_allowlist().get(filename or path.name)
+    return (expected is None or actual == expected), actual
 
 
 def _hr_text(hr: int) -> str:
@@ -184,6 +206,27 @@ class PawnIOClient:
                 f"Модуль PawnIO {self.module_filename} не найден. "
                 "Скачайте официальный release namazso/PawnIO.Modules и укажите папку модулей в Settings."
             )
+        blob = module_path.read_bytes()
+        trusted, actual = verify_module_file(module_path, self.module_filename)
+        if not trusted:
+            expected = module_hash_allowlist().get(self.module_filename, "")
+            bundled = package_data_dir() / "pawnio" / self.module_filename
+            if bundled.is_file():
+                bundled_blob = bundled.read_bytes()
+                if hashlib.sha256(bundled_blob).hexdigest().lower() == expected:
+                    log.warning(
+                        "PawnIO module %s hash mismatch (%s); using the verified bundled 0.2.12 copy",
+                        self.module_filename, actual,
+                    )
+                    module_path = bundled
+                    blob = bundled_blob
+                    trusted = True
+            if not trusted:
+                raise DriverUnavailableError(
+                    f"Нарушена целостность модуля PawnIO {self.module_filename}: SHA-256 {actual} "
+                    f"не совпадает с ожидаемым {expected or '—'}. Замените папку модулей официальным "
+                    "релизом namazso/PawnIO.Modules 0.2.12."
+                )
         try:
             lib = ctypes.WinDLL(str(dll_path), use_last_error=True)
         except OSError as exc:
@@ -206,7 +249,6 @@ class PawnIOClient:
                 f"Не удалось открыть устройство PawnIO ({_hr_text(hr)}). "
                 "Проверьте, что драйвер установлен и запущен, а программа запущена от администратора."
             )
-        blob = module_path.read_bytes()
         buffer = ctypes.create_string_buffer(blob)
         hr = lib.pawnio_load(handle, ctypes.cast(buffer, ctypes.c_void_p), len(blob))
         if hr != 0:
@@ -278,6 +320,10 @@ class PawnIOError(HardwareProbeError):
 
 class SmbusError(PawnIOError):
     """An SMBus transaction failed or returned an invalid response."""
+
+
+class SmnError(PawnIOError):
+    """An SMN transaction failed or an address was outside the allowlist."""
 
 
 class PawnIOSmbus:
@@ -452,19 +498,164 @@ class PawnIOSmbus:
         return data[:length]
 
 
+# UMC SMN blocks: UMCi = 0x50000 + i*0x100000.  Only documented UMC fields
+# are reachable; ioctl_read_smn itself accepts any SMN address, so the
+# allowlist is enforced here instead of trusting the kernel module.
+UMC_SMN_BASE = 0x50000
+UMC_SMN_STRIDE = 0x100000
+UMC_SMN_MAX_CONTROLLERS = 12
+_UMC_ALLOWED_RANGES = (
+    (0x0000, 0x001C),  # CS enable registers for CS0..3 (primary/secondary)
+    (0x0100, 0x0100),  # DramType / ECC
+    (0x012C, 0x012C),  # refresh control (informational)
+    (0x0200, 0x02E3),  # UMC timing block
+    (0x0D6C, 0x0D6C),  # active memory P-state (DDR5)
+    (0x0DF0, 0x0DF0),  # DdrMaxRate / channel state
+)
+
+
+def is_allowed_umc_smn(address: int) -> bool:
+    value = int(address)
+    for index in range(UMC_SMN_MAX_CONTROLLERS):
+        base = UMC_SMN_BASE + index * UMC_SMN_STRIDE
+        if base <= value < base + 0x1000:
+            sub = value - base
+            return any(low <= sub <= high for low, high in _UMC_ALLOWED_RANGES)
+    return False
+
+
+class PawnIOSmn:
+    """Read-only SMN access through the signed AMDFamily17 module.
+
+    The module's ``ioctl_read_smn`` is the only function ever invoked.  The
+    public helper deliberately has no SMN-write or MSR-write method.
+    """
+
+    MODULE_FILENAME = "AMDFamily17.bin"
+
+    def __init__(self, *, dll_path: str = "", modules_dir: str = "") -> None:
+        self._settings_dll = dll_path
+        self._settings_modules = modules_dir
+        self.client: PawnIOClient | None = None
+        self.mutex_handle: Any = None
+        self._mutex_acquired = False
+
+    @property
+    def is_open(self) -> bool:
+        return self.client is not None and self.client.is_open
+
+    def open(self) -> "PawnIOSmn":
+        if sys.platform != "win32":
+            raise DriverUnavailableError("PawnIO доступен только в Windows.")
+        if self.client is None:
+            client = PawnIOClient(
+                self.MODULE_FILENAME, dll_path=self._settings_dll, modules_dir=self._settings_modules,
+            )
+            client.open()
+            self.client = client
+        return self
+
+    def close(self) -> None:
+        self._release_mutex(force=True)
+        if self.client is not None:
+            self.client.close()
+        self.client = None
+
+    def __enter__(self) -> "PawnIOSmn":
+        return self.open()
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def _ensure_mutex(self) -> None:
+        if self.mutex_handle or sys.platform != "win32":
+            return
+        try:
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.CreateMutexW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p]
+            kernel32.CreateMutexW.restype = ctypes.c_void_p
+            self.mutex_handle = kernel32.CreateMutexW(None, False, PCI_MUTEX_NAME)
+        except Exception as exc:
+            log.debug("Shared PCI mutex unavailable: %s", exc)
+            self.mutex_handle = None
+
+    @contextmanager
+    def lock(self) -> Iterator[None]:
+        self._ensure_mutex()
+        if not self.mutex_handle:
+            raise SmnError(
+                "Не удалось открыть общий мьютекс PCI (Global\\Access_PCI); чтение SMN остановлено."
+            )
+        acquired = False
+        try:
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+            kernel32.WaitForSingleObject.restype = ctypes.c_uint32
+            kernel32.ReleaseMutex.argtypes = [ctypes.c_void_p]
+            result = kernel32.WaitForSingleObject(self.mutex_handle, 5000)
+            acquired = result in (0x00000000, 0x00000080)
+            self._mutex_acquired = acquired
+        except Exception as exc:
+            log.debug("WaitForSingleObject (PCI mutex) failed: %s", exc)
+        if not acquired:
+            raise SmnError(
+                "Не удалось получить мьютекс PCI (Global\\Access_PCI) за 5 с; чтение SMN остановлено."
+            )
+        try:
+            yield
+        finally:
+            if acquired:
+                self._release_mutex()
+
+    def _release_mutex(self, force: bool = False) -> None:
+        if self._mutex_acquired and self.mutex_handle and sys.platform == "win32":
+            try:
+                kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+                kernel32.ReleaseMutex.argtypes = [ctypes.c_void_p]
+                kernel32.ReleaseMutex(self.mutex_handle)
+            except Exception:
+                pass
+        self._mutex_acquired = False
+
+    def read_smn(self, address: int) -> int:
+        """Read one allowlisted UMC SMN dword (never arbitrary SMN)."""
+        if not is_allowed_umc_smn(address):
+            raise SmnError(f"SMN-адрес 0x{int(address):X} вне разрешённого UMC-блока MTCO.")
+        if not self._mutex_acquired:
+            raise SmnError("Чтение SMN запрещено без удерживаемого мьютекса Global\\Access_PCI.")
+        if self.client is None or not self.client.is_open:
+            raise SmnError("SMN не открыт")
+        values = self.client.execute("ioctl_read_smn", [int(address)], 1)
+        if len(values) != 1:
+            raise SmnError(f"ioctl_read_smn вернул {len(values)} значений вместо 1")
+        return int(values[0]) & 0xFFFFFFFF
+
+
 def driver_status(settings_dll: str = "", modules_dir: str = "") -> dict[str, Any]:
     """Read-only availability summary for the GUI."""
     dll = find_pawnio_dll(settings_dll)
-    modules = {
-        name: find_pawnio_module(name, modules_dir) is not None
-        for name in ("SmbusI801.bin", "SmbusPIIX4.bin", "SmbusNCT6793.bin", "IntelMCHBAR.bin", "IntelMSR.bin")
-    }
+    names = (
+        "SmbusI801.bin", "SmbusPIIX4.bin", "SmbusNCT6793.bin", "IntelMCHBAR.bin",
+        "IntelMSR.bin", "AMDFamily17.bin",
+    )
+    modules: dict[str, bool] = {}
+    integrity: dict[str, bool] = {}
+    for name in names:
+        path = find_pawnio_module(name, modules_dir)
+        modules[name] = path is not None
+        if path is not None:
+            try:
+                integrity[name] = verify_module_file(path, name)[0]
+            except OSError:
+                integrity[name] = False
     return {
         "platform": sys.platform,
         "admin": is_admin(),
         "dll": str(dll) if dll else "",
         "dll_found": dll is not None,
         "modules": modules,
+        "module_integrity": integrity,
+        "module_allowlist_release": "0.2.12",
         "version": "",
         "hint": (
             "PawnIO установлен. Для чтения SPD/live-таймингов запустите программу от имени администратора."

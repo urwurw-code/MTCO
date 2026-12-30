@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from mtco import APP_NAME, __version__
-from mtco.core.errors import DriverUnavailableError, HardwareProbeError, SpdReadError
+from mtco.core.errors import DriverUnavailableError, HardwareProbeError, SpdReadError, SpdReadErrorWithData
 from mtco.core.logging_config import get_logger
 from mtco.core.models import utc_now
 from mtco.core.settings import SettingsService
@@ -47,8 +47,28 @@ SPD5_PAGES = 8
 
 
 @dataclass(slots=True)
+class RawSpdDump:
+    """Bytes read from an SPD address even when decode/CRC validation failed."""
+
+    slot: int
+    address: int
+    data: bytes = field(default=b"", repr=False)
+    error: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "slot": self.slot,
+            "address": f"0x{self.address:02X}",
+            "size": len(self.data),
+            "sha256": hashlib.sha256(self.data).hexdigest() if self.data else "",
+            "error": self.error,
+        }
+
+
+@dataclass(slots=True)
 class SpdReadResult:
     modules: list[SpdModule] = field(default_factory=list)
+    raw_dumps: list[RawSpdDump] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     adapter: str = ""
     controller: str = ""
@@ -63,6 +83,7 @@ class SpdReadResult:
     def to_dict(self) -> dict[str, Any]:
         return {
             "modules": [m.to_dict() for m in self.modules],
+            "raw_dumps": [item.to_dict() for item in self.raw_dumps],
             "errors": list(self.errors),
             "adapter": self.adapter,
             "controller": self.controller,
@@ -112,6 +133,9 @@ class SpdReaderService:
                     else:
                         probe.update({"present": False, "reason": "no SPD signature"})
                 except Exception as exc:
+                    raw = getattr(exc, "raw", b"")
+                    if raw:
+                        result.raw_dumps.append(RawSpdDump(slot=offset, address=address, data=bytes(raw), error=str(exc)))
                     message = f"0x{address:02X}: {exc}"
                     result.errors.append(message)
                     probe.update({"present": False, "reason": str(exc)})
@@ -132,7 +156,7 @@ class SpdReaderService:
             return None
         if first == SPD5_HUB_ID:
             data, temperature = self._read_ddr5(smbus, address)
-            module = decode_spd(data, source="hardware", slot=slot, smbus_address=address)
+            module = self._decode_or_carry(data, slot, address)
             module.temperature_c = temperature
             module.thermal_sensor = temperature is not None
             module.source = f"PawnIO SMBus {result.controller}"
@@ -140,14 +164,14 @@ class SpdReaderService:
             return module
         if first == 0x23:
             data = self._read_ddr4(smbus, address, result)
-            module = decode_spd(data, source="hardware", slot=slot, smbus_address=address)
+            module = self._decode_or_carry(data, slot, address)
             if len(data) < 512:
                 module.warnings.append("Прочитана только страница 0 (256 байт): производитель/part number и XMP могут быть недоступны.")
             module.raw_fields.insert(0, {"offset": "live", "label": "SPD byte 0", "value": "0x23 (DDR4)", "raw": ""})
             return module
         if first == 0x92:
             data = self._read_plain_bytes(smbus, address, 256)
-            module = decode_spd(data, source="hardware", slot=slot, smbus_address=address)
+            module = self._decode_or_carry(data, slot, address)
             module.raw_fields.insert(0, {"offset": "live", "label": "SPD byte 0", "value": "0x92 (DDR3)", "raw": ""})
             return module
         if first in (0x30, 0x51, 0xFF):
@@ -155,6 +179,16 @@ class SpdReaderService:
             # Never issue a page-select call unless MR0 explicitly identified a hub.
             return None
         return None
+
+    @staticmethod
+    def _decode_or_carry(data: bytes, slot: int, address: int) -> SpdModule:
+        try:
+            return decode_spd(data, source="hardware", slot=slot, smbus_address=address)
+        except Exception as exc:
+            raise SpdReadErrorWithData(
+                f"SPD прочитан ({len(data)} байт), но декодирование не удалось: {exc}",
+                raw=bytes(data),
+            ) from exc
 
     # --------------------------------------------------------------- DDR5 path
     def _select_ddr5_page(self, smbus: PawnIOSmbus, address: int, page: int) -> bool:
@@ -214,7 +248,10 @@ class SpdReaderService:
         stored = u16(data, 510)
         calculated = crc16_xmodem(data[:510])
         if stored != calculated:
-            raise SpdReadError(f"CRC DDR5 не совпал (в SPD 0x{stored:04X}, расчёт 0x{calculated:04X}); дамп отклонён.")
+            raise SpdReadErrorWithData(
+                f"CRC DDR5 не совпал (в SPD 0x{stored:04X}, расчёт 0x{calculated:04X}); дамп сохранён как сырой, но декодирование отклонено.",
+                raw=bytes(data),
+            )
         return bytes(data), temperature
 
     # --------------------------------------------------------------- DDR4 path

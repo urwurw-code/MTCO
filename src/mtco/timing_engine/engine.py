@@ -140,6 +140,21 @@ class TimingEngine:
             return fallback, True
         return match_platform(request.vendor, request.cpu_name, request.chipset, mtype), False
 
+    @staticmethod
+    def _effective_channels(request: CalculatorRequest, platform: PlatformProfile | None) -> int:
+        """Channels actually used for bandwidth and DPC logic.
+
+        Explicit request channels win. Otherwise the platform's channel count
+        is capped by the number of installed DIMMs (a 4-channel board with two
+        modules cannot use more than two channels in a 1DPC configuration).
+        """
+        requested = getattr(request, "channels", None)
+        if requested and 1 <= int(requested) <= 8:
+            return int(requested)
+        dimms = max(1, int(getattr(request, "dimm_count", 1) or 1))
+        platform_channels = int(getattr(platform, "channels", 2) or 2) if platform is not None else 2
+        return max(1, min(platform_channels, dimms))
+
     # ------------------------------------------------------------- computation
     def compute(self, request: CalculatorRequest, tier: VariantTier | str) -> TimingPlan:
         tier = VariantTier(tier.value if isinstance(tier, VariantTier) else str(tier))
@@ -182,7 +197,7 @@ class TimingEngine:
             request, reference, platform, tier, goal, timings, mtype,
         )
         voltages = self._voltages(reference, tier, mtype)
-        channels = int(request.channels) if request.channels and 1 <= int(request.channels) <= 8 else (1 if int(request.dimm_count) == 1 else 2)
+        channels = self._effective_channels(request, platform)
         cas_ns = round(float(timings["tCL"]) * 2000.0 / frequency, 2)
         bandwidth = round(frequency * 8.0 * channels / 1000.0, 2)
         gear, fclk, uclk_mode = self._platform_modes(request, platform, frequency)
@@ -271,6 +286,7 @@ class TimingEngine:
     ) -> dict[str, Any]:
         freq = int(request.frequency_mts)
         ratio = freq / float(reference.reference_mts)
+        channels = self._effective_channels(request, platform)
         params = TIER_PARAMS[tier]
         primary, secondary, tertiary = params.primary, params.secondary, params.tertiary
         refresh_multiplier = params.refresh_multiplier
@@ -291,7 +307,7 @@ class TimingEngine:
             # More DIMMs/ranks load the memory controller.  Add a modest,
             # documented topology margin to the timing factors.
             weight = 1.0 if tier in (VariantTier.SAFE, VariantTier.BALANCED) else 0.7
-            if int(request.dimm_count) > 2:
+            if int(request.dimm_count) > channels:
                 primary += 0.02 * weight
                 secondary += 0.04 * weight
                 tertiary += 0.04 * weight
@@ -352,7 +368,7 @@ class TimingEngine:
             timings["tRAS"] = max(timings["tRAS"], timings["tRCD"] + int(rtp))
         timings["tRC"] = max(1, timings["tRAS"] + timings["tRP"])
         timings["CommandRate"] = params.command_rate
-        if tier is VariantTier.BALANCED and int(request.dimm_count) > 2:
+        if tier is VariantTier.BALANCED and int(request.dimm_count) > channels:
             timings["CommandRate"] = "2N"
 
         # Consistency clamps for automatically derived values.
@@ -428,7 +444,8 @@ class TimingEngine:
         freq = int(request.frequency_mts)
         dimms = int(request.dimm_count)
         ranks = int(request.ranks_per_dimm)
-        safe_lim, typical_lim, extreme_lim = platform.frequency_limits(mtype.value, dimms)
+        channels = self._effective_channels(request, platform)
+        safe_lim, typical_lim, extreme_lim = platform.frequency_limits(mtype.value, dimms, channels)
         if profile_mismatch:
             warnings.append(_txt(lang, "Выбранный профиль платформы не поддерживает этот тип памяти; использован профиль по оборудованию/универсальный.", "The selected platform profile does not support this memory type; a hardware-matched or generic profile was used instead."))
         if platform.is_generic:
@@ -440,7 +457,7 @@ class TimingEngine:
                 warnings.append(_txt(lang, f"Частота выше типичного ориентира платформы ({typical_lim} MT/s): возможны ограничения IMC/BIOS.", f"Frequency is above the platform's typical envelope ({typical_lim} MT/s): IMC/BIOS limits are possible."))
             if tier is VariantTier.SAFE and freq > safe_lim:
                 warnings.append(_txt(lang, f"Даже Safe-вариант выше безопасного ориентира платформы ({safe_lim} MT/s).", f"Even the Safe variant is above the platform's safe envelope ({safe_lim} MT/s)."))
-            if dimms > 2:
+            if dimms > channels:
                 warnings.append(_txt(lang, "2DPC (3+ модуля): применена поправка к таймингам; стабильность на высокой частоте обычно ниже.", "2DPC (3+ modules): a timing margin was applied; high-frequency stability is usually lower."))
             if ranks > 1:
                 warnings.append(_txt(lang, "Более одного ранга на модуль: увеличена нагрузка на контроллер памяти.", "More than one rank per DIMM: memory-controller load is increased."))
@@ -451,9 +468,9 @@ class TimingEngine:
                     warnings.append(_txt(lang, f"Частота выше рекомендуемого диапазона выбранного IC ({reference.max_recommended_mts} MT/s).", f"Frequency exceeds the selected IC's recommended range ({reference.max_recommended_mts} MT/s)."))
             if int(timings.get("tREFI", 0)) > int(round(BASE_REFRESH_US.get(mtype.value, 7.8) * freq / 2.0)):
                 warnings.append(_txt(lang, "tREFI выше JEDEC-интервала: возможна нестабильность при нагреве; контролируйте температуру модулей.", "tREFI is above the JEDEC interval: heat-related instability is possible; monitor DIMM temperature."))
-            if tier in (VariantTier.PERFORMANCE, VariantTier.EXTREME) and dimms > 2 and timings.get("CommandRate") == "1N":
+            if tier in (VariantTier.PERFORMANCE, VariantTier.EXTREME) and dimms > channels and timings.get("CommandRate") == "1N":
                 warnings.append(_txt(lang, "Command Rate 1N на 2DPC — частая причина ошибок; при нестабильности переключитесь на 2N.", "Command Rate 1N on 2DPC is a common cause of errors; switch to 2N if unstable."))
-            if dimms > 3 and ranks > 1 and timings.get("CommandRate") == "1N":
+            if dimms > channels and ranks > 1 and timings.get("CommandRate") == "1N":
                 warnings.append(_txt(lang, "1N при четырёх модулях и двух рангах на модуль особенно рискован.", "1N with four DIMMs and two ranks per DIMM is especially risky."))
             if not reference.is_generic and tier in (VariantTier.PERFORMANCE, VariantTier.EXTREME):
                 warnings.append(_txt(lang, "Напряжения — рекомендация из базы IC для планирования, а не подтверждённая производителем граница; выставляйте вручную и не превышайте oc_max.", "Voltages are an IC-database planning recommendation, not a vendor-confirmed limit; set them manually and do not exceed oc_max."))
@@ -476,7 +493,8 @@ class TimingEngine:
         freq = int(request.frequency_mts)
         dimms = int(request.dimm_count)
         ranks = int(request.ranks_per_dimm)
-        safe_lim, typical_lim, extreme_lim = platform.frequency_limits(mtype.value, dimms)
+        channels = self._effective_channels(request, platform)
+        safe_lim, typical_lim, extreme_lim = platform.frequency_limits(mtype.value, dimms, channels)
         if tier is not VariantTier.BASELINE:
             if tier is VariantTier.SAFE:
                 if freq > safe_lim:
@@ -500,7 +518,7 @@ class TimingEngine:
                         score += 12
                 else:
                     score += 6 if tier is VariantTier.PERFORMANCE else 10
-                if dimms > 2:
+                if dimms > channels:
                     score += 7
                 if ranks > 1:
                     score += 4
@@ -508,7 +526,7 @@ class TimingEngine:
                     score += 5 if tier is VariantTier.PERFORMANCE else 9
                 if not reference.is_generic and tier is VariantTier.EXTREME and reference.oc_max_v > reference.stock_v:
                     score += 3
-            if dimms > 2 and tier is not VariantTier.SAFE:
+            if dimms > channels and tier is not VariantTier.SAFE:
                 score += 3
             if goal is OptimizationGoal.WORKLOAD:
                 score -= 3

@@ -81,8 +81,8 @@ class TimingCalculatorPage(BasePage):
         self.ranks.setRange(1, 8)
         self.ranks.setValue(1)
         self.channels = QComboBox()
-        self.channels.addItem(self.t("Авто (1–2 канала)", "Auto (1–2 channels)"), 0)
-        for value in (1, 2, 4):
+        self.channels.addItem(self.t("Авто (по платформе)", "Auto (by platform)"), 0)
+        for value in (1, 2, 4, 8):
             self.channels.addItem(f"{value}", value)
         self.goal = QComboBox()
         for goal in OptimizationGoal:

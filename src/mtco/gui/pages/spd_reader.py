@@ -12,6 +12,8 @@ from PySide6.QtWidgets import (
     QComboBox,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
+    QMessageBox,
     QPlainTextEdit,
     QPushButton,
     QTabWidget,
@@ -92,6 +94,7 @@ class SpdReaderPage(BasePage):
         self.hex_view.setFont(mono)
         self.tabs.addTab(self.hex_view, "HEX")
         compare_widget = QWidget()
+        self.compare_widget = compare_widget
         compare_layout = QVBoxLayout(compare_widget)
         compare_layout.setContentsMargins(10, 10, 10, 10)
         compare_top = QHBoxLayout()
@@ -103,6 +106,42 @@ class SpdReaderPage(BasePage):
         self.compare_table = make_table([self.t("Поле", "Field"), self.t("Выбранный", "Selected"), self.t("Второй", "Other"), self.t("Совпадает", "Same")], min_height=260)
         compare_layout.addWidget(self.compare_table)
         self.tabs.addTab(compare_widget, self.t("Сравнение", "Compare"))
+
+        library_widget = QWidget()
+        library_layout = QVBoxLayout(library_widget)
+        library_layout.setContentsMargins(10, 10, 10, 10)
+        library_top = QHBoxLayout()
+        self.library_search = QLineEdit()
+        self.library_search.setPlaceholderText(self.t(
+            "Поиск по модулю, part number, серийному номеру, ошибке…",
+            "Search by module, part number, serial, error…",
+        ))
+        self.library_search.textChanged.connect(self._refresh_library)
+        library_top.addWidget(self.library_search, 1)
+        self.library_load_btn = QPushButton(self.t("Загрузить в анализ", "Load for analysis"))
+        self.library_load_btn.clicked.connect(self._library_load)
+        self.library_compare_btn = QPushButton(self.t("Сравнить с текущим", "Compare with current"))
+        self.library_compare_btn.clicked.connect(self._library_compare)
+        self.library_export_btn = QPushButton(self.t("Экспорт ZIP…", "Export ZIP…"))
+        self.library_export_btn.clicked.connect(self._library_export)
+        self.library_delete_btn = QPushButton(self.t("Удалить", "Delete"))
+        self.library_delete_btn.clicked.connect(self._library_delete)
+        for button in (self.library_load_btn, self.library_compare_btn, self.library_export_btn, self.library_delete_btn):
+            library_top.addWidget(button)
+        library_layout.addLayout(library_top)
+        self.library_table = make_table(
+            [self.t("Дата", "Date"), self.t("Тип", "Type"), self.t("Модуль / Part", "Module / Part"),
+             self.t("CRC / ошибка", "CRC / error"), self.t("Байт", "Bytes"), self.t("SHA-256", "SHA-256"), "BIN"],
+            min_height=260,
+        )
+        self.library_table.itemSelectionChanged.connect(self._library_selection_changed)
+        library_layout.addWidget(self.library_table)
+        self.library_hint = QLabel("")
+        self.library_hint.setObjectName("Small")
+        self.library_hint.setWordWrap(True)
+        library_layout.addWidget(self.library_hint)
+        self.tabs.addTab(library_widget, self.t("Библиотека", "Library"))
+        self._library_entries = []
         self.root.addWidget(self.tabs, 1)
         self.meta_label = small_label("")
         self.root.addWidget(self.meta_label)
@@ -116,6 +155,7 @@ class SpdReaderPage(BasePage):
 
     def refresh(self) -> None:
         modules = self.state.spd_modules
+        self._refresh_library()
         previous = self.module_combo.currentIndex()
         self.module_combo.blockSignals(True)
         self.module_combo.clear()
@@ -234,7 +274,96 @@ class SpdReaderPage(BasePage):
             "Значения XMP/EXPO — профили производителя из SPD. XMP/EXPO не являются частью JEDEC; названия профилей могут быть нестандартными. Производитель DRAM не доказывает конкретный кристалл.",
             "XMP/EXPO values are vendor profiles stored in SPD. XMP/EXPO are not JEDEC; profile names may be non-standard. The DRAM manufacturer does not identify a specific die.",
         ))
-        return f"<h2 style='margin:0 0 4px;'>{esc(title)}</h2><p style='margin:0 0 12px;opacity:.65;'>{esc(module.memory_type)} · {esc(module.size)} {esc(self.t('байт', 'bytes'))}</p><table style='border-collapse:collapse;'>{html_rows}</table>{warnings}<p style='margin-top:14px;opacity:.65;font-size:9pt;'>{note}</p>"
+        hints = self._catalog_hints_html(module)
+        return f"<h2 style='margin:0 0 4px;'>{esc(title)}</h2><p style='margin:0 0 12px;opacity:.65;'>{esc(module.memory_type)} · {esc(module.size)} {esc(self.t('байт', 'bytes'))}</p><table style='border-collapse:collapse;'>{html_rows}</table>{warnings}{hints}<p style='margin-top:14px;opacity:.65;font-size:9pt;'>{note}</p>"
+
+    def _catalog_hints_html(self, module) -> str:
+        """Cross-reference SPD part number with local kit catalog and board QVL."""
+        part_number = str(getattr(module, "part_number", "") or "").strip()
+        if not part_number:
+            return ""
+        blocks: list[str] = []
+        try:
+            kit = self.ctx.kit_db.find_by_part_number(part_number)
+        except Exception:
+            kit = None
+        if kit is not None:
+            timings = ", ".join(f"{key}={value}" for key, value in kit.timings.items())
+            ic = f"{kit.ic_vendor} {kit.ic_family}".strip() or "—"
+            kit_text = (
+                f"{kit.vendor} {kit.family} · {kit.memory_type} {kit.kit_capacity_gb:g} GB "
+                f"({kit.module_count} × {kit.module_capacity_gb:g} GB) · {kit.rated_mts} MT/s · {kit.profile or '—'}"
+                + (f" · {timings}" if timings else "")
+                + (f" · {kit.voltage_v:g} V" if kit.voltage_v is not None else "")
+                + f" · IC: {ic} ({confidence_label(kit.ic_confidence, self.language)})"
+            )
+            blocks.append(
+                "<div style='margin-top:12px;padding:8px 12px;border-left:3px solid #38bdf8;'>"
+                f"<b>{html.escape(self.t('Совпадение в каталоге комплектов', 'Match in the memory kit catalog'))}</b>"
+                f"<div>{html.escape(kit_text)}</div>"
+                f"<div style='opacity:.7;font-size:9pt;'>{html.escape(kit.notes(self.language))}</div></div>"
+            )
+        else:
+            blocks.append(
+                "<div style='margin-top:12px;padding:8px 12px;border-left:3px solid #64748b;'>"
+                f"<b>{html.escape(self.t('Каталог комплектов', 'Memory kit catalog'))}</b>: "
+                + html.escape(self.t(
+                    "точного совпадения part number нет — SPD-бренд/part нельзя гарантированно сопоставить с розничным комплектом.",
+                    "no exact part-number match — the SPD brand/part cannot be reliably mapped to a retail kit.",
+                )) + "</div>"
+            )
+        # Board QVL cross-check (local curated subset only).
+        hardware = self.state.hardware
+        board = None
+        if hardware is not None:
+            try:
+                board = self.ctx.board_db.match(
+                    hardware.motherboard.vendor, hardware.motherboard.model,
+                    hardware.memory_type.value if hardware.modules else None,
+                )
+            except Exception:
+                board = None
+        qvl_rows = []
+        if board is not None:
+            try:
+                qvl_rows = self.ctx.qvl_db.matches_board(board.id, part_number)
+            except Exception:
+                qvl_rows = []
+            if qvl_rows:
+                items = "".join(
+                    f"<li>{html.escape(record.vendor)} · {html.escape(record.part_number)} · "
+                    f"{html.escape(record.configuration or '—')} · {record.rated_mts} MT/s"
+                    f" — {html.escape(record.notes_en if self.language == 'en' and record.notes_en else record.notes_ru)}</li>"
+                    for record in qvl_rows[:5]
+                )
+                blocks.append(
+                    "<div style='margin-top:10px;padding:8px 12px;border-left:3px solid #34d399;'>"
+                    f"<b>{html.escape(self.t('Совпадение в локальной выборке QVL', 'Match in the local QVL subset'))}</b>"
+                    f"<div>{html.escape(self.t('Плата', 'Board'))}: {html.escape(board.vendor)} {html.escape(board.model)}</div>"
+                    + (f"<ul>{items}</ul>" if items else "")
+                    + "</div>"
+                )
+            else:
+                blocks.append(
+                    "<div style='margin-top:10px;padding:8px 12px;border-left:3px solid #64748b;'>"
+                    f"<b>{html.escape(self.t('QVL', 'QVL'))}</b>: "
+                    + html.escape(self.t(
+                        f"для платы {board.vendor} {board.model} в локальной выборке совпадений part number нет. "
+                        "Это не значит, что модуль не поддерживается: выборка неполная, проверяйте официальный QVL производителя платы.",
+                        f"no part-number match for board {board.vendor} {board.model} in the local subset. "
+                        "This does not mean the module is unsupported: the subset is incomplete; check the board vendor's official QVL.",
+                    )) + "</div>"
+                )
+        else:
+            blocks.append(
+                "<div style='margin-top:10px;padding:8px 12px;border-left:3px solid #64748b;'>"
+                f"<b>{html.escape(self.t('QVL', 'QVL'))}</b>: "
+                + html.escape(self.t(
+                    "плата не определена — QVL-подсказка недоступна. В локальной базе только выборка ASUS ROG QVL.",
+                    "board not identified — QVL hint is unavailable. The local database contains only an ASUS ROG QVL subset.",
+                )) + "</div>"
+            )
+        return "".join(blocks)
 
     def _refresh_compare(self) -> None:
         modules = self.state.spd_modules
@@ -305,3 +434,127 @@ class SpdReaderPage(BasePage):
                 f"Modules saved: {len(modules)}. Raw bytes and manifest.json with SHA-256:\n",
             ) + str(saved),
         )
+
+    # ------------------------------------------------------- SPD library tab
+    def _refresh_library(self) -> None:
+        try:
+            entries = self.ctx.spd_library.list()
+        except Exception:
+            entries = []
+        query = self.library_search.text().strip().lower()
+        self._library_entries = []
+        rows: list[tuple[Any, ...]] = []
+        for entry in entries:
+            haystack = " ".join([
+                entry.memory_type, entry.module_manufacturer, entry.part_number,
+                entry.serial_number, entry.crc_status, entry.error, entry.file,
+            ]).lower()
+            if query and query not in haystack:
+                continue
+            self._library_entries.append(entry)
+            module = " ".join(x for x in (entry.module_manufacturer, entry.part_number) if x) or entry.serial_number or "—"
+            status = entry.crc_status if entry.decode_ok else (entry.error or self.t("сырой дамп", "raw dump"))
+            rows.append((
+                (entry.saved_at or "").replace("T", " ")[:19],
+                entry.memory_type if entry.decode_ok else f"RAW · {entry.memory_type}",
+                module,
+                status or "—",
+                entry.size,
+                entry.sha256[:16],
+                entry.file,
+            ))
+        fill_table(self.library_table, rows, empty_text="")
+        total = len(entries)
+        self.library_hint.setText(self.t(
+            f"Автосохранённых дампов: {total}. Папка: {self.ctx.paths.spd_dir}. Хранятся исходные байты; декодирование и сравнение выполняются локально.",
+            f"Auto-saved dumps: {total}. Folder: {self.ctx.paths.spd_dir}. Raw bytes are stored; decoding and comparison stay local.",
+        ))
+        has_entries = bool(self._library_entries)
+        self.library_export_btn.setEnabled(total > 0)
+        self.library_load_btn.setEnabled(has_entries)
+        self.library_delete_btn.setEnabled(has_entries)
+        self.library_compare_btn.setEnabled(has_entries and bool(self.state.spd_modules))
+        if has_entries:
+            self.library_table.selectRow(0)
+        else:
+            self.library_table.clearSelection()
+
+    def _library_selection_changed(self) -> None:
+        has = self._selected_library_entry() is not None
+        self.library_load_btn.setEnabled(has)
+        self.library_delete_btn.setEnabled(has)
+        self.library_compare_btn.setEnabled(has and bool(self.state.spd_modules))
+
+    def _selected_library_entry(self):
+        row = self.library_table.currentRow()
+        if 0 <= row < len(self._library_entries):
+            return self._library_entries[row]
+        return None
+
+    def _library_load(self) -> None:
+        entry = self._selected_library_entry()
+        if entry is None:
+            return
+        try:
+            module = self.ctx.spd_library.decode(entry)
+        except Exception as exc:
+            self.show_error(self.t("Не удалось декодировать дамп", "Could not decode dump"), str(exc))
+            return
+        module.source = f"SPD library · {entry.id}"
+        try:
+            module.file_path = str(self.ctx.spd_library.path_for(entry))
+        except Exception:
+            pass
+        self.state.spd_modules.append(module)
+        self.state.spd_changed.emit()
+        self.module_combo.setCurrentIndex(self.module_combo.count() - 1)
+
+    def _library_compare(self) -> None:
+        entry = self._selected_library_entry()
+        index = self._current()
+        if entry is None or index is None:
+            self.info(self.t("Нет данных", "No data"), self.t("Выберите текущий модуль и запись библиотеки.", "Select a current module and a library entry."))
+            return
+        try:
+            loaded = self.ctx.spd_library.decode(entry)
+        except Exception as exc:
+            self.show_error(self.t("Не удалось декодировать дамп", "Could not decode dump"), str(exc))
+            return
+        current = self.state.spd_modules[int(index)]
+        rows = compare_spd(current, loaded)
+        self.compare_combo.blockSignals(True)
+        self.compare_combo.setCurrentIndex(0)
+        self.compare_combo.blockSignals(False)
+        fill_table(self.compare_table, [(
+            row["field"], fmt(row["left"]), fmt(row["right"]),
+            self.t("да", "yes") if row["same"] else self.t("нет", "no"),
+        ) for row in rows])
+        self.tabs.setCurrentWidget(self.compare_widget)
+
+    def _library_export(self) -> None:
+        default = f"mtco_spd_library_{datetime.now():%Y%m%d_%H%M}.zip"
+        path = self.get_save_path(self.t("Экспорт библиотеки SPD", "Export SPD library"), default, "ZIP (*.zip);;All files (*.*)")
+        if not path:
+            return
+        if not path.lower().endswith(".zip"):
+            path += ".zip"
+        try:
+            saved = self.ctx.spd_library.export_zip(path)
+        except Exception as exc:
+            self.show_error(self.t("Ошибка экспорта", "Export error"), str(exc))
+            return
+        self.info(self.t("Библиотека экспортирована", "Library exported"), str(saved))
+
+    def _library_delete(self) -> None:
+        entry = self._selected_library_entry()
+        if entry is None:
+            return
+        answer = QMessageBox.question(
+            self, self.t("Удалить дамп?", "Delete dump?"),
+            self.t(f"Удалить запись библиотеки {entry.file}? Файл .bin также будет удалён.",
+                   f"Delete library entry {entry.file}? The .bin file will also be removed."),
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self.ctx.spd_library.delete(entry.id)
+        self._refresh_library()

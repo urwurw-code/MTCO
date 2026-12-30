@@ -1678,5 +1678,428 @@
       "https://www.asrock.com/mb/AMD/A520M-HVS/index.asp#Specification (official specifications, retrieved 2026-12-30)"
     ],
     "is_generic": false
+  },
+  {
+    "id": "asus-p6x58d-e",
+    "vendor": "ASUS",
+    "model": "P6X58D-E",
+    "chipset": "Intel X58",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 6,
+    "ranks_per_channel_max": null,
+    "topology": "6 слотов DDR3, 2 DIMM на канал; 3 модуля = 1DPC, 6 модулей = 2DPC",
+    "platform_profile": "intel-lga1366-ddr3",
+    "notes_ru": "LGA1366, Intel X58, 3 канала DDR3, 6 слотов (по 2 DIMM на канал). Руководство ASUS: до 24 ГБ. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA1366, Intel X58, three DDR3 channels, six slots (two DIMMs per channel). ASUS manual: up to 24 GB. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asus.com/supportonly/p6x58de/helpdesk_manual/ (official user manual, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rampage-iii-extreme",
+    "vendor": "ASUS",
+    "model": "Rampage III Extreme",
+    "chipset": "Intel X58",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 6,
+    "ranks_per_channel_max": null,
+    "topology": "6 слотов DDR3, 2 DIMM на канал; 3 модуля = 1DPC, 6 модулей = 2DPC",
+    "platform_profile": "intel-lga1366-ddr3",
+    "notes_ru": "LGA1366, Intel X58, 3 канала DDR3, 6 слотов (по 2 DIMM на канал). Руководство ASUS: до 24 ГБ. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA1366, Intel X58, three DDR3 channels, six slots (two DIMMs per channel). ASUS manual: up to 24 GB. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asus.com/supportonly/rampage%20iii%20extreme/helpdesk_manual/ (official user manual, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rampage-iv-extreme",
+    "vendor": "ASUS",
+    "model": "Rampage IV Extreme",
+    "chipset": "Intel X79",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR3, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2011-ddr3",
+    "notes_ru": "LGA2011, Intel X79, 4 канала DDR3, 8 слотов (по 2 DIMM на канал). Официально: до 64 ГБ, DDR3-2400 (OC). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2011, Intel X79, four DDR3 channels, eight slots (two DIMMs per channel). Official: up to 64 GB, DDR3-2400 (OC). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asus.com/supportonly/rampage%20iv%20extreme/helpdesk_manual/ (official user manual, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-ga-x79-ud5",
+    "vendor": "Gigabyte",
+    "model": "GA-X79-UD5",
+    "chipset": "Intel X79",
+    "memory_types": [
+      "DDR3"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR3, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2011-ddr3",
+    "notes_ru": "LGA2011, Intel X79, 4 канала DDR3, 8 слотов (по 2 DIMM на канал). Официально: до 64 ГБ, DDR3-2133/1866/1600/1333/1066, non-ECC. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2011, Intel X79, four DDR3 channels, eight slots (two DIMMs per channel). Official: up to 64 GB, DDR3-2133/1866/1600/1333/1066, non-ECC. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.gigabyte.com/au/Motherboard/GA-X79-UD5-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-x99-deluxe-ii",
+    "vendor": "ASUS",
+    "model": "X99-DELUXE II",
+    "chipset": "Intel X99",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2011-3-ddr4",
+    "notes_ru": "LGA2011-3, Intel X99, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2011-3, Intel X99, four DDR4 channels, eight slots (two DIMMs per channel). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asus.com/supportonly/x99-deluxe%20ii/helpdesk_manual/ (official user manual, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-x99a-sli-plus",
+    "vendor": "MSI",
+    "model": "X99A SLI PLUS",
+    "chipset": "Intel X99",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2011-3-ddr4",
+    "notes_ru": "LGA2011-3, Intel X99, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2011-3, Intel X99, four DDR4 channels, eight slots (two DIMMs per channel). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.msi.com/Motherboard/X99A-SLI-PLUS/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-x99-taichi",
+    "vendor": "ASRock",
+    "model": "X99 Taichi",
+    "chipset": "Intel X99",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2011-3-ddr4",
+    "notes_ru": "LGA2011-3, Intel X99, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2011-3, Intel X99, four DDR4 channels, eight slots (two DIMMs per channel). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/X99%20Taichi/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-rampage-vi-extreme-omega",
+    "vendor": "ASUS",
+    "model": "ROG RAMPAGE VI EXTREME OMEGA",
+    "chipset": "Intel X299",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2066-ddr4",
+    "notes_ru": "LGA2066, Intel X299, 4 канала DDR4, 8 слотов (по 2 DIMM на канал); процессоры Intel Core X-series. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2066, Intel X299, four DDR4 channels, eight slots (two DIMMs per channel); Intel Core X-series processors. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-rampage/rog-rampage-vi-extreme-omega-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-meg-x299-creation",
+    "vendor": "MSI",
+    "model": "MEG X299 CREATION",
+    "chipset": "Intel X299",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2066-ddr4",
+    "notes_ru": "LGA2066, Intel X299, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). MSI указывает до 128 ГБ. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2066, Intel X299, four DDR4 channels, eight slots (two DIMMs per channel). MSI lists up to 128 GB. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.msi.com/Motherboard/MEG-X299-CREATION/Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-x299-creator",
+    "vendor": "ASRock",
+    "model": "X299 Creator",
+    "chipset": "Intel X299",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "intel-lga2066-ddr4",
+    "notes_ru": "LGA2066, Intel X299, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "LGA2066, Intel X299, four DDR4 channels, eight slots (two DIMMs per channel). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asrock.com/mb/Intel/X299%20Creator/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-zenith-extreme",
+    "vendor": "ASUS",
+    "model": "ROG ZENITH EXTREME",
+    "chipset": "AMD X399",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "amd-tr4-ddr4",
+    "notes_ru": "TR4, AMD X399, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Официально: до 128 ГБ, ECC и non-ECC UDIMM. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "TR4, AMD X399, four DDR4 channels, eight slots (two DIMMs per channel). Official: up to 128 GB, ECC and non-ECC UDIMM. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-zenith/rog-zenith-extreme-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-x399-aorus-xtreme",
+    "vendor": "Gigabyte",
+    "model": "X399 AORUS XTREME",
+    "chipset": "AMD X399",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "amd-tr4-ddr4",
+    "notes_ru": "TR4, AMD X399, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Официально: до 128 ГБ, DDR4-3600+ (OC). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "TR4, AMD X399, four DDR4 channels, eight slots (two DIMMs per channel). Official: up to 128 GB, DDR4-3600+ (OC). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/X399-AORUS-XTREME-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-rog-zenith-ii-extreme-alpha",
+    "vendor": "ASUS",
+    "model": "ROG ZENITH II EXTREME ALPHA",
+    "chipset": "AMD TRX40",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "amd-strx4-ddr4",
+    "notes_ru": "sTRX4, AMD TRX40, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Официально: до 256 ГБ, ECC и non-ECC UDIMM. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sTRX4, AMD TRX40, four DDR4 channels, eight slots (two DIMMs per channel). Official: up to 256 GB, ECC and non-ECC UDIMM. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://rog.asus.com/motherboards/rog-zenith/rog-zenith-ii-extreme-alpha-model/spec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-trx40-aorus-master",
+    "vendor": "Gigabyte",
+    "model": "TRX40 AORUS MASTER",
+    "chipset": "AMD TRX40",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 2 DIMM на канал; 4 модуля = 1DPC, 8 модулей = 2DPC",
+    "platform_profile": "amd-strx4-ddr4",
+    "notes_ru": "sTRX4, AMD TRX40, 4 канала DDR4, 8 слотов (по 2 DIMM на канал). Официально: до 256 ГБ, ECC/non-ECC UDIMM. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sTRX4, AMD TRX40, four DDR4 channels, eight slots (two DIMMs per channel). Official: up to 256 GB, ECC/non-ECC UDIMM. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.gigabyte.com/ni/Motherboard/TRX40-AORUS-MASTER-rev-11/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-pro-ws-wrx80e-sage-se-wifi",
+    "vendor": "ASUS",
+    "model": "Pro WS WRX80E-SAGE SE WIFI",
+    "chipset": "AMD WRX80",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 1 DIMM на канал; 8 модулей = 1DPC",
+    "platform_profile": "amd-swrx8-ddr4",
+    "notes_ru": "sWRX8, AMD WRX80, 8 каналов DDR4, 8 слотов (по 1 DIMM на канал). Официально: до 2048 ГБ, ECC/non-ECC, UDIMM/RDIMM/3DS RDIMM/LRDIMM. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sWRX8, AMD WRX80, eight DDR4 channels, eight slots (one DIMM per channel). Official: up to 2048 GB, ECC/non-ECC, UDIMM/RDIMM/3DS RDIMM/LRDIMM. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-wrx80e-sage-se-wifi/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-wrx80-creator",
+    "vendor": "ASRock",
+    "model": "WRX80 Creator",
+    "chipset": "AMD WRX80",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 1 DIMM на канал; 8 модулей = 1DPC",
+    "platform_profile": "amd-swrx8-ddr4",
+    "notes_ru": "sWRX8, AMD WRX80, 8 каналов DDR4, 8 слотов (по 1 DIMM на канал). Поддерживаются RDIMM и 3DS RDIMM. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sWRX8, AMD WRX80, eight DDR4 channels, eight slots (one DIMM per channel). Supports RDIMM and 3DS RDIMM. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/WRX80%20Creator/index.asp#Specification (official specifications, retrieved 2026-12-30)",
+      "https://download.asrock.com/Manual/WRX80%20Creator_jp.pdf (official user manual (Japanese PDF), retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "msi-ws-wrx80",
+    "vendor": "MSI",
+    "model": "WS WRX80",
+    "chipset": "AMD WRX80",
+    "memory_types": [
+      "DDR4"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR4, 1 DIMM на канал; 8 модулей = 1DPC",
+    "platform_profile": "amd-swrx8-ddr4",
+    "notes_ru": "sWRX8, AMD WRX80, 8 каналов DDR4, 8 слотов (по 1 DIMM на канал); DDR4-4400+ (OC); CPU Threadripper PRO 3000WX/5000WX. Официальное имя — WS WRX80 (не MEG WRX80). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sWRX8, AMD WRX80, eight DDR4 channels, eight slots (one DIMM per channel); DDR4-4400+ (OC); Threadripper PRO 3000WX/5000WX CPUs. The official name is WS WRX80 (not MEG WRX80). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.msi.com/Motherboard/WS-WRX80 (official specifications, retrieved 2026-12-30)",
+      "https://storage-asset.msi.com/datasheet/mb/global/WS-WRX80.pdf (official datasheet (PDF), retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "gigabyte-trx50-aero-d",
+    "vendor": "Gigabyte",
+    "model": "TRX50 AERO D",
+    "chipset": "AMD TRX50",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": null,
+    "topology": "4 слота DDR5, 1 DIMM на канал; 4 модуля = 1DPC",
+    "platform_profile": "amd-str5-ddr5",
+    "notes_ru": "sTR5, AMD TRX50, 4 канала DDR5, 4 слота (по 1 DIMM на канал). Официально: до 1 ТБ, ECC RDIMM/3DS RDIMM. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sTR5, AMD TRX50, four DDR5 channels, four slots (one DIMM per channel). Official: up to 1 TB, ECC RDIMM/3DS RDIMM. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.gigabyte.com/Motherboard/TRX50-AERO-D-rev-10/sp (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-trx50-ws",
+    "vendor": "ASRock",
+    "model": "TRX50 WS",
+    "chipset": "AMD TRX50",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 4,
+    "ranks_per_channel_max": null,
+    "topology": "4 слота DDR5, 1 DIMM на канал; 4 модуля = 1DPC",
+    "platform_profile": "amd-str5-ddr5",
+    "notes_ru": "sTR5, AMD TRX50, 4 канала DDR5, 4 слота (по 1 DIMM на канал). Официально: до 1 ТБ, ECC RDIMM/RDIMM-3DS. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sTR5, AMD TRX50, four DDR5 channels, four slots (one DIMM per channel). Official: up to 1 TB, ECC RDIMM/RDIMM-3DS. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/TRX50%20WS/index.asp#Specification (official specifications, retrieved 2026-12-30)",
+      "https://download.asrock.com/Manual/TRX50+WS_CN.pdf (official user manual (Chinese PDF), retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asus-pro-ws-wrx90e-sage-se",
+    "vendor": "ASUS",
+    "model": "Pro WS WRX90E-SAGE SE",
+    "chipset": "AMD WRX90",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR5, 1 DIMM на канал; 8 модулей = 1DPC",
+    "platform_profile": "amd-swrx90-ddr5",
+    "notes_ru": "sTR5, AMD WRX90, 8 каналов DDR5, 8 слотов (по 1 DIMM на канал). Официально: до 2048 ГБ ECC RDIMM, DDR5-6800 (OC). Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sTR5, AMD WRX90, eight DDR5 channels, eight slots (one DIMM per channel). Official: up to 2048 GB ECC RDIMM, DDR5-6800 (OC). The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/techspec/ (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
+  },
+  {
+    "id": "asrock-wrx90-ws-evo",
+    "vendor": "ASRock",
+    "model": "WRX90 WS EVO",
+    "chipset": "AMD WRX90",
+    "memory_types": [
+      "DDR5"
+    ],
+    "dimm_slots": 8,
+    "ranks_per_channel_max": null,
+    "topology": "8 слотов DDR5, 1 DIMM на канал; 8 модулей = 1DPC",
+    "platform_profile": "amd-swrx90-ddr5",
+    "notes_ru": "sTR5, AMD WRX90, 8 каналов DDR5, 8 слотов (по 1 DIMM на канал). Официально: до 2 ТБ, ECC RDIMM/RDIMM-3DS, DDR5-6400. Максимум рангов на канал официально не указан (поле ranks_per_channel_max = null).",
+    "notes_en": "sTR5, AMD WRX90, eight DDR5 channels, eight slots (one DIMM per channel). Official: up to 2 TB, ECC RDIMM/RDIMM-3DS, DDR5-6400. The official maximum number of ranks per channel is not stated (ranks_per_channel_max is null).",
+    "bios_notes": "Проверяйте актуальную версию BIOS и QVL памяти на странице поддержки производителя; для плат прошлых поколений это особенно важно.",
+    "sources": [
+      "https://www.asrock.com/mb/AMD/WRX90%20WS%20EVO/index.asp#Specification (official specifications, retrieved 2026-12-30)"
+    ],
+    "is_generic": false
   }
 ]

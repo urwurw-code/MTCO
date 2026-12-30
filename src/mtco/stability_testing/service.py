@@ -15,6 +15,7 @@ import re
 import shlex
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -77,6 +78,9 @@ class StabilityService:
         tests: TestRunRepository,
         *,
         data_dir: Path | None = None,
+        evidence: Any = None,
+        monitor_interval_s: float = 30.0,
+        monitor_start_delay_s: float = 8.0,
     ) -> None:
         self.settings = settings
         self.profiles = profiles
@@ -84,6 +88,9 @@ class StabilityService:
         self._data_dir = data_dir
         self._processes: dict[str, subprocess.Popen[bytes]] = {}
         self._run_meta: dict[str, dict[str, Any]] = {}
+        self.evidence = evidence
+        self.monitor_interval_s = max(0.05, float(monitor_interval_s))
+        self.monitor_start_delay_s = max(0.0, float(monitor_start_delay_s))
 
     # ------------------------------------------------------------- discovery
     def configured_paths(self) -> dict[str, str]:
@@ -200,6 +207,7 @@ class StabilityService:
             "profile_id": profile_id,
             "run_obj": run,
         }
+        self._start_monitor(run.id, proc, log_dir_path)
         self.tests.save(run)
         return run
 
@@ -214,6 +222,51 @@ class StabilityService:
 
     def running_ids(self) -> list[str]:
         return [run_id for run_id, proc in self._processes.items() if proc.poll() is None]
+
+    # ------------------------------------------------------ background monitor
+    def _start_monitor(self, run_id: str, proc: subprocess.Popen[bytes], log_dir: Path) -> None:
+        if self.evidence is None:
+            return
+        meta = self._run_meta.get(run_id)
+        if meta is None:
+            return
+        samples: list[dict[str, Any]] = []
+        stop = threading.Event()
+        metrics_path = log_dir / f"test-{run_id}.metrics.jsonl"
+        try:
+            metrics_path.parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
+        thread = threading.Thread(
+            target=self._monitor_loop,
+            args=(proc, stop, samples, metrics_path),
+            daemon=True,
+            name=f"mtco-stability-monitor-{run_id}",
+        )
+        meta.update({"samples": samples, "monitor_event": stop, "metrics_path": str(metrics_path), "monitor_thread": thread})
+        thread.start()
+
+    def _monitor_loop(
+        self, proc: subprocess.Popen[bytes], stop: threading.Event,
+        samples: list[dict[str, Any]], metrics_path: Path,
+    ) -> None:
+        delay = self.monitor_start_delay_s
+        while not stop.wait(delay):
+            delay = self.monitor_interval_s
+            if proc.poll() is not None or self.evidence is None:
+                break
+            try:
+                sample = self.evidence.sample_temperatures()
+                item = sample.to_dict() if hasattr(sample, "to_dict") else dict(sample)
+            except Exception as exc:  # monitoring must never break the test run
+                log.debug("Stability monitor sample failed: %s", exc)
+                continue
+            samples.append(item)
+            try:
+                with open(metrics_path, "a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+            except OSError:
+                pass
 
     # --------------------------------------------------------------- evidence
     def collect_log_candidates(self, run_id: str) -> list[Path]:
@@ -300,6 +353,26 @@ class StabilityService:
                 candidates.insert(0, extra)
             elif evidence_path.strip():
                 notes = (notes + f" Указанный файл отчёта не найден: {evidence_path}.").strip()
+        started_ts = meta.get("started_ts")
+        stop_event = meta.get("monitor_event")
+        if stop_event is not None:
+            stop_event.set()
+        monitor_thread = meta.get("monitor_thread")
+        if monitor_thread is not None:
+            monitor_thread.join(timeout=2.0)
+        samples = list(meta.get("samples") or [])
+        cpu_temps = [float(item["cpu_c"]) for item in samples if item.get("cpu_c") is not None]
+        spd_temps = [float(item["spd_c"]) for item in samples if item.get("spd_c") is not None]
+        max_cpu_temp = max(cpu_temps) if cpu_temps else None
+        max_spd_temp = max(spd_temps) if spd_temps else None
+        whea_count: int | None = None
+        whea_events: list[dict[str, Any]] = []
+        if self.evidence is not None and started_ts:
+            try:
+                whea_count, whea_events = self.evidence.whea_errors_since(float(started_ts))
+            except Exception as exc:
+                log.warning("WHEA evidence collection failed: %s", exc)
+                whea_count, whea_events = None, []
         scanned: list[Path] = []
         detected = 0
         if manual_errors is None:
@@ -318,6 +391,8 @@ class StabilityService:
             status = TestStatus.FAILED.value
         elif errors > 0:
             status = TestStatus.FAILED.value
+        elif whea_count and whea_count > 0:
+            status = TestStatus.FAILED.value
         else:
             # Conservative default: a clean exit/no error lines is NOT proof of
             # a clean memory test, especially for interactive tools.
@@ -326,14 +401,34 @@ class StabilityService:
         run.finished_at = utc_now()
         run.exit_code = exit_code
         run.errors = errors
+        run.whea_errors = whea_count
+        run.whea_events = list(whea_events or [])
+        run.max_cpu_temp_c = max_cpu_temp
+        run.max_spd_temp_c = max_spd_temp
+        run.monitor_samples = len(samples)
+        run.duration_s = round(max(0.0, time.time() - float(started_ts)), 2) if started_ts else None
+        run.monitor_path = str(meta.get("metrics_path") or "") if samples else ""
         if scanned:
             run.log_path = str(scanned[0])
         elif evidence_path and Path(evidence_path).is_file():
             run.log_path = evidence_path
-        run.evidence = (evidence + " " + notes).strip()
+        monitor_bits: list[str] = []
+        if self.evidence is not None:
+            monitor_bits.append(
+                "WHEA-Logger: " + ("недоступно" if whea_count is None else str(whea_count))
+            )
+            monitor_bits.append(f"температурных проб: {len(samples)}")
+            if max_cpu_temp is not None:
+                monitor_bits.append(f"ACPI thermal zone max {max_cpu_temp:g} °C")
+            if max_spd_temp is not None:
+                monitor_bits.append(f"SPD hub max {max_spd_temp:g} °C")
+        ev_all = evidence + (" " + "; ".join(monitor_bits) + "." if monitor_bits else "") + " " + notes
+        run.evidence = ev_all.strip()
         run.error_count_source = evidence_source
         if not run.notes:
             run.notes = "Статус выставлен по коду выхода и/или логу; это не гарантия стабильности."
+        if whea_count and whea_count > 0:
+            run.notes = (run.notes + " Во время теста зафиксированы события WHEA-Logger; проверьте журнал System и предыдущий стабильный профиль.").strip()
         self.tests.save(run)
         self._processes.pop(run_id, None)
         self._run_meta.pop(run_id, None)

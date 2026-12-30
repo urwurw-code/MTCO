@@ -104,7 +104,8 @@ class StabilityPage(BasePage):
         splitter = QSplitter(Qt.Orientation.Vertical)
         self.runs_table = make_table(
             [self.t("Начало", "Started"), self.t("Инструмент", "Tool"), self.t("Профиль", "Profile"), self.t("Статус", "Status"),
-             self.t("Код выхода", "Exit code"), self.t("Ошибок", "Errors"), self.t("Свидетельство / источник", "Evidence / source"), self.t("Путь к логу", "Log path")],
+             self.t("Код выхода", "Exit code"), self.t("Ошибок", "Errors"), self.t("WHEA / температура", "WHEA / temperature"),
+             self.t("Свидетельство / источник", "Evidence / source"), self.t("Путь к логу", "Log path")],
             min_height=220,
         )
         self.runs_table.itemSelectionChanged.connect(self._show_run)
@@ -274,6 +275,17 @@ class StabilityPage(BasePage):
         else:
             message = self.t("Процесс завершён, но PASS автоматически не подтверждён: просмотрите отчёт инструмента и используйте «Зафиксировать результат вручную».", "Process exited, but PASS was not confirmed automatically: review the tool report and use “Record result manually”.")
             tone = "warn"
+        metrics = []
+        if run.whea_errors is not None:
+            metrics.append(f"WHEA-Logger: {run.whea_errors}")
+        if run.max_cpu_temp_c is not None:
+            metrics.append(f"CPU/ACPI max {run.max_cpu_temp_c:g} °C")
+        if run.max_spd_temp_c is not None:
+            metrics.append(f"SPD hub max {run.max_spd_temp_c:g} °C")
+        if run.monitor_samples:
+            metrics.append(self.t(f"температурных проб: {run.monitor_samples}", f"temperature samples: {run.monitor_samples}"))
+        if metrics:
+            message += " " + "; ".join(metrics) + "."
         self.status_label.setText(message)
         self.banner.show_message(message, tone)
 
@@ -287,9 +299,18 @@ class StabilityPage(BasePage):
         for run in self._runs:
             started = (run.started_at or "").replace("T", " ")[:19]
             source = run.error_count_source or "—"
+            monitor = []
+            if run.whea_errors is not None:
+                monitor.append(f"{self.t('WHEA', 'WHEA')} {run.whea_errors}")
+            temps = [value for value in (run.max_cpu_temp_c, run.max_spd_temp_c) if value is not None]
+            if temps:
+                monitor.append(f"{max(temps):g} °C")
+            if run.monitor_samples:
+                monitor.append(f"×{run.monitor_samples}")
             rows.append((
                 started, run.tool, run.profile_name or "—", status_label(run.status, self.language),
-                fmt(run.exit_code), fmt(run.errors), f"{source}: {run.evidence or run.notes}", run.log_path or "—",
+                fmt(run.exit_code), fmt(run.errors), ", ".join(monitor) or "—",
+                f"{source}: {run.evidence or run.notes}", run.log_path or "—",
             ))
         fill_table(self.runs_table, rows, tone_column=3, tone_map=status_tone, empty_text="")
         if self._runs:
@@ -316,6 +337,11 @@ class StabilityPage(BasePage):
             f"<p><b>{self.t('Начало / завершение', 'Started / finished')}:</b> {esc(run.started_at or '—')} / {esc(run.finished_at or '—')}</p>",
             f"<p><b>{self.t('Код выхода / ошибок', 'Exit code / errors')}:</b> {esc(fmt(run.exit_code))} / {esc(fmt(run.errors))} ({esc(run.error_count_source or '—')})</p>",
             f"<p><b>{self.t('Свидетельство', 'Evidence')}:</b> {esc(run.evidence or '—')}</p>",
+            f"<p><b>{self.t('WHEA / температура', 'WHEA / temperature')}:</b> "
+            f"WHEA={esc(fmt(run.whea_errors))}, CPU/ACPI={esc(fmt(run.max_cpu_temp_c))} °C, "
+            f"SPD={esc(fmt(run.max_spd_temp_c))} °C, {self.t('проб', 'samples')}={esc(fmt(run.monitor_samples))}, "
+            f"{self.t('длительность', 'duration')}={esc(fmt(run.duration_s))} {self.t('с', 's')}</p>",
+            f"<p><b>{self.t('Файл метрик', 'Metrics file')}:</b> {esc(run.monitor_path or '—')}</p>",
             f"<p><b>{self.t('Примечания', 'Notes')}:</b> {esc(run.notes or '—')}</p>",
             f"<p><b>{self.t('Лог', 'Log')}:</b> {esc(run.log_path or '—')}</p>",
             f"<p style='opacity:.7;'>{self.t('Статус PASS — это ваша фиксация по отчёту инструмента; MTCO не гарантирует отсутствие скрытых ошибок. FAILED по коду выхода или эвристике лога также требует проверки человеком.', 'PASS is your confirmation based on the tool report; MTCO does not guarantee that no hidden errors exist. FAILED from exit code or log heuristics also needs human review.')}</p>",

@@ -393,6 +393,285 @@
     ]
   },
   {
+    "id": "intel-lga1366-ddr3",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA1366 (X58, Nehalem/Westmere), DDR3",
+    "label_en": "Intel LGA1366 (X58, Nehalem/Westmere), DDR3",
+    "cpu_regex": "i7-9\\d{2}(?!\\d)|Xeon.*[XW]\\d{3}|Bloomfield|Gulftown|Westmere",
+    "chipset_regex": "X58",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "LGA1366",
+    "channels": 3,
+    "safe_freq": {
+      "DDR3": 1333
+    },
+    "typical_freq": {
+      "DDR3": 1600
+    },
+    "extreme_freq": {
+      "DDR3": 1866
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "Трёхканальный контроллер Nehalem/Westmere. Частоты выше JEDEC зависят от CPU, качества IMC и BIOS; 6 модулей (2DPC) обычно снижают потолок.",
+    "notes_en": "Triple-channel Nehalem/Westmere memory controller. Above-JEDEC speeds depend on the CPU, IMC sample and BIOS; six DIMMs (2DPC) usually lower the ceiling.",
+    "limitations_ru": "Ориентиры — эвристика для планирования. Ширина/режим каналов и реальный FSB/QPI не моделируются детально; проверяйте стабильность.",
+    "limitations_en": "Envelopes are planning heuristics. Channel width/mode and QPI details are not modelled in depth; validate stability.",
+    "sources": [
+      "Intel desktop/workstation processor and chipset documentation",
+      "JEDEC DDR3/DDR4 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "intel-lga2011-ddr3",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA2011 (X79, Sandy/Ivy Bridge-E), DDR3",
+    "label_en": "Intel LGA2011 (X79, Sandy/Ivy Bridge-E), DDR3",
+    "cpu_regex": "i7-3[89]\\d{2}(?:X|K)?|i7-4960X|Xeon.*E5-26\\d{2}\\s*v[12]?|Sandy Bridge-E|Ivy Bridge-E",
+    "chipset_regex": "X79",
+    "memory_types": [
+      "DDR3"
+    ],
+    "socket": "LGA2011",
+    "channels": 4,
+    "safe_freq": {
+      "DDR3": 1600
+    },
+    "typical_freq": {
+      "DDR3": 1866
+    },
+    "extreme_freq": {
+      "DDR3": 2133
+    },
+    "two_dpc_delta_mts": -133,
+    "notes_ru": "Четырёхканальный X79. Официальные DDR3-режимы обычно 1333–1866; выше — разгон IMC/платы. 8 модулей = 2DPC.",
+    "notes_en": "Quad-channel X79. Official DDR3 modes are typically 1333–1866; higher speeds depend on IMC/board tuning. Eight DIMMs = 2DPC.",
+    "limitations_ru": "Планировочный ориентир для Sandy Bridge-E/Ivy Bridge-E; не гарантия для серверных Xeon или конкретной платы.",
+    "limitations_en": "Planning envelope for Sandy Bridge-E/Ivy Bridge-E; not a guarantee for Xeon SKUs or a specific board.",
+    "sources": [
+      "Intel desktop/workstation processor and chipset documentation",
+      "JEDEC DDR3/DDR4 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "intel-lga2011-3-ddr4",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA2011-3 (X99, Haswell-E/Broadwell-E/EP), DDR4",
+    "label_en": "Intel LGA2011-3 (X99, Haswell-E/Broadwell-E/EP), DDR4",
+    "cpu_regex": "i7-5[89]\\d{2}(?:X|K)?|i7-68\\d{2}|i7-69\\d{2}(?:X)?|Xeon.*E5-26\\d{2}\\s*v[34]|Haswell-E|Broadwell-E|Broadwell-EP",
+    "chipset_regex": "X99",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "LGA2011-3",
+    "channels": 4,
+    "safe_freq": {
+      "DDR4": 2133
+    },
+    "typical_freq": {
+      "DDR4": 2666
+    },
+    "extreme_freq": {
+      "DDR4": 3200
+    },
+    "two_dpc_delta_mts": -267,
+    "notes_ru": "Четырёхканальный контроллер Haswell-E/Broadwell-E и Xeon E5 v3/v4. JEDEC-ориентиры 2133–2666; высокие частоты требуют отбора IMC и платы.",
+    "notes_en": "Quad-channel Haswell-E/Broadwell-E and Xeon E5 v3/v4 controller. JEDEC anchors are 2133–2666; high speeds need good IMC and board samples.",
+    "limitations_ru": "Не учитывает per-rank/DIMM-ограничения конкретных Xeon и NUMA. Проверяйте стабильность на своей плате.",
+    "limitations_en": "Per-rank/DIMM limits of specific Xeon SKUs and NUMA are not modelled. Validate on your own board.",
+    "sources": [
+      "Intel desktop/workstation processor and chipset documentation",
+      "JEDEC DDR3/DDR4 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "intel-lga2066-ddr4",
+    "vendor": "Intel",
+    "label_ru": "Intel LGA2066 (X299, Skylake-X/Cascade Lake-X), DDR4",
+    "label_en": "Intel LGA2066 (X299, Skylake-X/Cascade Lake-X), DDR4",
+    "cpu_regex": "i7-78\\d{2}X|i9-79\\d{2}X|i9-98\\d{2}X|i9-99\\d{2}X|Xeon.*W-2[12]\\d{2}|Skylake-X|Cascade Lake-X",
+    "chipset_regex": "X299",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "LGA2066",
+    "channels": 4,
+    "safe_freq": {
+      "DDR4": 2666
+    },
+    "typical_freq": {
+      "DDR4": 3200
+    },
+    "extreme_freq": {
+      "DDR4": 3600
+    },
+    "two_dpc_delta_mts": -267,
+    "notes_ru": "Четырёхканальный X299. Mesh-архитектура Skylake-X/Cascade Lake-X чувствительна к напряжению и охлаждению; ориентиры консервативные.",
+    "notes_en": "Quad-channel X299. The Skylake-X/Cascade Lake-X mesh architecture is sensitive to voltage and cooling; envelopes are conservative.",
+    "limitations_ru": "Не гарантирует высокие частоты на 4-канальном 2DPC; температурный режим VRM/DIMM не моделируется.",
+    "limitations_en": "No guarantee of high speeds on 4-channel 2DPC; VRM/DIMM thermal limits are not modelled.",
+    "sources": [
+      "Intel desktop/workstation processor and chipset documentation",
+      "JEDEC DDR3/DDR4 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "amd-tr4-ddr4",
+    "vendor": "AMD",
+    "label_ru": "AMD TR4 (X399, Threadripper 1000/2000), DDR4",
+    "label_en": "AMD TR4 (X399, Threadripper 1000/2000), DDR4",
+    "cpu_regex": "Threadripper.*\\b(?:19|29)\\d{2}(?:X|WX)?\\b",
+    "chipset_regex": "X399",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "TR4",
+    "channels": 4,
+    "safe_freq": {
+      "DDR4": 2933
+    },
+    "typical_freq": {
+      "DDR4": 3200
+    },
+    "extreme_freq": {
+      "DDR4": 3466
+    },
+    "two_dpc_delta_mts": -267,
+    "notes_ru": "Четырёхканальный TR4 (Zen/Zen+). Масштабирование зависит от CPU и topology; рабочие частоты выше 3466 MT/s — редкость для повседневных сборок.",
+    "notes_en": "Quad-channel TR4 (Zen/Zen+). Scaling depends on CPU and topology; daily operation above 3466 MT/s is uncommon.",
+    "limitations_ru": "Без FCLK/UCLK-рекомендаций (модель Infinity Fabric для TR4 не проверялась). Ориентир для планирования, не гарантия.",
+    "limitations_en": "No FCLK/UCLK recommendations (the Infinity Fabric model for TR4 is unverified). Planning aid, not a guarantee.",
+    "sources": [
+      "AMD desktop/workstation platform documentation",
+      "JEDEC DDR3/DDR4/DDR5 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "amd-strx4-ddr4",
+    "vendor": "AMD",
+    "label_ru": "AMD sTRX4 (TRX40, Threadripper 3000), DDR4",
+    "label_en": "AMD sTRX4 (TRX40, Threadripper 3000), DDR4",
+    "cpu_regex": "Threadripper(?!\\s+PRO).*\\b39\\d{2}(?:X|WX)?\\b",
+    "chipset_regex": "TRX40",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "sTRX4",
+    "channels": 4,
+    "safe_freq": {
+      "DDR4": 3200
+    },
+    "typical_freq": {
+      "DDR4": 3600
+    },
+    "extreme_freq": {
+      "DDR4": 3800
+    },
+    "two_dpc_delta_mts": -267,
+    "notes_ru": "Четырёхканальный TRX40 (Zen 2). Ориентиры 3200–3800 MT/s; 8 модулей = 2DPC и обычно требуют более консервативных настроек.",
+    "notes_en": "Quad-channel TRX40 (Zen 2). Planning anchors 3200–3800 MT/s; eight DIMMs = 2DPC and usually need more conservative settings.",
+    "limitations_ru": "FCLK/UNC-модель Threadripper 3000 здесь не реализована. Проверяйте стабильность и температуры.",
+    "limitations_en": "The Threadripper 3000 FCLK/UNC model is not implemented here. Validate stability and temperatures.",
+    "sources": [
+      "AMD desktop/workstation platform documentation",
+      "JEDEC DDR3/DDR4/DDR5 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "amd-swrx8-ddr4",
+    "vendor": "AMD",
+    "label_ru": "AMD sWRX8 (WRX80, Threadripper PRO 3000WX/5000WX), DDR4",
+    "label_en": "AMD sWRX8 (WRX80, Threadripper PRO 3000WX/5000WX), DDR4",
+    "cpu_regex": "Threadripper\\s+PRO.*\\b(?:39|59)\\d{2}(?:WX)?\\b",
+    "chipset_regex": "WRX80",
+    "memory_types": [
+      "DDR4"
+    ],
+    "socket": "sWRX8",
+    "channels": 8,
+    "safe_freq": {
+      "DDR4": 2933
+    },
+    "typical_freq": {
+      "DDR4": 3200
+    },
+    "extreme_freq": {
+      "DDR4": 3600
+    },
+    "two_dpc_delta_mts": -267,
+    "notes_ru": "Восьмиканальный WRX80. Ориентиры консервативные; рабочие нагрузки обычно важнее разгона. 16 модулей = 2DPC.",
+    "notes_en": "Eight-channel WRX80. Envelopes are conservative; workload reliability matters more than overclocking. Sixteen DIMMs = 2DPC.",
+    "limitations_ru": "NUMA/чипслетная топология и per-die latency не моделируются; FCLK-рекомендации отсутствуют.",
+    "limitations_en": "NUMA/chiplet topology and per-die latency are not modelled; no FCLK recommendations.",
+    "sources": [
+      "AMD desktop/workstation platform documentation",
+      "JEDEC DDR3/DDR4/DDR5 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "amd-str5-ddr5",
+    "vendor": "AMD",
+    "label_ru": "AMD sTR5 (TRX50, Threadripper 7000/9000), DDR5",
+    "label_en": "AMD sTR5 (TRX50, Threadripper 7000/9000), DDR5",
+    "cpu_regex": "Threadripper(?!\\s+PRO).*\\b(?:79|99)\\d{2}(?:X|WX)?\\b",
+    "chipset_regex": "TRX50",
+    "memory_types": [
+      "DDR5"
+    ],
+    "socket": "sTR5",
+    "channels": 4,
+    "safe_freq": {
+      "DDR5": 5200
+    },
+    "typical_freq": {
+      "DDR5": 6000
+    },
+    "extreme_freq": {
+      "DDR5": 6400
+    },
+    "two_dpc_delta_mts": -600,
+    "notes_ru": "Четырёхканальный TRX50 (Zen 4/Zen 5). Ориентиры для 1DPC; 8 модулей = 2DPC и, как правило, более низкий потолок.",
+    "notes_en": "Quad-channel TRX50 (Zen 4/Zen 5). Envelopes assume 1DPC; eight DIMMs = 2DPC and a lower ceiling in practice.",
+    "limitations_ru": "FCLK/UCLK и NUMA не моделируются. Планировочные ориентиры DDR5, не гарантия.",
+    "limitations_en": "FCLK/UCLK and NUMA are not modelled. DDR5 planning envelopes, not guarantees.",
+    "sources": [
+      "AMD desktop/workstation platform documentation",
+      "JEDEC DDR3/DDR4/DDR5 speed bins; planning envelope only"
+    ]
+  },
+  {
+    "id": "amd-swrx90-ddr5",
+    "vendor": "AMD",
+    "label_ru": "AMD sTR5 (WRX90, Threadripper PRO 7000WX/9000WX), DDR5",
+    "label_en": "AMD sTR5 (WRX90, Threadripper PRO 7000WX/9000WX), DDR5",
+    "cpu_regex": "Threadripper\\s+PRO.*\\b(?:79|99)\\d{2}(?:WX)?\\b",
+    "chipset_regex": "WRX90",
+    "memory_types": [
+      "DDR5"
+    ],
+    "socket": "sTR5",
+    "channels": 8,
+    "safe_freq": {
+      "DDR5": 4800
+    },
+    "typical_freq": {
+      "DDR5": 5200
+    },
+    "extreme_freq": {
+      "DDR5": 6000
+    },
+    "two_dpc_delta_mts": -600,
+    "notes_ru": "Восьмиканальный WRX90. Ориентиры консервативные; 16 модулей = 2DPC. Для рабочих станций важнее стабильность и ECC/RDIMM-политика.",
+    "notes_en": "Eight-channel WRX90. Conservative envelopes; sixteen DIMMs = 2DPC. For workstations stability and ECC/RDIMM policy matter more.",
+    "limitations_ru": "Модули RDIMM/MRDIMM и NUMA не моделируются; это ориентир для планирования, не гарантия.",
+    "limitations_en": "RDIMM/MRDIMM support and NUMA are not modelled; this is a planning envelope, not a guarantee.",
+    "sources": [
+      "AMD desktop/workstation platform documentation",
+      "JEDEC DDR3/DDR4/DDR5 speed bins; planning envelope only"
+    ]
+  },
+  {
     "id": "generic-ddr3",
     "vendor": "Generic",
     "label_ru": "Универсальный профиль DDR3",

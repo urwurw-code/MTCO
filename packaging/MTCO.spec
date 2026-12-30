@@ -15,6 +15,7 @@ a = Analysis(
         "reportlab.pdfbase.ttfonts",
         "reportlab.platypus",
         "PySide6.QtPrintSupport",
+        "xlsxwriter",
     ],
     hookspath=[],
     hooksconfig={},

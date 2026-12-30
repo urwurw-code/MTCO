@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-tests:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      QT_QPA_PLATFORM: "offscreen"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Byte-compile
+        run: python -m compileall -q src
+      - name: Test
+        run: python -m pytest -q --disable-warnings
+      - name: Verify bundled data and PawnIO hashes
+        run: |
+          python -c "from pathlib import Path; import hashlib,json; root=Path('src/mtco/data'); p=root/'pawnio_sha256.json'; data=json.loads(p.read_text(encoding='utf-8')); assert all(hashlib.sha256((root/'pawnio'/name).read_bytes()).hexdigest()==digest for name,digest in data['modules'].items()); print('PawnIO hashes OK')"

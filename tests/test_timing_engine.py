@@ -162,6 +162,31 @@ def test_topology_corrections_and_warnings():
     assert four.risk_score >= dual.risk_score
 
 
+def test_multichannel_platform_uses_effective_channels_and_dpc():
+    from mtco.core.platforms import get_platform
+
+    engine = TimingEngine()
+    base = dict(
+        memory_type="DDR4", frequency_mts=2133, ic_id="samsung_b_die_8gb_ddr4",
+        vendor="Intel", cpu_name="Intel Core i7-5960X", chipset="Intel X99",
+        platform_profile_id="intel-lga2011-3-ddr4", ranks_per_dimm=1,
+    )
+    quad = engine.compute(req(dimm_count=4, **base), "Balanced")
+    assert quad.channels == 4
+    assert quad.bandwidth_gbs == pytest.approx(2133 * 8 * 4 / 1000, abs=0.01)
+    assert not any("2DPC" in warning for warning in quad.warnings)
+    eight = engine.compute(req(dimm_count=8, **base), "Balanced")
+    assert eight.channels == 4
+    assert any("2DPC" in warning for warning in eight.warnings)
+    two = engine.compute(req(dimm_count=2, **base), "Balanced")
+    assert two.channels == 2
+    profile = get_platform("intel-lga2011-3-ddr4")
+    assert profile is not None and profile.channels == 4
+    safe4 = profile.frequency_limits("DDR4", 4, 4)[0]
+    safe8 = profile.frequency_limits("DDR4", 8, 4)[0]
+    assert safe4 == profile.safe_freq["DDR4"] and safe8 < safe4
+
+
 def test_invalid_frequency_and_topology_rejected():
     engine = TimingEngine()
     with pytest.raises(ValueError):

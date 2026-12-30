@@ -122,7 +122,7 @@ def build_calculation_report(
     )
 
 
-def make_print_document(data: ReportData, parent: Any = None):
+def make_print_document(data: ReportData, parent: Any = None, mode: str = "full"):
     """Return a QTextDocument ready for QPrintPreviewDialog / QPrinter."""
     from PySide6.QtGui import QFont, QTextDocument
 
@@ -131,5 +131,5 @@ def make_print_document(data: ReportData, parent: Any = None):
     font = QFont("Segoe UI")
     font.setPointSize(9)
     document.setDefaultFont(font)
-    document.setHtml(build_report_html(data))
+    document.setHtml(build_report_html(data, mode=mode))
     return document

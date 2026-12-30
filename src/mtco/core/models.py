@@ -115,6 +115,7 @@ class CpuInfo(SerializableMixin):
     platform: str = ""
     socket: str = ""
     memory_types_supported: list[str] = field(default_factory=list)
+    memory_channels: int | None = None
     max_memory_speed_mts: int | None = None
     source: str = "Unavailable"
     confidence: str = Confidence.UNKNOWN.value
@@ -289,6 +290,8 @@ class TimingPlan(SerializableMixin):
 
 @dataclass(slots=True)
 class TestRun(SerializableMixin):
+    __test__ = False  # prevent pytest from treating this model as a test class
+
     id: str = ""
     profile_id: str = ""
     profile_name: str = ""
@@ -304,6 +307,13 @@ class TestRun(SerializableMixin):
     notes: str = ""
     evidence: str = ""
     error_count_source: str = ""
+    whea_errors: int | None = None
+    whea_events: list[dict[str, Any]] = field(default_factory=list)
+    max_cpu_temp_c: float | None = None
+    max_spd_temp_c: float | None = None
+    monitor_samples: int = 0
+    duration_s: float | None = None
+    monitor_path: str = ""
 
 
 @dataclass(slots=True)
@@ -318,6 +328,7 @@ class ProfileRecord(SerializableMixin):
     plan: dict[str, Any] = field(default_factory=dict)
     hardware: dict[str, Any] = field(default_factory=dict)
     tags: list[str] = field(default_factory=list)
+    is_favorite: bool = False
 
 
 @dataclass(slots=True)

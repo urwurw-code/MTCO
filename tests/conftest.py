@@ -26,6 +26,11 @@ def app_context(tmp_path):
 
     config = AppConfig(paths=AppPaths(tmp_path / "data"))
     context = AppContext.create(config=config)
+    # Tests must not spawn Windows event-log/ACPI PowerShell probes for every
+    # synthetic process; evidence-specific tests inject their own collector.
+    from mtco.stability_testing.evidence import NullEvidenceCollector
+
+    context.stability.evidence = NullEvidenceCollector()
     yield context
     context.close()
 
